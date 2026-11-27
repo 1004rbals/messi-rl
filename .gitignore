@@ -9,3 +9,6 @@ output/
 calib/artifacts/
 .jax_cache/
 .validation_tests/
+
+# RL project
+runs/
