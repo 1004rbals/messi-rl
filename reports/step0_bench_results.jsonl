@@ -1,0 +1,18 @@
+{"mode": "advance", "batch": 1, "steps": 100, "compile_plus_first_s": 57.24, "run_s": [1.628, 1.607], "env_steps_per_s": 62.2, "player_decisions_per_s": 1369.1}
+{"mode": "vmap", "batch": 1, "steps": 100, "compile_plus_first_s": 67.98, "run_s": [1.936, 1.944], "env_steps_per_s": 51.7, "player_decisions_per_s": 1136.4}
+{"mode": "vmap", "batch": 8, "steps": 100, "compile_plus_first_s": 69.85, "run_s": [2.148, 2.217], "env_steps_per_s": 372.4, "player_decisions_per_s": 8192.5}
+{"mode": "vmap", "batch": 32, "steps": 100, "compile_plus_first_s": 67.81, "run_s": [2.458, 2.539], "env_steps_per_s": 1301.9, "player_decisions_per_s": 28641.0}
+{"mode": "vmap", "batch": 128, "steps": 100, "compile_plus_first_s": 67.63, "run_s": [2.63, 2.642], "env_steps_per_s": 4866.1, "player_decisions_per_s": 107054.2}
+{"mode": "advance", "batch": 8, "steps": 100, "compile_plus_first_s": 62.66, "run_s": [12.086, 23.05], "env_steps_per_s": 66.2, "player_decisions_per_s": 1456.3}
+{"mode": "advance", "batch": 32, "steps": 100, "compile_plus_first_s": 108.65, "run_s": [53.892, 55.553], "env_steps_per_s": 59.4, "player_decisions_per_s": 1306.3}
+{"mode": "vmap", "batch": 512, "steps": 100, "compile_plus_first_s": 65.02, "run_s": [3.115, 3.235], "env_steps_per_s": 16437.8, "player_decisions_per_s": 361631.4}
+{"mode": "vmap", "batch": 1024, "steps": 100, "compile_plus_first_s": 90.22, "run_s": [4.34, 4.419], "env_steps_per_s": 23592.8, "player_decisions_per_s": 519040.9}
+{"mode": "vmap", "batch": 2048, "steps": 100, "compile_plus_first_s": 149.84, "run_s": [6.847, 6.96], "env_steps_per_s": 29908.8, "player_decisions_per_s": 657992.8}
+{"mode": "managed_vmap", "batch": 128, "steps": 900, "compile_plus_first_s": 128.84, "run_s": [43.478], "env_steps_per_s": 2649.6, "player_decisions_per_s": 58291.8, "manager_decisions_last_rep": 93, "steps_executed_last_rep": 115200, "chunk": 300}
+{"mode": "managed_vmap", "batch": 512, "steps": 900, "compile_plus_first_s": 145.87, "run_s": [63.72], "env_steps_per_s": 7231.6, "player_decisions_per_s": 159096.1, "manager_decisions_last_rep": 416, "steps_executed_last_rep": 460800, "chunk": 300}
+{"mode": "managed_vmap", "batch": 512, "steps": 900, "compile_plus_first_s": 123.4, "run_s": [39.406], "env_steps_per_s": 11693.7, "player_decisions_per_s": 257260.8, "manager_decisions_last_rep": 416, "steps_executed_last_rep": 460800, "chunk": 100}
+{"mode": "managed", "batch": 1, "steps": 600, "compile_plus_first_s": 80.34, "run_s": [8.634], "env_steps_per_s": 69.5, "player_decisions_per_s": 1528.9, "manager_decisions_last_rep": 0, "steps_executed_last_rep": 600, "chunk": 300}
+{"mode": "vmap_noop", "batch": 512, "steps": 100, "compile_plus_first_s": 38.7, "run_s": [2.268, 2.328], "env_steps_per_s": 22572.6, "player_decisions_per_s": 496598.3}
+{"mode": "vmap_noop", "batch": 1024, "steps": 100, "compile_plus_first_s": 39.61, "run_s": [3.234, 3.22], "env_steps_per_s": 31804.1, "player_decisions_per_s": 699689.8}
+{"mode": "managed_vmap", "batch": 1024, "steps": 900, "compile_plus_first_s": 146.04, "run_s": [52.987], "env_steps_per_s": 17392.9, "player_decisions_per_s": 382643.0, "manager_decisions_last_rep": 890, "steps_executed_last_rep": 921600, "chunk": 100}
+{"mode": "managed_vmap", "batch": 512, "steps": 900, "compile_plus_first_s": 119.61, "run_s": [36.244], "env_steps_per_s": 12713.8, "player_decisions_per_s": 279703.8, "manager_decisions_last_rep": 416, "steps_executed_last_rep": 460800, "chunk": 50}
