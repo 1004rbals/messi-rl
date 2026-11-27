@@ -52,6 +52,7 @@ class Extra(NamedTuple):
     our_team: jax.Array  # int32, -1이면 신경망 없음(규칙 대 규칙)
     opp_nn: jax.Array    # bool
     deterministic: jax.Array  # bool
+    act_rule: jax.Array  # bool, True면 우리 팀도 규칙 정책이 행동하고 기록만 한다 (BC 데이터 수집)
     salt: jax.Array      # int32, segment마다 바꿔 샘플링 난수를 갱신
     tactics: Tactics
     t: jax.Array         # int32 버퍼 위치
@@ -84,11 +85,12 @@ def make_override(env, T):
         i, c, lp = sample_action(extra.params, feats[sel], avail[sel], ko, extra.deterministic)
         oi, oc, _ = sample_action(extra.opp_params, feats[osel], avail[osel], kp, extra.deterministic)
         use = extra.our_team >= 0
+        act = use & ~extra.act_rule
         intent = rule_action.intent
         cont = rule_action.as_continuous_array()
         rule_i, rule_c = intent[sel], cont[sel]
-        intent = intent.at[sel].set(jnp.where(use, i, intent[sel]))
-        cont = cont.at[sel].set(jnp.where(use, jnp.clip(c, -1.0, 1.0), cont[sel]))
+        intent = intent.at[sel].set(jnp.where(act, i, intent[sel]))
+        cont = cont.at[sel].set(jnp.where(act, jnp.clip(c, -1.0, 1.0), cont[sel]))
         use_o = use & extra.opp_nn
         intent = intent.at[osel].set(jnp.where(use_o, oi, intent[osel]))
         cont = cont.at[osel].set(jnp.where(use_o, jnp.clip(oc, -1.0, 1.0), cont[osel]))
@@ -151,7 +153,7 @@ class TrainEnv:
         def init_row(rollout, management, roster, plans, our, opp_nn, params, opp_params):
             obs = env_.observe_all_si(rollout)
             rule = rule_player.initialize(obs, roster)._replace(team_tactical_plan=plans)
-            extra = Extra(params, opp_params, our, opp_nn, jnp.bool_(False), jnp.int32(0),
+            extra = Extra(params, opp_params, our, opp_nn, jnp.bool_(False), jnp.bool_(False), jnp.int32(0),
                           tactics_for_team(env_, rollout, management, roster), jnp.int32(0),
                           make_buffer(T, n_feat))
             return LeagueState(rule, jnp.zeros((2, 6), jnp.int32), extra)
@@ -216,12 +218,13 @@ class TrainEnv:
             self.meta[name][rows] = meta[name][:k]
 
     # ----- segment 진행 -----
-    def set_params(self, actor_params, opp_params=None, deterministic=False, salt=0):
+    def set_params(self, actor_params, opp_params=None, deterministic=False, salt=0, act_rule=False):
         ex = self.state.player_policy_state.extra
         bcast = lambda p: jax.tree.map(lambda x: jnp.broadcast_to(x, (self.B, *x.shape)), p)
         ex = ex._replace(params=bcast(actor_params),
                          opp_params=bcast(opp_params) if opp_params is not None else ex.opp_params,
-                         deterministic=jnp.full((self.B,), deterministic), salt=jnp.full((self.B,), salt, jnp.int32))
+                         deterministic=jnp.full((self.B,), deterministic),
+                         act_rule=jnp.full((self.B,), act_rule), salt=jnp.full((self.B,), salt, jnp.int32))
         self.state = self.state._replace(player_policy_state=self.state.player_policy_state._replace(extra=ex))
 
     def run_segment(self) -> Segment:
