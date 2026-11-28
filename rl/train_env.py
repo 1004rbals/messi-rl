@@ -51,6 +51,7 @@ class Extra(NamedTuple):
     our_team: jax.Array  # int32, -1이면 신경망 없음(규칙 대 규칙)
     opp_nn: jax.Array    # bool, 상대도 신경망인지
     opp_idx: jax.Array   # int32, 상대 신경망 파라미터 묶음(K개) 중 몇 번째인지
+    opp_det: jax.Array   # bool, 상대 신경망이 결정적으로 행동하는지
     deterministic: jax.Array  # bool
     act_rule: jax.Array  # bool, True면 우리 팀도 규칙 정책이 행동하고 기록만 한다 (BC 데이터 수집)
     salt: jax.Array      # int32, segment마다 바꿔 샘플링 난수를 갱신
@@ -97,7 +98,7 @@ def make_override(env, T, opp_nn_enabled=True):
         i, c, lp = sample_action(actor, feats[sel], avail[sel], ko, extra.deterministic)
         K = jax.tree.leaves(opp_stack)[0].shape[0] if opp_nn_enabled else 0
         outs = [sample_action(jax.tree.map(lambda x: x[k], opp_stack), feats[osel], avail[osel], kp,
-                              extra.deterministic) for k in range(K)]
+                              extra.opp_det) for k in range(K)]
         if K == 0:
             outs = [(jnp.zeros((TEAM,), jnp.int32), jnp.zeros((TEAM, N_CONT)), None)]
             K = 1
@@ -154,12 +155,14 @@ class Segment(NamedTuple):
     our_team: np.ndarray
     opp_plan: np.ndarray
     opp_nn: np.ndarray
+    opp_idx: np.ndarray
 
 
 class TrainEnv:
     def __init__(self, env: FootballWorld, actor_params, n_feat: int, batch: int, T: int,
                  sampler, chunk: int = 100, opp_nn_enabled: bool = True):
-        """sampler(rng, k) -> list of (Opening, match_key_int, manager_plans(2,), our_team, opp_nn[, player_plans(2,)[, opp_idx]])
+        """sampler(rng, k) -> list of (Opening, match_key_int, manager_plans(2,), our_team, opp_nn
+                                       [, player_plans(2,)[, opp_idx[, opp_det]]])
         player_plans: 규칙 선수 정책의 팀별 전술(생략 시 manager_plans). BC 교사 전술을 감독 전술과 따로 둘 때 쓴다."""
         self.env, self.B, self.T, self.n_feat, self.sampler = env, batch, T, n_feat, sampler
         rule_player, _ = rule_policies(env, (TACTICS[0], TACTICS[0]))
@@ -172,10 +175,10 @@ class TrainEnv:
         self._template_params = actor_params
         env_ = env
 
-        def init_row(rollout, management, roster, plans, our, opp_nn, opp_idx):
+        def init_row(rollout, management, roster, plans, our, opp_nn, opp_idx, opp_det):
             obs = env_.observe_all_si(rollout)
             rule = rule_player.initialize(obs, roster)._replace(team_tactical_plan=plans)  # 선수 전술
-            extra = Extra(our, opp_nn, opp_idx, jnp.bool_(False), jnp.bool_(False), jnp.int32(0),
+            extra = Extra(our, opp_nn, opp_idx, opp_det, jnp.bool_(False), jnp.bool_(False), jnp.int32(0),
                           tactics_for_team(env_, rollout, management, roster), jnp.int32(0),
                           make_buffer(T, n_feat))
             return LeagueState(rule, jnp.zeros((2, 6), jnp.int32), extra)
@@ -203,13 +206,15 @@ class TrainEnv:
         keys = jnp.stack([jax.random.key(r[1]) for r in rows])
         pplans = jnp.asarray([r[5] if len(r) > 5 else r[2] for r in rows], jnp.int32)
         opp_idx = jnp.asarray([r[6] if len(r) > 6 else 0 for r in rows], jnp.int32)
-        pstate = self._init_rows(rollout, management, roster, pplans, our, opp_nn, opp_idx)
+        opp_det = jnp.asarray([r[7] if len(r) > 7 else False for r in rows], jnp.bool_)
+        pstate = self._init_rows(rollout, management, roster, pplans, our, opp_nn, opp_idx, opp_det)
         mstate = self.runner._manager_initialize((rollout, squad, management), NO_POLICY_PARAMETERS)
         mstate = mstate._replace(plans=plans)
         boundary = jax.tree.map(lambda leaf: jnp.broadcast_to(leaf, (k, *leaf.shape)),
                                 initialize_manager_boundary_state())
         meta = dict(our=np.asarray([r[3] for r in rows]), opp_plan=np.asarray([r[2][1 - max(r[3], 0)] for r in rows]),
-                    opp_nn=np.asarray([r[4] for r in rows]))
+                    opp_nn=np.asarray([r[4] for r in rows]),
+                    opp_idx=np.asarray([r[6] if len(r) > 6 else 0 for r in rows]))
         return (rollout, setup, squad, management, roster, pstate, boundary, mstate, keys), meta
 
     def reset(self, actor_params, opp_params, rows=None):
@@ -276,4 +281,4 @@ class TrainEnv:
         nxt = jax.device_get((nf, na, nact)) if to_host else (nf, na, nact)
         return Segment(jax.device_get(ex.buf) if to_host else ex.buf, steps, steps < self.T, final_score,
                        *nxt, our.copy(), self.meta["opp_plan"].copy(),
-                       self.meta["opp_nn"].copy())
+                       self.meta["opp_nn"].copy(), self.meta["opp_idx"].copy())

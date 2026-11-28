@@ -19,6 +19,7 @@ import csv
 import json
 import pickle
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -38,18 +39,59 @@ from rl.train_env import TrainEnv
 N_FEAT = 1056
 
 
-def make_sampler(pool, seeds, opp_weights):
-    w = np.array([opp_weights[t] for t in TACTICS], dtype=np.float64); w /= w.sum()
+class OppPool:
+    """상대 pool: 규칙 전술 5개 + 체크포인트 슬롯 K개. 최근 성적이 나쁜 상대를 더 자주 뽑는다(prioritized)."""
 
+    def __init__(self, opp_weights, ckpt_frac, prioritized=True):
+        self.rule_w = {t: opp_weights[t] for t in TACTICS}
+        self.ckpt_frac = ckpt_frac
+        self.slot_names: list[str] = []   # 슬롯별 이름 (같은 이름이 여러 슬롯에 있으면 첫 슬롯만 뽑힘)
+        self.results: dict[str, list[float]] = {}
+        self.prioritized = prioritized
+
+    def record(self, name, gf, ga):
+        pts = 3.0 * (gf > ga) + 1.0 * (gf == ga)
+        self.results.setdefault(name, []).append(pts)
+        self.results[name] = self.results[name][-40:]
+
+    def _prio(self, name):
+        r = self.results.get(name)
+        if not self.prioritized or not r or len(r) < 5:
+            return 1.0
+        return 1.5 - float(np.mean(r)) / 3.0   # 승점률 0 → 1.5배, 3 → 0.5배
+
+    def distinct_slots(self):
+        seen, out = set(), []
+        for i, n in enumerate(self.slot_names):
+            if n not in seen:
+                seen.add(n); out.append(i)
+        return out
+
+    def draw(self, rng):
+        """반환: (rule_tactic or None, slot or None)"""
+        slots = self.distinct_slots()
+        if slots and rng.random() < self.ckpt_frac:
+            w = np.array([self._prio(self.slot_names[i]) for i in slots]); w /= w.sum()
+            return None, int(slots[rng.choice(len(slots), p=w)])
+        w = np.array([self.rule_w[t] * self._prio(t) for t in TACTICS]); w /= w.sum()
+        return TACTICS[rng.choice(5, p=w)], None
+
+    def weights_report(self):
+        return {n: round(float(np.mean(r)), 2) for n, r in self.results.items() if r}
+
+
+def make_sampler(pool, seeds, opp_pool: OppPool):
     def sampler(rng, k):
         rows = []
         for _ in range(k):
             s = int(rng.choice(seeds)); our = int(rng.integers(2))
+            tactic, slot = opp_pool.draw(rng)
             mp = [None, None]
             mp[our] = TACTICS[rng.integers(5)]
-            mp[1 - our] = TACTICS[rng.choice(5, p=w)]
-            rows.append((load(pool, s, tuple(mp)), int(rng.integers(1 << 30)),
-                         (plan_code(mp[0]), plan_code(mp[1])), our, False))
+            mp[1 - our] = tactic if tactic is not None else TACTICS[rng.integers(5)]
+            pp = (plan_code(mp[0]), plan_code(mp[1]))
+            rows.append((load(pool, s, tuple(mp)), int(rng.integers(1 << 30)), pp, our, slot is not None, pp,
+                         slot if slot is not None else 0, bool(rng.random() < 0.5)))
         return rows
 
     return sampler
@@ -93,6 +135,14 @@ def main():
     ap.add_argument("--bc-kl-decay", type=int, default=400)
     ap.add_argument("--hidden-critic", type=int, nargs="+", default=[512, 512, 256])
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--init-ppo", default=None, help="PPO 체크포인트의 actor/critic/옵티마이저에서 시작 (iteration 0부터)")
+    ap.add_argument("--opp-ckpts", nargs="*", default=[], help="고정 상대 체크포인트들 (export 또는 ckpt .pkl)")
+    ap.add_argument("--ckpt-frac", type=float, default=0.0, help="체크포인트 상대 비율")
+    ap.add_argument("--pool-slots", type=int, default=7, help="상대 신경망 슬롯 수 K (고정 + 스냅샷 순환)")
+    ap.add_argument("--snapshot-every-min", type=float, default=60)
+    ap.add_argument("--eval-every-min", type=float, default=120)
+    ap.add_argument("--eval-opps", nargs="*", default=[], help="중간 평가에 넣을 체크포인트 상대")
+    ap.add_argument("--no-prioritized", action="store_true")
     ap.add_argument("--no-stagger", action="store_true",
                     help="기본은 첫 세대 경기를 무작위 시점에 잘라(truncated) 경기 시간대를 분산시킨다")
     ap.add_argument("--resume", action="store_true")
@@ -113,6 +163,11 @@ def main():
     c_opt = optax.chain(optax.clip_by_global_norm(a.max_grad), optax.adam(a.critic_lr))
     a_state, c_state = a_opt.init(actor), c_opt.init(critic)
     it, elapsed0 = 0, 0.0
+    if a.init_ppo:
+        ck = pickle.load(open(a.init_ppo, "rb"))
+        actor, critic = jax.tree.map(jnp.asarray, ck["actor"]), jax.tree.map(jnp.asarray, ck["critic"])
+        a_state, c_state = jax.tree.map(jnp.asarray, ck["a_state"]), jax.tree.map(jnp.asarray, ck["c_state"])
+        print(f"init from PPO {a.init_ppo} (iteration {ck['iteration']})", flush=True)
     if a.resume and ckpt_path.exists():
         ck = pickle.load(open(ckpt_path, "rb"))
         actor, critic = jax.tree.map(jnp.asarray, ck["actor"]), jax.tree.map(jnp.asarray, ck["critic"])
@@ -122,8 +177,22 @@ def main():
     print(f"actor {n_params(actor):,} critic {n_params(critic):,}", flush=True)
 
     opp_w = {t: (a.opp_gegenpress if t == "gegenpress" else (1 - a.opp_gegenpress) / 4) for t in TACTICS}
-    te = TrainEnv(FootballWorld(), actor, N_FEAT, a.batch, a.T, make_sampler(a.pool, parse_seeds(a.seeds), opp_w),
-                  opp_nn_enabled=False)
+    opp_pool = OppPool(opp_w, a.ckpt_frac, prioritized=not a.no_prioritized)
+    use_nn_opp = a.ckpt_frac > 0 and len(a.opp_ckpts) > 0
+    K = a.pool_slots if use_nn_opp else 1
+    fixed = [(Path(p).parent.name + "/" + Path(p).stem, jax.tree.map(jnp.asarray, pickle.load(open(p, "rb"))["actor"]))
+             for p in a.opp_ckpts]
+    slot_params = [f[1] for f in fixed] or [actor]
+    opp_pool.slot_names = [f[0] for f in fixed]
+    n_fixed = len(slot_params)
+    while len(slot_params) < K:   # 빈 슬롯은 마지막 고정 상대로 채움 (이름이 같아 뽑히지 않음)
+        slot_params.append(slot_params[n_fixed - 1]); opp_pool.slot_names.append(opp_pool.slot_names[-1] if fixed else "self")
+    slot_params = slot_params[:K]
+    stack_params = lambda: jax.tree.map(lambda *x: jnp.stack(x), *slot_params)
+    opp_stack = stack_params()
+    next_rot = n_fixed  # 다음 스냅샷이 들어갈 슬롯
+    te = TrainEnv(FootballWorld(), actor, N_FEAT, a.batch, a.T, make_sampler(a.pool, parse_seeds(a.seeds), opp_pool),
+                  opp_nn_enabled=use_nn_opp)
     te.rng = np.random.default_rng(a.seed + 7919 * it)
     te.reset(actor, actor)
 
@@ -243,9 +312,10 @@ def main():
     cut_at = (np.full(a.batch, np.iinfo(np.int64).max) if a.no_stagger
               else stag_rng.integers(0, 56_000, a.batch))
     budget = a.minutes * 60
+    last_snap_min, last_eval_min, eval_proc = 0.0, 0.0, None
     t_start = time.time() - elapsed0
     while time.time() - t_start < budget:
-        te.set_params(actor, deterministic=False, salt=it)
+        te.set_params(actor, opp_stack, opp_stacked=True, deterministic=False, salt=it)
         t0 = time.time()
         seg = te.run_segment(to_host=False)
         t_env = time.time() - t0
@@ -264,7 +334,8 @@ def main():
         done = np.flatnonzero(seg.terminated)
         for i in done:
             fgf, fga = int(seg.final_score[i, 0]), int(seg.final_score[i, 1])
-            opp = TACTICS[int(seg.opp_plan[i])]
+            opp = (opp_pool.slot_names[int(seg.opp_idx[i])] if seg.opp_nn[i] else TACTICS[int(seg.opp_plan[i])])
+            opp_pool.record(opp, fgf, fga)
             gw.writerow([it, round(time.time() - t_start), opp, int(seg.our_team[i]), fgf, fga])
             recent.append((opp, fgf, fga))
         gf.flush()
@@ -301,6 +372,30 @@ def main():
                                                      "r_shape_per_row", "v_loss", "approx_kl", "clipfrac", "kl_bc",
                                                      "ent_disc", "recent_n", "recent_points", "recent_gd", "nan")}), flush=True)
         it += 1
+        if use_nn_opp or a.eval_every_min > 0:
+            now_min = (time.time() - t_start) / 60
+            if now_min - last_snap_min >= a.snapshot_every_min:
+                last_snap_min = now_min
+                snap = out / f"snap_{it:05d}.pkl"
+                pickle.dump(dict(actor=jax.device_get(actor), critic=jax.device_get(critic), a_state=jax.device_get(a_state),
+                                 c_state=jax.device_get(c_state), iteration=it, elapsed_s=time.time() - t_start,
+                                 n_feat=N_FEAT, hidden=init_ck.get("hidden"), feature_version=FEATURE_VERSION,
+                                 init=a.init), open(snap, "wb"))
+                if use_nn_opp and K > n_fixed:
+                    slot_params[next_rot] = actor
+                    opp_pool.slot_names[next_rot] = f"snap_{it:05d}"
+                    next_rot = n_fixed + (next_rot + 1 - n_fixed) % (K - n_fixed)
+                    opp_stack = stack_params()
+                print(json.dumps(dict(snapshot=str(snap), slots=opp_pool.slot_names,
+                                      opp_points=opp_pool.weights_report())), flush=True)
+                if a.eval_every_min > 0 and now_min - last_eval_min >= a.eval_every_min and \
+                        (eval_proc is None or eval_proc.poll() is not None):
+                    last_eval_min = now_min
+                    cmd = [sys.executable, "-m", "rl.eval_nn", "--ckpt", str(snap), "--seeds", "900000-900011",
+                           "--modes", "det", "--opponents", *TACTICS, *a.eval_opps,
+                           "--out", str(out / f"eval_snap_{it:05d}.json")]
+                    eval_proc = subprocess.Popen(cmd, stdout=open(out / f"eval_snap_{it:05d}.log", "w"),
+                                                 stderr=subprocess.STDOUT)
         if it % 20 == 0 or row["nan"]:
             pickle.dump(dict(actor=jax.device_get(actor), critic=jax.device_get(critic), a_state=jax.device_get(a_state),
                              c_state=jax.device_get(c_state), iteration=it, elapsed_s=time.time() - t_start,

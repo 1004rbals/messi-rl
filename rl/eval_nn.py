@@ -49,24 +49,35 @@ def main():
     actor, ck = load_actor(a.ckpt)
     n_feat = ck["n_feat"]
     seeds = parse_seeds(a.seeds)
+    # 상대: 규칙 전술 이름 또는 체크포인트 경로(.pkl). 체크포인트 상대 팀 감독 전술은 seed로 정한다.
+    ckpt_opps = [o for o in a.opponents if o.endswith(".pkl")]
+    opp_actors = [load_actor(p)[0] for p in ckpt_opps]
     games, rows = [], []
     for mode in a.modes:
         for opp in a.opponents:
+            is_ck = opp in ckpt_opps
+            if is_ck and mode == "teacher":
+                continue
             for s in seeds:
                 for side in (0, 1):
                     mp = [None, None]
-                    mp[side], mp[1 - side] = our_manager_plan(s), opp
+                    mp[side] = our_manager_plan(s)
+                    mp[1 - side] = TACTICS[(s * 3 + 1) % len(TACTICS)] if is_ck else opp
                     pp = [plan_code(mp[0]), plan_code(mp[1])]
                     if mode == "teacher":
                         pp[side] = plan_code(a.teacher)
                     games.append(dict(mode=mode, opp=opp, seed=s, side=side, manager_plans=mp))
                     rows.append((load(a.pool, s, tuple(mp)), s, (plan_code(mp[0]), plan_code(mp[1])),
-                                 -1 if mode == "teacher" else side, False, tuple(pp)))
+                                 -1 if mode == "teacher" else side, is_ck, tuple(pp),
+                                 ckpt_opps.index(opp) if is_ck else 0, mode == "det"))
     print(f"{len(rows)} matches", flush=True)
     env = FootballWorld()
-    te = TrainEnv(env, actor, n_feat, len(rows), T=1, sampler=None, opp_nn_enabled=False)
+    te = TrainEnv(env, actor, n_feat, len(rows), T=1, sampler=None, opp_nn_enabled=bool(ckpt_opps))
     te.reset(actor, actor, rows=rows)
-    te.set_params(actor, actor, deterministic=np.array([g["mode"] == "det" for g in games]), salt=12345)
+    opp_stack = (jax.tree.map(lambda *x: jnp.stack(x), *opp_actors) if opp_actors
+                 else jax.tree.map(lambda x: x[None], actor))
+    te.set_params(actor, opp_stack, opp_stacked=True,
+                  deterministic=np.array([g["mode"] == "det" for g in games]), salt=12345)
     t0 = time.time()
     steps = np.zeros(len(rows), np.int64)
     while True:
@@ -83,26 +94,31 @@ def main():
                  intents=counts[i, sd].tolist(), opp_intents=counts[i, 1 - sd].tolist())
     table, summary = {}, {}
     for mode in a.modes:
-        pts_all = []
+        pts_all, pts_rule, pts_ck = [], [], []
         for opp in a.opponents:
             gs = [g for g in games if g["mode"] == mode and g["opp"] == opp]
+            if not gs:
+                continue
             gf = np.array([g["goals_for"] for g in gs]); ga = np.array([g["goals_against"] for g in gs])
             it = np.array([g["intents"] for g in gs]).mean(0)
             pts = ((gf > ga) * 3 + (gf == ga)).mean()
             pts_all.append(pts)
+            (pts_ck if opp.endswith(".pkl") else pts_rule).append(pts)
             table[f"{mode} vs {opp}"] = dict(n=len(gs), win=float((gf > ga).mean()), draw=float((gf == ga).mean()),
                                              loss=float((gf < ga).mean()), points_per_match=float(pts),
                                              goal_diff=float((gf - ga).mean()), goals_for=float(gf.mean()),
                                              goals_against=float(ga.mean()),
                                              intents_per_match={k: float(v) for k, v in zip(INTENT_NAMES, it)})
-        summary[mode] = dict(avg_points=float(np.mean(pts_all)), worst_points=float(np.min(pts_all)))
+        summary[mode] = dict(avg_points=float(np.mean(pts_all)), worst_points=float(np.min(pts_all)),
+                             rule_avg=float(np.mean(pts_rule)) if pts_rule else None,
+                             ckpt_avg=float(np.mean(pts_ck)) if pts_ck else None)
     out = dict(ckpt=a.ckpt, pool=a.pool, seeds=a.seeds, opponents=a.opponents, modes=a.modes, teacher=a.teacher,
                wall_s=round(time.time() - t0, 1), summary=summary, table=table, matches=games)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(out, indent=1))
     print(json.dumps(summary), flush=True)
     for k, v in table.items():
-        print(f"{k:32s} W{v['win']:.2f} D{v['draw']:.2f} L{v['loss']:.2f} pts {v['points_per_match']:.2f} "
+        print(f"{k[-60:]:60s} W{v['win']:.2f} D{v['draw']:.2f} L{v['loss']:.2f} pts {v['points_per_match']:.2f} "
               f"GD {v['goal_diff']:+.2f} PASS {v['intents_per_match']['PASS']:.0f} SHOT {v['intents_per_match']['SHOT']:.1f}")
     print("saved", a.out, flush=True)
 
