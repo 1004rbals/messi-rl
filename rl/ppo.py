@@ -143,6 +143,10 @@ def main():
     ap.add_argument("--eval-every-min", type=float, default=120)
     ap.add_argument("--eval-opps", nargs="*", default=[], help="중간 평가에 넣을 체크포인트 상대")
     ap.add_argument("--no-prioritized", action="store_true")
+    ap.add_argument("--dual-clip", type=float, default=3.0, help="0이면 끔")
+    ap.add_argument("--anchor-kl", type=float, default=0.0,
+                    help=">0이면 KL 기준을 BC 대신 --init-ppo 정책으로 두고 이 계수를 계속 건다(표류 방지)")
+    ap.add_argument("--lr-decay-iters", type=int, default=0, help=">0이면 actor lr을 이 iteration 동안 0까지 선형 감소")
     ap.add_argument("--no-stagger", action="store_true",
                     help="기본은 첫 세대 경기를 무작위 시점에 잘라(truncated) 경기 시간대를 분산시킨다")
     ap.add_argument("--resume", action="store_true")
@@ -159,7 +163,9 @@ def main():
     actor = dict(bc_actor, log_std=jnp.maximum(bc_actor["log_std"], jnp.log(a.init_std)))
     key = jax.random.key(a.seed)
     critic = init_critic(jax.random.fold_in(key, 1), N_FEAT, tuple(a.hidden_critic))
-    a_opt = optax.chain(optax.clip_by_global_norm(a.max_grad), optax.adam(a.lr))
+    lr_sched = (optax.linear_schedule(a.lr, a.lr * 0.1, a.lr_decay_iters * a.epochs * a.minibatches)
+                if a.lr_decay_iters > 0 else a.lr)
+    a_opt = optax.chain(optax.clip_by_global_norm(a.max_grad), optax.adam(lr_sched))
     c_opt = optax.chain(optax.clip_by_global_norm(a.max_grad), optax.adam(a.critic_lr))
     a_state, c_state = a_opt.init(actor), c_opt.init(critic)
     it, elapsed0 = 0, 0.0
@@ -168,6 +174,8 @@ def main():
         actor, critic = jax.tree.map(jnp.asarray, ck["actor"]), jax.tree.map(jnp.asarray, ck["critic"])
         a_state, c_state = jax.tree.map(jnp.asarray, ck["a_state"]), jax.tree.map(jnp.asarray, ck["c_state"])
         print(f"init from PPO {a.init_ppo} (iteration {ck['iteration']})", flush=True)
+        if a.lr_decay_iters > 0:  # 스케줄 카운터를 새로 시작
+            a_state = a_opt.init(actor)
     if a.resume and ckpt_path.exists():
         ck = pickle.load(open(ckpt_path, "rb"))
         actor, critic = jax.tree.map(jnp.asarray, ck["actor"]), jax.tree.map(jnp.asarray, ck["critic"])
@@ -175,6 +183,10 @@ def main():
         it, elapsed0 = ck["iteration"], ck["elapsed_s"]
         print(f"resumed at iteration {it}", flush=True)
     print(f"actor {n_params(actor):,} critic {n_params(critic):,}", flush=True)
+    ref_actor = bc_actor  # KL 기준 정책
+    if a.anchor_kl > 0:
+        assert a.init_ppo, "--anchor-kl은 --init-ppo 정책을 기준으로 한다"
+        ref_actor = jax.tree.map(jnp.asarray, pickle.load(open(a.init_ppo, "rb"))["actor"])
 
     opp_w = {t: (a.opp_gegenpress if t == "gegenpress" else (1 - a.opp_gegenpress) / 4) for t in TACTICS}
     opp_pool = OppPool(opp_w, a.ckpt_frac, prioritized=not a.no_prioritized)
@@ -239,15 +251,19 @@ def main():
         logits, mean, log_std = actor_forward(actor, mb["feat"], mb["avail"])
         logp_i = jnp.take_along_axis(jax.nn.log_softmax(logits), mb["intent"][:, None], -1)[:, 0]
         logp = logp_i + gauss_logp(mb["cont"], mean, log_std)
-        ratio = jnp.exp(logp - mb["logp"])
+        log_ratio = jnp.clip(logp - mb["logp"], -10.0, 10.0)  # 극단적인 비율 폭발 방지
+        ratio = jnp.exp(log_ratio)
         adv = mb["adv"]
         w = mb["mask"].astype(jnp.float32); n = jnp.maximum(w.sum(), 1.0)
         adv = (adv - (adv * w).sum() / n) / (jnp.sqrt((((adv - (adv * w).sum() / n) ** 2) * w).sum() / n) + 1e-8)
-        pg = -jnp.minimum(ratio * adv, jnp.clip(ratio, 1 - a.clip, 1 + a.clip) * adv)
+        obj = jnp.minimum(ratio * adv, jnp.clip(ratio, 1 - a.clip, 1 + a.clip) * adv)
+        if a.dual_clip > 0:  # dual-clip PPO: advantage<0일 때도 손실 하한(=목적 하한)을 둔다
+            obj = jnp.where(adv < 0, jnp.maximum(obj, a.dual_clip * adv), obj)
+        pg = -obj
         p = jax.nn.softmax(logits)
         ent_d = -jnp.sum(jnp.where(p > 0, p * jax.nn.log_softmax(logits), 0.0), -1)
         ent_c = jnp.sum(log_std + 0.5 * jnp.log(2 * jnp.pi * jnp.e)) * jnp.ones_like(ent_d)
-        bl, bm, bs = actor_forward(bc_actor, mb["feat"], mb["avail"])
+        bl, bm, bs = actor_forward(ref_actor, mb["feat"], mb["avail"])
         # 연속값 쪽은 평균 차이만 (std는 현재 값, gradient 없음): BC의 작은 std로 끌어내리지 않게
         sd = jax.lax.stop_gradient(jnp.exp(log_std))
         kl_bc = cat_kl(bl, logits) + jnp.sum((mean - bm) ** 2 / (2 * sd ** 2), -1)
@@ -256,7 +272,7 @@ def main():
         avg = lambda x: (x * w).sum() / n
         a_loss = avg(pg) - a.ent_disc * avg(ent_d) - a.ent_cont * avg(ent_c) + kl_coef * avg(kl_bc)
         total = jnp.where(train_actor, a_loss, 0.0) + avg(v_loss)
-        approx_kl = avg((ratio - 1) - (logp - mb["logp"]))
+        approx_kl = avg((ratio - 1) - log_ratio)
         clipfrac = avg((jnp.abs(ratio - 1) > a.clip).astype(jnp.float32))
         return total, dict(pg=avg(pg), v_loss=avg(v_loss), ent_d=avg(ent_d), ent_c=avg(ent_c), kl_bc=avg(kl_bc),
                            approx_kl=approx_kl, clipfrac=clipfrac)
@@ -322,7 +338,8 @@ def main():
         steps = jnp.asarray(seg.steps); term = jnp.asarray(seg.terminated)
         adv, ret, mask, rst = prepare(critic, seg.buf, steps, jnp.asarray(seg.final_score), seg.next_feat, term)
         data = flatten(actor, seg.buf, adv, ret, mask)
-        kl_coef = a.bc_kl * max(0.0, 1.0 - max(0, it - a.critic_warmup) / a.bc_kl_decay)
+        kl_coef = (a.anchor_kl if a.anchor_kl > 0
+                   else a.bc_kl * max(0.0, 1.0 - max(0, it - a.critic_warmup) / a.bc_kl_decay))
         train_actor = it >= a.critic_warmup
         key, k = jax.random.split(key)
         t1 = time.time()
@@ -396,7 +413,10 @@ def main():
                            "--out", str(out / f"eval_snap_{it:05d}.json")]
                     eval_proc = subprocess.Popen(cmd, stdout=open(out / f"eval_snap_{it:05d}.log", "w"),
                                                  stderr=subprocess.STDOUT)
-        if it % 20 == 0 or row["nan"]:
+        if row["nan"]:
+            print("NaN detected, stopping without overwriting ckpt", flush=True)
+            raise SystemExit(1)
+        if it % 20 == 0:
             pickle.dump(dict(actor=jax.device_get(actor), critic=jax.device_get(critic), a_state=jax.device_get(a_state),
                              c_state=jax.device_get(c_state), iteration=it, elapsed_s=time.time() - t_start,
                              n_feat=N_FEAT, hidden=init_ck.get("hidden"), feature_version=FEATURE_VERSION,
