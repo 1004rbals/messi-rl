@@ -4,7 +4,9 @@
   `normalize_observation`으로 정규화한 뒤 쓴다 (스케일은 환경 설정에서만 나온다).
 - 같은 신경망을 team0/team1 양쪽에서 쓰도록 **우리 팀 기준**으로 바꾼다.
   - 위치/속도는 이미 관측자의 공격 방향 좌표계다.
-  - 선수 슬롯 순서: 우리 팀 슬롯(슬롯 번호 순) → 상대 팀 슬롯.
+  - 선수 슬롯 순서: **자기 자신** → 우리 팀 나머지(슬롯 번호 순) → 상대 팀 슬롯.
+    (v1은 자기 자신이 우리 팀 11칸 중 자기 슬롯 위치에 있어서 MLP가 자기 역할을 찾기 어려웠다.
+     BC 정책의 골키퍼가 거의 움직이지 않았던 원인으로 보고 v2에서 바꿨다.)
   - 팀 id(점유 팀, 재개 팀 등)는 [우리, 상대, 없음] one-hot, 점수는 (우리, 상대, 차이).
 - 범주형 정수는 작은 one-hot (값 -1 = 없음 → 0번 칸).
 - 역할 정보: 감독이 정한 포메이션 위치(anchor)와 역할(GK/CB/FB/CM/WM/CF/WF), 선수 능력치.
@@ -20,6 +22,7 @@ import jax.numpy as jnp
 from footballworld.environment.action_availability import intent_availability_hint
 from footballworld.environment.normalization import normalize_observation, normalize_roster_metadata
 
+FEATURE_VERSION = "rl.features/2"
 CAT = 16   # 범주형 one-hot 크기 (값+1을 [0, CAT-1]로 자름)
 ROLES = 8  # 역할 7종 + 없음
 
@@ -62,8 +65,9 @@ def encode_one(n_obs, roster_n, team_id, tactics: Tactics, own):
     """한 관측자(정규화 관측, 관측자 축 없음) → 1D 특성."""
     p = n_obs.players
     nslots = team_id.shape[0]
-    perm = jnp.argsort(team_id != own, stable=True)  # 우리 팀 먼저
     me = n_obs.self_state.player_index
+    order_key = jnp.where(jnp.arange(nslots) == me, 0, jnp.where(team_id == own, 1, 2))
+    perm = jnp.argsort(order_key, stable=True)  # 자기 자신 → 우리 팀 → 상대 팀
     is_self = jnp.arange(nslots) == me
     own_slot = team_id == own
     slot = jnp.concatenate([

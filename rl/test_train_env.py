@@ -18,7 +18,7 @@ def sampler(rng, k):
                     int(rng.integers(2)), bool(rng.integers(2))))
     return out
 actor = init_actor(jax.random.key(0), F)
-te = TrainEnv(env, actor, F, batch=8, T=64, sampler=sampler)
+te = TrainEnv(env, actor, F, batch=4, T=16, sampler=sampler)
 te.reset(actor, actor)
 te.set_params(actor, actor, salt=1)
 for i in range(3):
@@ -26,11 +26,11 @@ for i in range(3):
     b = seg.buf
     print(f"seg {i}: {time.time()-t:.1f}s steps {seg.steps.tolist()} term {seg.terminated.sum()}",
           "feat finite", bool(np.isfinite(b.feat.astype(np.float32)).all()),
-          "active/step", b.active.sum((1, 2)).mean() / 64,
+          "active/step", b.active.sum((1, 2)).mean() / 16,
           "intent hist", np.bincount(b.intent[b.active], minlength=6).tolist(),
           "rule hist", np.bincount(b.rule_intent[b.active], minlength=6).tolist(),
           "ball_x", float(b.ball_x.mean()), "logp", float(b.logp[b.active].mean()), flush=True)
     te.set_params(actor, actor, salt=i + 2)
-te.replace_rows(np.array([0, 3, 5]), actor, actor)
+te.replace_rows(np.array([0, 3]), actor, actor)
 seg = te.run_segment()
 print("after replace steps", seg.steps.tolist(), "our", seg.our_team.tolist(), "opp_nn", seg.opp_nn.tolist())

@@ -25,6 +25,7 @@ from rl.league import LeaguePlayer, MultiPlanManager, LeagueState
 from rl.match_setup import TACTICS, rule_policies, stack
 from rl.model import N_CONT, sample_action
 from rl.pool import Opening
+from rl.param_advance import with_param_advance
 from rl.vmap_managed import make_vmap_managed_batch_runner
 
 TEAM = 11  # 팀당 슬롯 수 (11대11)
@@ -47,10 +48,9 @@ class Buffer(NamedTuple):
 
 
 class Extra(NamedTuple):
-    params: Any          # 우리 actor 파라미터 (행마다 복사)
-    opp_params: Any      # 상대 actor 파라미터 (opp_nn일 때만 사용)
     our_team: jax.Array  # int32, -1이면 신경망 없음(규칙 대 규칙)
-    opp_nn: jax.Array    # bool
+    opp_nn: jax.Array    # bool, 상대도 신경망인지
+    opp_idx: jax.Array   # int32, 상대 신경망 파라미터 묶음(K개) 중 몇 번째인지
     deterministic: jax.Array  # bool
     act_rule: jax.Array  # bool, True면 우리 팀도 규칙 정책이 행동하고 기록만 한다 (BC 데이터 수집)
     salt: jax.Array      # int32, segment마다 바꿔 샘플링 난수를 갱신
@@ -74,7 +74,9 @@ def make_buffer(T, n_feat):
 def make_override(env, T):
     half_len = float(env.stadium.half_length)
 
-    def override(obs, roster, rule_action, extra: Extra, match_key):
+    def override(obs, roster, rule_action, extra: Extra, match_key, params):
+        """params = (우리 actor, 상대 actor K개를 앞 축으로 쌓은 것). 경기마다 복사되지 않는다."""
+        actor, opp_stack = params
         feats, avail, active = encode(env, obs, roster, extra.tactics)
         tick = jnp.asarray(obs.match.control_tick, jnp.int32).reshape(-1)[0]
         key = jax.random.fold_in(jax.random.fold_in(match_key, tick), extra.salt)
@@ -82,8 +84,13 @@ def make_override(env, T):
         our = jnp.maximum(extra.our_team, 0)
         sel = team_slots(roster.team_id, our)
         osel = team_slots(roster.team_id, 1 - our)
-        i, c, lp = sample_action(extra.params, feats[sel], avail[sel], ko, extra.deterministic)
-        oi, oc, _ = sample_action(extra.opp_params, feats[osel], avail[osel], kp, extra.deterministic)
+        i, c, lp = sample_action(actor, feats[sel], avail[sel], ko, extra.deterministic)
+        K = jax.tree.leaves(opp_stack)[0].shape[0]
+        outs = [sample_action(jax.tree.map(lambda x: x[k], opp_stack), feats[osel], avail[osel], kp,
+                              extra.deterministic) for k in range(K)]
+        pick = jax.nn.one_hot(extra.opp_idx, K, dtype=jnp.bool_)
+        oi = sum(jnp.where(pick[k], o[0], 0) for k, o in enumerate(outs))
+        oc = sum(jnp.where(pick[k], o[1], 0.0) for k, o in enumerate(outs))
         use = extra.our_team >= 0
         act = use & ~extra.act_rule
         intent = rule_action.intent
@@ -139,26 +146,28 @@ class Segment(NamedTuple):
 class TrainEnv:
     def __init__(self, env: FootballWorld, actor_params, n_feat: int, batch: int, T: int,
                  sampler, chunk: int = 100):
-        """sampler(rng, k) -> list of (Opening, match_key_int, plans(2,), our_team, opp_nn)"""
+        """sampler(rng, k) -> list of (Opening, match_key_int, manager_plans(2,), our_team, opp_nn[, player_plans(2,)[, opp_idx]])
+        player_plans: 규칙 선수 정책의 팀별 전술(생략 시 manager_plans). BC 교사 전술을 감독 전술과 따로 둘 때 쓴다."""
         self.env, self.B, self.T, self.n_feat, self.sampler = env, batch, T, n_feat, sampler
         rule_player, _ = rule_policies(env, (TACTICS[0], TACTICS[0]))
         managers = tuple(rule_policies(env, (t, t))[1] for t in TACTICS)
         self.player = TrainLeaguePlayer(env, rule_player, make_override(env, T),
                                         extra_init=lambda o, r: None)
-        self.runner = make_vmap_managed_batch_runner(env, player_policy=self.player,
-                                                     manager_policy=MultiPlanManager(managers), chunk_steps=chunk)
+        lib_runner = make_vmap_managed_batch_runner(env, player_policy=self.player,
+                                                    manager_policy=MultiPlanManager(managers), chunk_steps=chunk)
+        self.runner, self._adv = with_param_advance(lib_runner, self.player)
         self._template_params = actor_params
         env_ = env
 
-        def init_row(rollout, management, roster, plans, our, opp_nn, params, opp_params):
+        def init_row(rollout, management, roster, plans, our, opp_nn, opp_idx):
             obs = env_.observe_all_si(rollout)
-            rule = rule_player.initialize(obs, roster)._replace(team_tactical_plan=plans)
-            extra = Extra(params, opp_params, our, opp_nn, jnp.bool_(False), jnp.bool_(False), jnp.int32(0),
+            rule = rule_player.initialize(obs, roster)._replace(team_tactical_plan=plans)  # 선수 전술
+            extra = Extra(our, opp_nn, opp_idx, jnp.bool_(False), jnp.bool_(False), jnp.int32(0),
                           tactics_for_team(env_, rollout, management, roster), jnp.int32(0),
                           make_buffer(T, n_feat))
             return LeagueState(rule, jnp.zeros((2, 6), jnp.int32), extra)
 
-        self._init_rows = jax.jit(jax.vmap(init_row, in_axes=(0, 0, 0, 0, 0, 0, None, None)))
+        self._init_rows = jax.jit(jax.vmap(init_row))
 
         def final_obs(rollout, roster, tactics, our):
             feats, avail, active = encode(env_, env_.observe_all_si(rollout), roster, tactics)
@@ -170,8 +179,8 @@ class TrainEnv:
         self.state = None
 
     # ----- 행 초기화/교체 -----
-    def _build_rows(self, k, actor_params, opp_params):
-        rows = self.sampler(self.rng, k)
+    def _build_rows(self, k, actor_params, opp_params, rows=None):
+        rows = self.sampler(self.rng, k) if rows is None else rows
         ops = [r[0] for r in rows]
         dev = lambda name: jax.tree.map(jnp.asarray, stack([getattr(o, name) for o in ops]))
         rollout, setup, squad, management, roster = (dev(n) for n in ("rollout", "setup", "squad", "management", "roster"))
@@ -179,7 +188,9 @@ class TrainEnv:
         our = jnp.asarray([r[3] for r in rows], jnp.int32)
         opp_nn = jnp.asarray([r[4] for r in rows], jnp.bool_)
         keys = jnp.stack([jax.random.key(r[1]) for r in rows])
-        pstate = self._init_rows(rollout, management, roster, plans, our, opp_nn, actor_params, opp_params)
+        pplans = jnp.asarray([r[5] if len(r) > 5 else r[2] for r in rows], jnp.int32)
+        opp_idx = jnp.asarray([r[6] if len(r) > 6 else 0 for r in rows], jnp.int32)
+        pstate = self._init_rows(rollout, management, roster, pplans, our, opp_nn, opp_idx)
         mstate = self.runner._manager_initialize((rollout, squad, management), NO_POLICY_PARAMETERS)
         mstate = mstate._replace(plans=plans)
         boundary = jax.tree.map(lambda leaf: jnp.broadcast_to(leaf, (k, *leaf.shape)),
@@ -188,9 +199,9 @@ class TrainEnv:
                     opp_nn=np.asarray([r[4] for r in rows]))
         return (rollout, setup, squad, management, roster, pstate, boundary, mstate, keys), meta
 
-    def reset(self, actor_params, opp_params):
+    def reset(self, actor_params, opp_params, rows=None):
         (rollout, setup, squad, management, roster, pstate, boundary, mstate, keys), meta = \
-            self._build_rows(self.B, actor_params, opp_params)
+            self._build_rows(self.B, actor_params, opp_params, rows)
         from footballworld.policies.manager import ManagedManagerState
         from footballworld.managed_batch import ManagedBatchState
         self.state = ManagedBatchState(rollout, setup, management, roster, pstate,
@@ -218,16 +229,26 @@ class TrainEnv:
             self.meta[name][rows] = meta[name][:k]
 
     # ----- segment 진행 -----
-    def set_params(self, actor_params, opp_params=None, deterministic=False, salt=0, act_rule=False):
+    def set_params(self, actor_params, opp_params=None, deterministic=False, salt=0, act_rule=False,
+                   opp_stacked=False):
+        """opp_params: actor 하나(K=1) 또는 opp_stacked=True면 앞 축 K로 쌓은 묶음."""
+        if opp_params is None:
+            opp_params = actor_params
+        if not opp_stacked:
+            opp_params = jax.tree.map(lambda x: x[None], opp_params)
+        self._adv.params = (actor_params, opp_params)
         ex = self.state.player_policy_state.extra
-        bcast = lambda p: jax.tree.map(lambda x: jnp.broadcast_to(x, (self.B, *x.shape)), p)
-        ex = ex._replace(params=bcast(actor_params),
-                         opp_params=bcast(opp_params) if opp_params is not None else ex.opp_params,
-                         deterministic=jnp.full((self.B,), deterministic),
-                         act_rule=jnp.full((self.B,), act_rule), salt=jnp.full((self.B,), salt, jnp.int32))
+        ex = ex._replace(deterministic=jnp.broadcast_to(jnp.asarray(deterministic, jnp.bool_), (self.B,)),
+                         act_rule=jnp.broadcast_to(jnp.asarray(act_rule, jnp.bool_), (self.B,)), salt=jnp.full((self.B,), salt, jnp.int32))
         self.state = self.state._replace(player_policy_state=self.state.player_policy_state._replace(extra=ex))
 
-    def run_segment(self) -> Segment:
+    def run_steps(self, n: int) -> np.ndarray:
+        """버퍼와 무관하게 n step 진행 (평가용). 행별 실제 진행 step을 반환."""
+        res = self.runner.run(self.state, self.squad, self.keys, num_steps=n, apply_opening_formation=False)
+        self.state = res.state
+        return np.asarray(res.steps_executed)
+
+    def run_segment(self, to_host: bool = True) -> Segment:
         ps = self.state.player_policy_state
         self.state = self.state._replace(player_policy_state=ps._replace(extra=ps.extra._replace(t=jnp.zeros((self.B,), jnp.int32))))
         res = self.runner.run(self.state, self.squad, self.keys, num_steps=self.T, apply_opening_formation=False)
@@ -239,6 +260,6 @@ class TrainEnv:
         final_score = np.stack([score[np.arange(self.B), np.maximum(our, 0)],
                                 score[np.arange(self.B), 1 - np.maximum(our, 0)]], -1)
         steps = np.asarray(res.steps_executed)
-        return Segment(jax.device_get(ex.buf), steps, steps < self.T, final_score,
+        return Segment(jax.device_get(ex.buf) if to_host else ex.buf, steps, steps < self.T, final_score,
                        *jax.device_get((nf, na, nact)), our.copy(), self.meta["opp_plan"].copy(),
                        self.meta["opp_nn"].copy())
