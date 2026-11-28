@@ -71,13 +71,23 @@ def make_buffer(T, n_feat):
                   z(T, dt=jnp.int32))
 
 
-def make_override(env, T):
+def make_override(env, T, opp_nn_enabled=True):
+    """opp_nn_enabled=False(정적)면 상대 신경망 계산을 아예 하지 않고 우리 팀 11명 특성만 만든다."""
     half_len = float(env.stadium.half_length)
 
     def override(obs, roster, rule_action, extra: Extra, match_key, params):
         """params = (우리 actor, 상대 actor K개를 앞 축으로 쌓은 것). 경기마다 복사되지 않는다."""
         actor, opp_stack = params
-        feats, avail, active = encode(env, obs, roster, extra.tactics)
+        our0 = jnp.maximum(extra.our_team, 0)
+        sel0 = team_slots(roster.team_id, our0)
+        if opp_nn_enabled:
+            feats, avail, active = encode(env, obs, roster, extra.tactics)
+        else:  # 우리 팀만 계산해서 22칸 배열 자리에 넣는다
+            f_s, a_s, ac_s = encode(env, obs, roster, extra.tactics, observers=sel0)
+            n = roster.team_id.shape[0]
+            feats = jnp.zeros((n, f_s.shape[-1]), f_s.dtype).at[sel0].set(f_s)
+            avail = jnp.zeros((n, a_s.shape[-1]), bool).at[sel0].set(a_s)
+            active = jnp.zeros((n,), bool).at[sel0].set(ac_s)
         tick = jnp.asarray(obs.match.control_tick, jnp.int32).reshape(-1)[0]
         key = jax.random.fold_in(jax.random.fold_in(match_key, tick), extra.salt)
         ko, kp = jax.random.split(key)
@@ -85,9 +95,12 @@ def make_override(env, T):
         sel = team_slots(roster.team_id, our)
         osel = team_slots(roster.team_id, 1 - our)
         i, c, lp = sample_action(actor, feats[sel], avail[sel], ko, extra.deterministic)
-        K = jax.tree.leaves(opp_stack)[0].shape[0]
+        K = jax.tree.leaves(opp_stack)[0].shape[0] if opp_nn_enabled else 0
         outs = [sample_action(jax.tree.map(lambda x: x[k], opp_stack), feats[osel], avail[osel], kp,
                               extra.deterministic) for k in range(K)]
+        if K == 0:
+            outs = [(jnp.zeros((TEAM,), jnp.int32), jnp.zeros((TEAM, N_CONT)), None)]
+            K = 1
         pick = jax.nn.one_hot(extra.opp_idx, K, dtype=jnp.bool_)
         oi = sum(jnp.where(pick[k], o[0], 0) for k, o in enumerate(outs))
         oc = sum(jnp.where(pick[k], o[1], 0.0) for k, o in enumerate(outs))
@@ -145,13 +158,13 @@ class Segment(NamedTuple):
 
 class TrainEnv:
     def __init__(self, env: FootballWorld, actor_params, n_feat: int, batch: int, T: int,
-                 sampler, chunk: int = 100):
+                 sampler, chunk: int = 100, opp_nn_enabled: bool = True):
         """sampler(rng, k) -> list of (Opening, match_key_int, manager_plans(2,), our_team, opp_nn[, player_plans(2,)[, opp_idx]])
         player_plans: 규칙 선수 정책의 팀별 전술(생략 시 manager_plans). BC 교사 전술을 감독 전술과 따로 둘 때 쓴다."""
         self.env, self.B, self.T, self.n_feat, self.sampler = env, batch, T, n_feat, sampler
         rule_player, _ = rule_policies(env, (TACTICS[0], TACTICS[0]))
         managers = tuple(rule_policies(env, (t, t))[1] for t in TACTICS)
-        self.player = TrainLeaguePlayer(env, rule_player, make_override(env, T),
+        self.player = TrainLeaguePlayer(env, rule_player, make_override(env, T, opp_nn_enabled),
                                         extra_init=lambda o, r: None)
         lib_runner = make_vmap_managed_batch_runner(env, player_policy=self.player,
                                                     manager_policy=MultiPlanManager(managers), chunk_steps=chunk)
@@ -260,6 +273,7 @@ class TrainEnv:
         final_score = np.stack([score[np.arange(self.B), np.maximum(our, 0)],
                                 score[np.arange(self.B), 1 - np.maximum(our, 0)]], -1)
         steps = np.asarray(res.steps_executed)
+        nxt = jax.device_get((nf, na, nact)) if to_host else (nf, na, nact)
         return Segment(jax.device_get(ex.buf) if to_host else ex.buf, steps, steps < self.T, final_score,
-                       *jax.device_get((nf, na, nact)), our.copy(), self.meta["opp_plan"].copy(),
+                       *nxt, our.copy(), self.meta["opp_plan"].copy(),
                        self.meta["opp_nn"].copy())

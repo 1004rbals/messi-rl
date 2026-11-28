@@ -112,17 +112,21 @@ def encode_one(n_obs, roster_n, team_id, tactics: Tactics, own):
     return jnp.where(n_obs.valid, feat, 0.0)
 
 
-def encode(env, obs_si, roster, tactics: Tactics):
-    """관측자 22명 전부 → [22, F] 특성, [22, 6] 의도 가용 마스크, [22] 행동 가능 여부."""
+def encode(env, obs_si, roster, tactics: Tactics, observers=None):
+    """관측자 → [K, F] 특성, [K, 6] 의도 가용 마스크, [K] 행동 가능 여부.
+    observers=None이면 22명 전부, 아니면 그 관측자 슬롯들만 계산한다(계산량 절약)."""
+    if observers is not None:
+        obs_si = jax.tree.map(lambda x: x[observers], obs_si)
     ctx = env.normalization_context()
     n_obs = normalize_observation(obs_si, ctx)
     roster_n = normalize_roster_metadata(roster, ctx)
-    own = jnp.asarray(roster.team_id, jnp.int32)
+    me = jnp.asarray(obs_si.self_state.player_index, jnp.int32)
+    own = jnp.asarray(roster.team_id, jnp.int32)[jnp.clip(me, 0, roster.team_id.shape[0] - 1)]
     feats = jax.vmap(encode_one, in_axes=(0, None, None, None, 0))(n_obs, roster_n, roster.team_id, tactics, own)
     avail = intent_availability_hint(obs_si, roster, ball=env.ball, stadium=env.stadium, reach=env.reach,
                                      scale=env.action_scale, body=env.body)
-    n = own.shape[0]
-    idx = jnp.arange(n)
-    active = obs_si.valid & obs_si.players.on_pitch[idx, idx] & ~obs_si.players.sent_off[idx, idx]
+    k = jnp.arange(me.shape[0])
+    safe = jnp.clip(me, 0, roster.team_id.shape[0] - 1)
+    active = obs_si.valid & obs_si.players.on_pitch[k, safe] & ~obs_si.players.sent_off[k, safe]
     avail = avail.at[:, 0].set(True)  # MOVE는 항상 가능 (마스크가 전부 False가 되는 것을 막음)
     return feats, avail, active

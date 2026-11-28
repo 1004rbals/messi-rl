@@ -1,0 +1,7077 @@
+{
+ "ckpt": "runs/20261128-1432_ppo_test1h/ckpt.pkl",
+ "pool": "eval24",
+ "seeds": "900000-900023",
+ "opponents": [
+  "salida_lavolpiana",
+  "juego_de_posicion",
+  "gegenpress",
+  "catenaccio",
+  "zona_mista"
+ ],
+ "modes": [
+  "det"
+ ],
+ "teacher": "gegenpress",
+ "wall_s": 4371.5,
+ "summary": {
+  "det": {
+   "avg_points": 2.2041666666666666,
+   "worst_points": 2.0208333333333335
+  }
+ },
+ "table": {
+  "det vs salida_lavolpiana": {
+   "n": 48,
+   "win": 0.6458333333333334,
+   "draw": 0.2916666666666667,
+   "loss": 0.0625,
+   "points_per_match": 2.2291666666666665,
+   "goal_diff": 1.125,
+   "goals_for": 1.4583333333333333,
+   "goals_against": 0.3333333333333333,
+   "intents_per_match": {
+    "MOVE": 640037.8333333334,
+    "CONTROL": 2442.0833333333335,
+    "PASS": 325.9583333333333,
+    "SHOT": 63.791666666666664,
+    "CLEAR": 2.1458333333333335,
+    "CHALLENGE": 452.375
+   }
+  },
+  "det vs juego_de_posicion": {
+   "n": 48,
+   "win": 0.5833333333333334,
+   "draw": 0.2708333333333333,
+   "loss": 0.14583333333333334,
+   "points_per_match": 2.0208333333333335,
+   "goal_diff": 0.9375,
+   "goals_for": 1.4583333333333333,
+   "goals_against": 0.5208333333333334,
+   "intents_per_match": {
+    "MOVE": 642360.4375,
+    "CONTROL": 2400.7708333333335,
+    "PASS": 345.1041666666667,
+    "SHOT": 57.1875,
+    "CLEAR": 2.7291666666666665,
+    "CHALLENGE": 451.125
+   }
+  },
+  "det vs gegenpress": {
+   "n": 48,
+   "win": 0.6666666666666666,
+   "draw": 0.1875,
+   "loss": 0.14583333333333334,
+   "points_per_match": 2.1875,
+   "goal_diff": 1.0625,
+   "goals_for": 1.5833333333333333,
+   "goals_against": 0.5208333333333334,
+   "intents_per_match": {
+    "MOVE": 633541.4166666666,
+    "CONTROL": 2441.2291666666665,
+    "PASS": 333.6041666666667,
+    "SHOT": 60.416666666666664,
+    "CLEAR": 2.25,
+    "CHALLENGE": 463.8541666666667
+   }
+  },
+  "det vs catenaccio": {
+   "n": 48,
+   "win": 0.7291666666666666,
+   "draw": 0.16666666666666666,
+   "loss": 0.10416666666666667,
+   "points_per_match": 2.3541666666666665,
+   "goal_diff": 1.0625,
+   "goals_for": 1.5625,
+   "goals_against": 0.5,
+   "intents_per_match": {
+    "MOVE": 640962.5833333334,
+    "CONTROL": 2415.0833333333335,
+    "PASS": 337.0,
+    "SHOT": 59.4375,
+    "CLEAR": 2.8333333333333335,
+    "CHALLENGE": 486.9375
+   }
+  },
+  "det vs zona_mista": {
+   "n": 48,
+   "win": 0.6458333333333334,
+   "draw": 0.2916666666666667,
+   "loss": 0.0625,
+   "points_per_match": 2.2291666666666665,
+   "goal_diff": 1.0625,
+   "goals_for": 1.4375,
+   "goals_against": 0.375,
+   "intents_per_match": {
+    "MOVE": 644637.5833333334,
+    "CONTROL": 2380.0833333333335,
+    "PASS": 355.25,
+    "SHOT": 62.333333333333336,
+    "CLEAR": 2.7291666666666665,
+    "CHALLENGE": 439.3958333333333
+   }
+  }
+ },
+ "matches": [
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900000,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 59270,
+   "intents": [
+    648668,
+    2472,
+    329,
+    46,
+    5,
+    450
+   ],
+   "opp_intents": [
+    644038,
+    5754,
+    1864,
+    3,
+    65,
+    246
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900000,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "catenaccio"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 59935,
+   "intents": [
+    655839,
+    2608,
+    306,
+    72,
+    5,
+    455
+   ],
+   "opp_intents": [
+    651866,
+    5318,
+    1801,
+    1,
+    57,
+    242
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900001,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 59054,
+   "intents": [
+    646213,
+    2485,
+    341,
+    80,
+    0,
+    475
+   ],
+   "opp_intents": [
+    641871,
+    5576,
+    1855,
+    0,
+    73,
+    219
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900001,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 58348,
+   "intents": [
+    638547,
+    2399,
+    308,
+    72,
+    5,
+    497
+   ],
+   "opp_intents": [
+    634161,
+    5467,
+    1910,
+    2,
+    55,
+    233
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900002,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 57630,
+   "intents": [
+    630359,
+    2624,
+    343,
+    76,
+    5,
+    523
+   ],
+   "opp_intents": [
+    626339,
+    5463,
+    1868,
+    3,
+    46,
+    211
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900002,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "gegenpress"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 58062,
+   "intents": [
+    635656,
+    2269,
+    258,
+    76,
+    1,
+    422
+   ],
+   "opp_intents": [
+    631088,
+    5409,
+    1915,
+    0,
+    67,
+    203
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900003,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 2,
+   "goals_against": 2,
+   "steps": 59628,
+   "intents": [
+    652389,
+    2580,
+    385,
+    55,
+    4,
+    495
+   ],
+   "opp_intents": [
+    648176,
+    5672,
+    1739,
+    4,
+    57,
+    260
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900003,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 61197,
+   "intents": [
+    670635,
+    1885,
+    239,
+    69,
+    2,
+    337
+   ],
+   "opp_intents": [
+    553745,
+    5771,
+    1817,
+    2,
+    90,
+    192
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900004,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 58116,
+   "intents": [
+    584049,
+    2250,
+    218,
+    36,
+    0,
+    351
+   ],
+   "opp_intents": [
+    614765,
+    5606,
+    1789,
+    0,
+    51,
+    183
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900004,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "juego_de_posicion"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 59498,
+   "intents": [
+    650896,
+    2738,
+    325,
+    92,
+    15,
+    412
+   ],
+   "opp_intents": [
+    646894,
+    5460,
+    1814,
+    2,
+    61,
+    247
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900005,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 58149,
+   "intents": [
+    636581,
+    2251,
+    325,
+    56,
+    0,
+    426
+   ],
+   "opp_intents": [
+    631783,
+    5659,
+    1925,
+    0,
+    51,
+    221
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900005,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "catenaccio"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 59591,
+   "intents": [
+    652265,
+    2348,
+    378,
+    49,
+    3,
+    458
+   ],
+   "opp_intents": [
+    647953,
+    5378,
+    1886,
+    0,
+    52,
+    232
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900006,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 59368,
+   "intents": [
+    613224,
+    2363,
+    377,
+    56,
+    3,
+    452
+   ],
+   "opp_intents": [
+    644352,
+    5460,
+    1840,
+    4,
+    58,
+    198
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900006,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58155,
+   "intents": [
+    636379,
+    2532,
+    306,
+    72,
+    3,
+    413
+   ],
+   "opp_intents": [
+    631967,
+    5522,
+    1871,
+    0,
+    73,
+    272
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900007,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 4,
+   "goals_against": 1,
+   "steps": 58992,
+   "intents": [
+    645549,
+    2559,
+    375,
+    55,
+    2,
+    372
+   ],
+   "opp_intents": [
+    641399,
+    5519,
+    1705,
+    4,
+    52,
+    233
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900007,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "gegenpress"
+   ],
+   "goals_for": 4,
+   "goals_against": 0,
+   "steps": 58722,
+   "intents": [
+    642613,
+    2478,
+    322,
+    59,
+    3,
+    467
+   ],
+   "opp_intents": [
+    638274,
+    5519,
+    1832,
+    0,
+    60,
+    257
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900008,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 58766,
+   "intents": [
+    642968,
+    2533,
+    341,
+    82,
+    0,
+    502
+   ],
+   "opp_intents": [
+    638727,
+    5543,
+    1847,
+    1,
+    64,
+    244
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900008,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "zona_mista"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 58022,
+   "intents": [
+    635141,
+    2196,
+    375,
+    45,
+    0,
+    485
+   ],
+   "opp_intents": [
+    630813,
+    5267,
+    1887,
+    1,
+    51,
+    223
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900009,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 59469,
+   "intents": [
+    650805,
+    2405,
+    352,
+    80,
+    2,
+    515
+   ],
+   "opp_intents": [
+    646394,
+    5617,
+    1852,
+    3,
+    49,
+    244
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900009,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "juego_de_posicion"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 60543,
+   "intents": [
+    629623,
+    2602,
+    373,
+    43,
+    1,
+    410
+   ],
+   "opp_intents": [
+    658689,
+    5346,
+    1698,
+    7,
+    37,
+    196
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900010,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 57730,
+   "intents": [
+    631782,
+    2392,
+    343,
+    61,
+    1,
+    451
+   ],
+   "opp_intents": [
+    627240,
+    5585,
+    1910,
+    1,
+    57,
+    237
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900010,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "catenaccio"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 58447,
+   "intents": [
+    639342,
+    2574,
+    314,
+    63,
+    3,
+    425
+   ],
+   "opp_intents": [
+    635039,
+    5754,
+    1792,
+    1,
+    69,
+    262
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900011,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 3,
+   "goals_against": 2,
+   "steps": 60583,
+   "intents": [
+    662942,
+    2534,
+    359,
+    72,
+    7,
+    499
+   ],
+   "opp_intents": [
+    658782,
+    5553,
+    1749,
+    4,
+    88,
+    237
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900011,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 59341,
+   "intents": [
+    649326,
+    2660,
+    289,
+    53,
+    0,
+    423
+   ],
+   "opp_intents": [
+    645077,
+    5568,
+    1844,
+    0,
+    50,
+    212
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900012,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 57829,
+   "intents": [
+    632769,
+    2463,
+    303,
+    74,
+    1,
+    509
+   ],
+   "opp_intents": [
+    627993,
+    5885,
+    1949,
+    0,
+    42,
+    250
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900012,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "gegenpress"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 58658,
+   "intents": [
+    642005,
+    2449,
+    315,
+    65,
+    3,
+    401
+   ],
+   "opp_intents": [
+    637492,
+    5656,
+    1852,
+    1,
+    69,
+    168
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900013,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58902,
+   "intents": [
+    644439,
+    2599,
+    345,
+    59,
+    3,
+    477
+   ],
+   "opp_intents": [
+    640346,
+    5461,
+    1775,
+    1,
+    69,
+    270
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900013,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "zona_mista"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58893,
+   "intents": [
+    644492,
+    2518,
+    292,
+    77,
+    0,
+    444
+   ],
+   "opp_intents": [
+    640240,
+    5443,
+    1855,
+    0,
+    58,
+    227
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900014,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 58696,
+   "intents": [
+    642399,
+    2435,
+    330,
+    72,
+    0,
+    420
+   ],
+   "opp_intents": [
+    637865,
+    5698,
+    1847,
+    3,
+    49,
+    194
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900014,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "juego_de_posicion"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58919,
+   "intents": [
+    644562,
+    2654,
+    302,
+    76,
+    3,
+    512
+   ],
+   "opp_intents": [
+    640261,
+    5667,
+    1892,
+    0,
+    63,
+    226
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900015,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 57863,
+   "intents": [
+    633340,
+    2303,
+    360,
+    34,
+    2,
+    454
+   ],
+   "opp_intents": [
+    628460,
+    5864,
+    1897,
+    0,
+    45,
+    227
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900015,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "catenaccio"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 57632,
+   "intents": [
+    630939,
+    2229,
+    299,
+    52,
+    0,
+    433
+   ],
+   "opp_intents": [
+    625934,
+    5903,
+    1834,
+    4,
+    63,
+    214
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900016,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 59215,
+   "intents": [
+    629266,
+    2775,
+    366,
+    58,
+    2,
+    477
+   ],
+   "opp_intents": [
+    643722,
+    5462,
+    1876,
+    0,
+    37,
+    268
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900016,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58011,
+   "intents": [
+    635022,
+    2320,
+    290,
+    72,
+    0,
+    417
+   ],
+   "opp_intents": [
+    630329,
+    5535,
+    1978,
+    0,
+    58,
+    221
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900017,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 57650,
+   "intents": [
+    630975,
+    2342,
+    336,
+    66,
+    0,
+    431
+   ],
+   "opp_intents": [
+    626312,
+    5670,
+    1900,
+    1,
+    50,
+    217
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900017,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "gegenpress"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 57538,
+   "intents": [
+    629978,
+    2220,
+    231,
+    53,
+    0,
+    436
+   ],
+   "opp_intents": [
+    624835,
+    5872,
+    1970,
+    0,
+    36,
+    205
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900018,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 2,
+   "goals_against": 2,
+   "steps": 59448,
+   "intents": [
+    650477,
+    2565,
+    344,
+    60,
+    5,
+    477
+   ],
+   "opp_intents": [
+    646362,
+    5473,
+    1798,
+    3,
+    61,
+    231
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900018,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "zona_mista"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58799,
+   "intents": [
+    643311,
+    2544,
+    409,
+    39,
+    0,
+    486
+   ],
+   "opp_intents": [
+    638981,
+    5704,
+    1814,
+    0,
+    28,
+    262
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900019,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58789,
+   "intents": [
+    643468,
+    2306,
+    356,
+    74,
+    2,
+    473
+   ],
+   "opp_intents": [
+    638959,
+    5603,
+    1872,
+    2,
+    54,
+    189
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900019,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "juego_de_posicion"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 58044,
+   "intents": [
+    635478,
+    2161,
+    291,
+    71,
+    1,
+    482
+   ],
+   "opp_intents": [
+    630681,
+    5624,
+    1887,
+    1,
+    67,
+    224
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900020,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 59089,
+   "intents": [
+    646585,
+    2586,
+    325,
+    58,
+    0,
+    425
+   ],
+   "opp_intents": [
+    642273,
+    5562,
+    1828,
+    2,
+    59,
+    255
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900020,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "catenaccio"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 59080,
+   "intents": [
+    646707,
+    2313,
+    336,
+    76,
+    0,
+    448
+   ],
+   "opp_intents": [
+    642130,
+    5583,
+    1840,
+    2,
+    53,
+    272
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900021,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 4,
+   "goals_against": 0,
+   "steps": 59109,
+   "intents": [
+    646764,
+    2516,
+    364,
+    68,
+    1,
+    486
+   ],
+   "opp_intents": [
+    642557,
+    5536,
+    1792,
+    1,
+    58,
+    255
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900021,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 57679,
+   "intents": [
+    631020,
+    2524,
+    328,
+    65,
+    8,
+    524
+   ],
+   "opp_intents": [
+    626533,
+    5777,
+    1882,
+    1,
+    46,
+    230
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900022,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 59592,
+   "intents": [
+    652041,
+    2554,
+    344,
+    82,
+    0,
+    491
+   ],
+   "opp_intents": [
+    647830,
+    5566,
+    1836,
+    5,
+    58,
+    217
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900022,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "gegenpress"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58017,
+   "intents": [
+    635236,
+    2225,
+    280,
+    52,
+    0,
+    394
+   ],
+   "opp_intents": [
+    630329,
+    5707,
+    1884,
+    0,
+    53,
+    214
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900023,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58006,
+   "intents": [
+    634902,
+    2428,
+    307,
+    58,
+    1,
+    370
+   ],
+   "opp_intents": [
+    630295,
+    5612,
+    1888,
+    2,
+    52,
+    217
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "salida_lavolpiana",
+   "seed": 900023,
+   "side": 1,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "zona_mista"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 57930,
+   "intents": [
+    633850,
+    2454,
+    312,
+    81,
+    1,
+    532
+   ],
+   "opp_intents": [
+    629151,
+    5896,
+    1881,
+    1,
+    53,
+    248
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900000,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "juego_de_posicion"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 57846,
+   "intents": [
+    633319,
+    2141,
+    352,
+    39,
+    0,
+    455
+   ],
+   "opp_intents": [
+    628311,
+    5804,
+    1953,
+    3,
+    34,
+    201
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900000,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "catenaccio"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 58782,
+   "intents": [
+    643683,
+    2148,
+    299,
+    46,
+    0,
+    426
+   ],
+   "opp_intents": [
+    638750,
+    5610,
+    1914,
+    1,
+    77,
+    250
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900001,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "juego_de_posicion"
+   ],
+   "goals_for": 7,
+   "goals_against": 1,
+   "steps": 58188,
+   "intents": [
+    636636,
+    2547,
+    353,
+    55,
+    0,
+    477
+   ],
+   "opp_intents": [
+    632389,
+    5496,
+    1813,
+    2,
+    76,
+    292
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900001,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 59429,
+   "intents": [
+    650135,
+    2638,
+    344,
+    67,
+    2,
+    533
+   ],
+   "opp_intents": [
+    645998,
+    5508,
+    1887,
+    0,
+    68,
+    258
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900002,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "juego_de_posicion"
+   ],
+   "goals_for": 4,
+   "goals_against": 1,
+   "steps": 58399,
+   "intents": [
+    638953,
+    2504,
+    335,
+    58,
+    0,
+    539
+   ],
+   "opp_intents": [
+    634493,
+    5674,
+    1947,
+    2,
+    51,
+    222
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900002,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "gegenpress"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58641,
+   "intents": [
+    642057,
+    2268,
+    315,
+    64,
+    0,
+    347
+   ],
+   "opp_intents": [
+    637483,
+    5411,
+    1889,
+    0,
+    48,
+    220
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900003,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "juego_de_posicion"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 59218,
+   "intents": [
+    647823,
+    2617,
+    382,
+    69,
+    3,
+    504
+   ],
+   "opp_intents": [
+    643633,
+    5529,
+    1899,
+    1,
+    49,
+    287
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900003,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58355,
+   "intents": [
+    638851,
+    2226,
+    309,
+    49,
+    7,
+    463
+   ],
+   "opp_intents": [
+    634018,
+    5728,
+    1812,
+    0,
+    73,
+    274
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900004,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "juego_de_posicion"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 57601,
+   "intents": [
+    630294,
+    2412,
+    424,
+    57,
+    5,
+    419
+   ],
+   "opp_intents": [
+    626062,
+    5475,
+    1785,
+    6,
+    36,
+    247
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900004,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "juego_de_posicion"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 58755,
+   "intents": [
+    643035,
+    2420,
+    293,
+    66,
+    2,
+    489
+   ],
+   "opp_intents": [
+    638557,
+    5573,
+    1920,
+    2,
+    36,
+    217
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900005,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "juego_de_posicion"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58147,
+   "intents": [
+    636446,
+    2212,
+    386,
+    58,
+    10,
+    505
+   ],
+   "opp_intents": [
+    632189,
+    5304,
+    1826,
+    2,
+    42,
+    254
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900005,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "catenaccio"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 59087,
+   "intents": [
+    646680,
+    2358,
+    393,
+    55,
+    4,
+    467
+   ],
+   "opp_intents": [
+    642451,
+    5322,
+    1844,
+    1,
+    73,
+    266
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900006,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "juego_de_posicion"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58757,
+   "intents": [
+    643261,
+    2257,
+    353,
+    52,
+    2,
+    402
+   ],
+   "opp_intents": [
+    638745,
+    5329,
+    1976,
+    2,
+    34,
+    241
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900006,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 0,
+   "goals_against": 3,
+   "steps": 58347,
+   "intents": [
+    638968,
+    2049,
+    331,
+    52,
+    12,
+    405
+   ],
+   "opp_intents": [
+    634486,
+    5227,
+    1836,
+    5,
+    65,
+    198
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900007,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "juego_de_posicion"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 57974,
+   "intents": [
+    634350,
+    2510,
+    331,
+    49,
+    1,
+    473
+   ],
+   "opp_intents": [
+    629807,
+    5741,
+    1894,
+    2,
+    55,
+    215
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900007,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "gegenpress"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 58033,
+   "intents": [
+    635028,
+    2528,
+    359,
+    52,
+    2,
+    394
+   ],
+   "opp_intents": [
+    630947,
+    5210,
+    1892,
+    0,
+    70,
+    244
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900008,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "juego_de_posicion"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 59010,
+   "intents": [
+    645725,
+    2491,
+    335,
+    86,
+    4,
+    469
+   ],
+   "opp_intents": [
+    641485,
+    5422,
+    1899,
+    2,
+    52,
+    250
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900008,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58460,
+   "intents": [
+    640036,
+    2274,
+    308,
+    58,
+    0,
+    384
+   ],
+   "opp_intents": [
+    635415,
+    5506,
+    1844,
+    1,
+    75,
+    219
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900009,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "juego_de_posicion"
+   ],
+   "goals_for": 2,
+   "goals_against": 2,
+   "steps": 58909,
+   "intents": [
+    644270,
+    2674,
+    434,
+    49,
+    7,
+    565
+   ],
+   "opp_intents": [
+    640635,
+    5302,
+    1727,
+    5,
+    51,
+    279
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900009,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "juego_de_posicion"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 59109,
+   "intents": [
+    646868,
+    2547,
+    306,
+    68,
+    1,
+    409
+   ],
+   "opp_intents": [
+    642520,
+    5568,
+    1819,
+    1,
+    68,
+    223
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900010,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "juego_de_posicion"
+   ],
+   "goals_for": 4,
+   "goals_against": 0,
+   "steps": 58929,
+   "intents": [
+    644691,
+    2547,
+    400,
+    54,
+    0,
+    527
+   ],
+   "opp_intents": [
+    640546,
+    5542,
+    1814,
+    1,
+    57,
+    259
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900010,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "catenaccio"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 58359,
+   "intents": [
+    638866,
+    2317,
+    311,
+    43,
+    0,
+    412
+   ],
+   "opp_intents": [
+    634277,
+    5550,
+    1824,
+    1,
+    68,
+    229
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900011,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "juego_de_posicion"
+   ],
+   "goals_for": 2,
+   "goals_against": 2,
+   "steps": 59187,
+   "intents": [
+    647826,
+    2346,
+    353,
+    48,
+    5,
+    479
+   ],
+   "opp_intents": [
+    643426,
+    5570,
+    1754,
+    6,
+    72,
+    229
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900011,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 59820,
+   "intents": [
+    654621,
+    2567,
+    340,
+    82,
+    0,
+    410
+   ],
+   "opp_intents": [
+    650399,
+    5390,
+    1897,
+    2,
+    61,
+    271
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900012,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "juego_de_posicion"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58432,
+   "intents": [
+    613771,
+    2186,
+    374,
+    54,
+    0,
+    446
+   ],
+   "opp_intents": [
+    634842,
+    5694,
+    1930,
+    2,
+    37,
+    247
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900012,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "gegenpress"
+   ],
+   "goals_for": 3,
+   "goals_against": 1,
+   "steps": 57791,
+   "intents": [
+    632701,
+    2189,
+    314,
+    68,
+    21,
+    408
+   ],
+   "opp_intents": [
+    627862,
+    5655,
+    1909,
+    4,
+    45,
+    226
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900013,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "juego_de_posicion"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58775,
+   "intents": [
+    642874,
+    2839,
+    331,
+    51,
+    0,
+    430
+   ],
+   "opp_intents": [
+    638582,
+    5659,
+    1943,
+    1,
+    39,
+    301
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900013,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "zona_mista"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 60072,
+   "intents": [
+    657557,
+    2417,
+    296,
+    63,
+    18,
+    441
+   ],
+   "opp_intents": [
+    652986,
+    5668,
+    1847,
+    2,
+    66,
+    223
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900014,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "juego_de_posicion"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 59132,
+   "intents": [
+    647062,
+    2515,
+    341,
+    67,
+    1,
+    466
+   ],
+   "opp_intents": [
+    642749,
+    5497,
+    1895,
+    1,
+    54,
+    256
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900014,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "juego_de_posicion"
+   ],
+   "goals_for": 3,
+   "goals_against": 3,
+   "steps": 57966,
+   "intents": [
+    634215,
+    2516,
+    292,
+    62,
+    1,
+    540
+   ],
+   "opp_intents": [
+    629788,
+    5755,
+    1757,
+    6,
+    58,
+    262
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900015,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "juego_de_posicion"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 60157,
+   "intents": [
+    658801,
+    2172,
+    366,
+    41,
+    0,
+    347
+   ],
+   "opp_intents": [
+    653906,
+    5570,
+    1982,
+    0,
+    51,
+    218
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900015,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "catenaccio"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 59088,
+   "intents": [
+    646768,
+    2301,
+    343,
+    56,
+    2,
+    498
+   ],
+   "opp_intents": [
+    642201,
+    5663,
+    1834,
+    3,
+    49,
+    218
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900016,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "juego_de_posicion"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 59485,
+   "intents": [
+    650833,
+    2571,
+    400,
+    63,
+    0,
+    468
+   ],
+   "opp_intents": [
+    647010,
+    5203,
+    1780,
+    3,
+    72,
+    267
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900016,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 58456,
+   "intents": [
+    640028,
+    2212,
+    297,
+    46,
+    0,
+    433
+   ],
+   "opp_intents": [
+    635267,
+    5487,
+    1959,
+    1,
+    59,
+    243
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900017,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "juego_de_posicion"
+   ],
+   "goals_for": 1,
+   "goals_against": 2,
+   "steps": 58194,
+   "intents": [
+    636697,
+    2580,
+    354,
+    57,
+    5,
+    441
+   ],
+   "opp_intents": [
+    632483,
+    5484,
+    1854,
+    3,
+    62,
+    248
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900017,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "gegenpress"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58581,
+   "intents": [
+    624601,
+    2249,
+    280,
+    45,
+    4,
+    358
+   ],
+   "opp_intents": [
+    636940,
+    5244,
+    1937,
+    0,
+    55,
+    215
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900018,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "juego_de_posicion"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58508,
+   "intents": [
+    640339,
+    2384,
+    360,
+    48,
+    0,
+    457
+   ],
+   "opp_intents": [
+    635885,
+    5500,
+    1946,
+    1,
+    54,
+    202
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900018,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "zona_mista"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 59045,
+   "intents": [
+    646149,
+    2497,
+    357,
+    59,
+    0,
+    433
+   ],
+   "opp_intents": [
+    626583,
+    5612,
+    1914,
+    0,
+    90,
+    263
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900019,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "juego_de_posicion"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 59278,
+   "intents": [
+    648382,
+    2697,
+    395,
+    55,
+    1,
+    528
+   ],
+   "opp_intents": [
+    644202,
+    5703,
+    1820,
+    2,
+    48,
+    283
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900019,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "juego_de_posicion"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58171,
+   "intents": [
+    636780,
+    2271,
+    310,
+    68,
+    3,
+    449
+   ],
+   "opp_intents": [
+    632113,
+    5611,
+    1856,
+    3,
+    50,
+    248
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900020,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "juego_de_posicion"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 59730,
+   "intents": [
+    653884,
+    2274,
+    363,
+    59,
+    4,
+    446
+   ],
+   "opp_intents": [
+    649389,
+    5458,
+    1873,
+    3,
+    43,
+    264
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900020,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "catenaccio"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 58218,
+   "intents": [
+    637371,
+    2211,
+    335,
+    46,
+    0,
+    435
+   ],
+   "opp_intents": [
+    632517,
+    5710,
+    1866,
+    1,
+    44,
+    260
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900021,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "juego_de_posicion"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 59890,
+   "intents": [
+    655549,
+    2370,
+    395,
+    59,
+    0,
+    417
+   ],
+   "opp_intents": [
+    651444,
+    5161,
+    1869,
+    1,
+    62,
+    253
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900021,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 2,
+   "steps": 58846,
+   "intents": [
+    644320,
+    2183,
+    305,
+    61,
+    0,
+    437
+   ],
+   "opp_intents": [
+    639340,
+    5661,
+    1947,
+    3,
+    81,
+    274
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900022,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "juego_de_posicion"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58912,
+   "intents": [
+    644580,
+    2587,
+    382,
+    59,
+    1,
+    423
+   ],
+   "opp_intents": [
+    640565,
+    5206,
+    1951,
+    0,
+    65,
+    245
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900022,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "gegenpress"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58427,
+   "intents": [
+    639813,
+    2076,
+    288,
+    63,
+    0,
+    457
+   ],
+   "opp_intents": [
+    635061,
+    5370,
+    1992,
+    0,
+    47,
+    227
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900023,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "juego_de_posicion"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 58904,
+   "intents": [
+    644347,
+    2683,
+    388,
+    48,
+    2,
+    476
+   ],
+   "opp_intents": [
+    640304,
+    5512,
+    1818,
+    2,
+    59,
+    249
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "juego_de_posicion",
+   "seed": 900023,
+   "side": 1,
+   "manager_plans": [
+    "juego_de_posicion",
+    "zona_mista"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 59728,
+   "intents": [
+    653457,
+    2659,
+    353,
+    71,
+    1,
+    467
+   ],
+   "opp_intents": [
+    649211,
+    5586,
+    1868,
+    3,
+    63,
+    277
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900000,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "gegenpress"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 58439,
+   "intents": [
+    639488,
+    2405,
+    332,
+    63,
+    1,
+    540
+   ],
+   "opp_intents": [
+    634699,
+    5892,
+    1854,
+    2,
+    37,
+    345
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900000,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "catenaccio"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 57083,
+   "intents": [
+    575202,
+    2029,
+    261,
+    38,
+    4,
+    307
+   ],
+   "opp_intents": [
+    619728,
+    6014,
+    1894,
+    4,
+    35,
+    238
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900001,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "gegenpress"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 57706,
+   "intents": [
+    631522,
+    2357,
+    315,
+    60,
+    1,
+    511
+   ],
+   "opp_intents": [
+    626585,
+    5958,
+    1866,
+    1,
+    43,
+    313
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900001,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 58768,
+   "intents": [
+    643219,
+    2373,
+    334,
+    92,
+    0,
+    430
+   ],
+   "opp_intents": [
+    638461,
+    5822,
+    1812,
+    0,
+    47,
+    306
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900002,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "gegenpress"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 58592,
+   "intents": [
+    623774,
+    2416,
+    377,
+    60,
+    0,
+    361
+   ],
+   "opp_intents": [
+    636597,
+    5719,
+    1853,
+    2,
+    65,
+    276
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900002,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "gegenpress"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 58331,
+   "intents": [
+    638843,
+    2080,
+    297,
+    47,
+    1,
+    373
+   ],
+   "opp_intents": [
+    633803,
+    5679,
+    1842,
+    7,
+    41,
+    269
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900003,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "gegenpress"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 57736,
+   "intents": [
+    631450,
+    2604,
+    422,
+    43,
+    4,
+    573
+   ],
+   "opp_intents": [
+    627053,
+    5897,
+    1767,
+    5,
+    42,
+    332
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900003,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58110,
+   "intents": [
+    610815,
+    2546,
+    348,
+    44,
+    6,
+    429
+   ],
+   "opp_intents": [
+    630887,
+    6154,
+    1812,
+    5,
+    43,
+    309
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900004,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "gegenpress"
+   ],
+   "goals_for": 3,
+   "goals_against": 3,
+   "steps": 58308,
+   "intents": [
+    637679,
+    2767,
+    375,
+    79,
+    0,
+    488
+   ],
+   "opp_intents": [
+    633430,
+    5826,
+    1719,
+    3,
+    60,
+    350
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900004,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "juego_de_posicion"
+   ],
+   "goals_for": 3,
+   "goals_against": 1,
+   "steps": 57861,
+   "intents": [
+    633261,
+    2302,
+    334,
+    54,
+    0,
+    520
+   ],
+   "opp_intents": [
+    628446,
+    5877,
+    1829,
+    3,
+    53,
+    263
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900005,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "gegenpress"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 58021,
+   "intents": [
+    634925,
+    2437,
+    342,
+    75,
+    2,
+    450
+   ],
+   "opp_intents": [
+    630327,
+    5672,
+    1844,
+    3,
+    61,
+    324
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900005,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "catenaccio"
+   ],
+   "goals_for": 4,
+   "goals_against": 1,
+   "steps": 58406,
+   "intents": [
+    636242,
+    2563,
+    372,
+    59,
+    1,
+    483
+   ],
+   "opp_intents": [
+    634426,
+    5896,
+    1776,
+    1,
+    66,
+    301
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900006,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "gegenpress"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58797,
+   "intents": [
+    643412,
+    2501,
+    341,
+    63,
+    0,
+    450
+   ],
+   "opp_intents": [
+    638774,
+    5832,
+    1809,
+    2,
+    47,
+    303
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900006,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58820,
+   "intents": [
+    643606,
+    2622,
+    276,
+    57,
+    2,
+    457
+   ],
+   "opp_intents": [
+    639240,
+    5591,
+    1842,
+    1,
+    67,
+    279
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900007,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "gegenpress"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 59700,
+   "intents": [
+    653152,
+    2619,
+    352,
+    78,
+    8,
+    491
+   ],
+   "opp_intents": [
+    648597,
+    5865,
+    1849,
+    3,
+    55,
+    331
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900007,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "gegenpress"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 57612,
+   "intents": [
+    615559,
+    2356,
+    336,
+    60,
+    2,
+    514
+   ],
+   "opp_intents": [
+    625815,
+    5770,
+    1821,
+    0,
+    40,
+    286
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900008,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "gegenpress"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 59238,
+   "intents": [
+    648180,
+    2632,
+    348,
+    62,
+    3,
+    393
+   ],
+   "opp_intents": [
+    643693,
+    5822,
+    1789,
+    2,
+    47,
+    265
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900008,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 58077,
+   "intents": [
+    635697,
+    2266,
+    350,
+    66,
+    0,
+    468
+   ],
+   "opp_intents": [
+    630582,
+    6079,
+    1881,
+    1,
+    37,
+    267
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900009,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "gegenpress"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 59376,
+   "intents": [
+    649701,
+    2558,
+    345,
+    43,
+    3,
+    486
+   ],
+   "opp_intents": [
+    645197,
+    5827,
+    1709,
+    6,
+    82,
+    315
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900009,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "juego_de_posicion"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58175,
+   "intents": [
+    636362,
+    2625,
+    332,
+    92,
+    11,
+    503
+   ],
+   "opp_intents": [
+    632198,
+    5568,
+    1794,
+    1,
+    65,
+    299
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900010,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "gegenpress"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 58389,
+   "intents": [
+    638702,
+    2661,
+    334,
+    64,
+    0,
+    518
+   ],
+   "opp_intents": [
+    634264,
+    5804,
+    1835,
+    0,
+    62,
+    314
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900010,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "catenaccio"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 58132,
+   "intents": [
+    636293,
+    2334,
+    311,
+    57,
+    1,
+    456
+   ],
+   "opp_intents": [
+    631571,
+    5770,
+    1747,
+    4,
+    72,
+    288
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900011,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "gegenpress"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 57408,
+   "intents": [
+    628169,
+    2423,
+    341,
+    49,
+    0,
+    506
+   ],
+   "opp_intents": [
+    623182,
+    6105,
+    1867,
+    3,
+    30,
+    301
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900011,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 58319,
+   "intents": [
+    638197,
+    2445,
+    308,
+    74,
+    5,
+    480
+   ],
+   "opp_intents": [
+    633439,
+    5856,
+    1876,
+    1,
+    35,
+    302
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900012,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "gegenpress"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 57497,
+   "intents": [
+    587941,
+    2102,
+    329,
+    47,
+    0,
+    395
+   ],
+   "opp_intents": [
+    624577,
+    5744,
+    1864,
+    1,
+    23,
+    258
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900012,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "gegenpress"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 58629,
+   "intents": [
+    641726,
+    2390,
+    298,
+    68,
+    1,
+    436
+   ],
+   "opp_intents": [
+    636724,
+    5945,
+    1898,
+    1,
+    57,
+    294
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900013,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "gegenpress"
+   ],
+   "goals_for": 4,
+   "goals_against": 0,
+   "steps": 58229,
+   "intents": [
+    636815,
+    2736,
+    315,
+    51,
+    8,
+    594
+   ],
+   "opp_intents": [
+    632356,
+    6036,
+    1726,
+    4,
+    44,
+    353
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900013,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 2,
+   "steps": 58609,
+   "intents": [
+    641445,
+    2418,
+    307,
+    80,
+    3,
+    446
+   ],
+   "opp_intents": [
+    637030,
+    5596,
+    1795,
+    2,
+    38,
+    238
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900014,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "gegenpress"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58387,
+   "intents": [
+    638263,
+    3086,
+    372,
+    71,
+    0,
+    465
+   ],
+   "opp_intents": [
+    634422,
+    5737,
+    1757,
+    0,
+    40,
+    301
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900014,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "juego_de_posicion"
+   ],
+   "goals_for": 2,
+   "goals_against": 2,
+   "steps": 58271,
+   "intents": [
+    637370,
+    2739,
+    308,
+    72,
+    0,
+    492
+   ],
+   "opp_intents": [
+    630063,
+    5948,
+    1770,
+    3,
+    68,
+    349
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900015,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "gegenpress"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 57929,
+   "intents": [
+    633996,
+    2299,
+    400,
+    36,
+    0,
+    488
+   ],
+   "opp_intents": [
+    629049,
+    5970,
+    1876,
+    1,
+    33,
+    290
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900015,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "catenaccio"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 58101,
+   "intents": [
+    584300,
+    2300,
+    213,
+    36,
+    0,
+    359
+   ],
+   "opp_intents": [
+    631006,
+    5928,
+    1849,
+    1,
+    39,
+    288
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900016,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "gegenpress"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58507,
+   "intents": [
+    640039,
+    2632,
+    355,
+    63,
+    0,
+    488
+   ],
+   "opp_intents": [
+    635686,
+    5713,
+    1839,
+    2,
+    59,
+    278
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900016,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 57650,
+   "intents": [
+    631033,
+    2308,
+    283,
+    63,
+    0,
+    463
+   ],
+   "opp_intents": [
+    625961,
+    5922,
+    1913,
+    0,
+    49,
+    305
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900017,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "gegenpress"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 58925,
+   "intents": [
+    644990,
+    2415,
+    334,
+    59,
+    2,
+    375
+   ],
+   "opp_intents": [
+    640518,
+    5522,
+    1822,
+    2,
+    53,
+    258
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900017,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "gegenpress"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 56466,
+   "intents": [
+    618158,
+    2180,
+    263,
+    63,
+    3,
+    459
+   ],
+   "opp_intents": [
+    613081,
+    5830,
+    1943,
+    0,
+    22,
+    250
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900018,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "gegenpress"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 58945,
+   "intents": [
+    645187,
+    2310,
+    390,
+    34,
+    2,
+    472
+   ],
+   "opp_intents": [
+    640003,
+    6217,
+    1857,
+    7,
+    30,
+    281
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900018,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "zona_mista"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 57671,
+   "intents": [
+    631160,
+    2343,
+    309,
+    45,
+    2,
+    522
+   ],
+   "opp_intents": [
+    625977,
+    6222,
+    1858,
+    2,
+    32,
+    290
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900019,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "gegenpress"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 58042,
+   "intents": [
+    633602,
+    2488,
+    338,
+    59,
+    15,
+    389
+   ],
+   "opp_intents": [
+    630406,
+    5883,
+    1826,
+    2,
+    41,
+    304
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900019,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "juego_de_posicion"
+   ],
+   "goals_for": 3,
+   "goals_against": 1,
+   "steps": 58732,
+   "intents": [
+    642638,
+    2544,
+    352,
+    73,
+    1,
+    444
+   ],
+   "opp_intents": [
+    638256,
+    5610,
+    1825,
+    2,
+    46,
+    313
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900020,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "gegenpress"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 58731,
+   "intents": [
+    642970,
+    2246,
+    370,
+    71,
+    1,
+    383
+   ],
+   "opp_intents": [
+    638327,
+    5552,
+    1838,
+    4,
+    51,
+    269
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900020,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "catenaccio"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 57730,
+   "intents": [
+    631910,
+    2281,
+    327,
+    57,
+    1,
+    454
+   ],
+   "opp_intents": [
+    626939,
+    5923,
+    1842,
+    0,
+    47,
+    279
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900021,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "gegenpress"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58456,
+   "intents": [
+    640067,
+    2128,
+    325,
+    62,
+    3,
+    431
+   ],
+   "opp_intents": [
+    634999,
+    5839,
+    1869,
+    0,
+    57,
+    252
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900021,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 58696,
+   "intents": [
+    642007,
+    2662,
+    392,
+    55,
+    0,
+    540
+   ],
+   "opp_intents": [
+    637815,
+    5725,
+    1804,
+    1,
+    70,
+    241
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900022,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "gegenpress"
+   ],
+   "goals_for": 5,
+   "goals_against": 2,
+   "steps": 58496,
+   "intents": [
+    640061,
+    2513,
+    364,
+    64,
+    2,
+    452
+   ],
+   "opp_intents": [
+    635722,
+    5606,
+    1785,
+    6,
+    59,
+    278
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900022,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "gegenpress"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 57930,
+   "intents": [
+    633932,
+    2415,
+    326,
+    50,
+    9,
+    498
+   ],
+   "opp_intents": [
+    628974,
+    6043,
+    1862,
+    3,
+    47,
+    301
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900023,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "gegenpress"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 60268,
+   "intents": [
+    657825,
+    2469,
+    345,
+    83,
+    0,
+    484
+   ],
+   "opp_intents": [
+    655004,
+    5726,
+    1841,
+    2,
+    52,
+    323
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "gegenpress",
+   "seed": 900023,
+   "side": 1,
+   "manager_plans": [
+    "gegenpress",
+    "zona_mista"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 57480,
+   "intents": [
+    629103,
+    2254,
+    315,
+    59,
+    0,
+    549
+   ],
+   "opp_intents": [
+    624052,
+    5975,
+    1934,
+    0,
+    32,
+    287
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900000,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "catenaccio"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58770,
+   "intents": [
+    643174,
+    2432,
+    328,
+    68,
+    0,
+    468
+   ],
+   "opp_intents": [
+    638754,
+    5586,
+    1861,
+    0,
+    37,
+    232
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900000,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "catenaccio"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58552,
+   "intents": [
+    641182,
+    2124,
+    300,
+    48,
+    0,
+    418
+   ],
+   "opp_intents": [
+    636221,
+    5715,
+    1898,
+    1,
+    49,
+    188
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900001,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "catenaccio"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 59240,
+   "intents": [
+    648402,
+    2307,
+    298,
+    56,
+    10,
+    567
+   ],
+   "opp_intents": [
+    644062,
+    5545,
+    1798,
+    1,
+    49,
+    185
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900001,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 60068,
+   "intents": [
+    657209,
+    2596,
+    368,
+    54,
+    3,
+    518
+   ],
+   "opp_intents": [
+    653425,
+    5311,
+    1743,
+    5,
+    63,
+    201
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900002,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "catenaccio"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 58940,
+   "intents": [
+    644601,
+    2734,
+    366,
+    81,
+    7,
+    551
+   ],
+   "opp_intents": [
+    641041,
+    5316,
+    1657,
+    3,
+    90,
+    233
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900002,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "gegenpress"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58047,
+   "intents": [
+    635131,
+    2472,
+    320,
+    63,
+    2,
+    529
+   ],
+   "opp_intents": [
+    630759,
+    5629,
+    1887,
+    2,
+    37,
+    203
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900003,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "catenaccio"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 58855,
+   "intents": [
+    644013,
+    2545,
+    325,
+    55,
+    1,
+    466
+   ],
+   "opp_intents": [
+    639492,
+    5804,
+    1823,
+    2,
+    51,
+    233
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900003,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 59228,
+   "intents": [
+    648366,
+    2269,
+    324,
+    62,
+    0,
+    487
+   ],
+   "opp_intents": [
+    643866,
+    5597,
+    1785,
+    1,
+    67,
+    192
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900004,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "catenaccio"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 58503,
+   "intents": [
+    640209,
+    2370,
+    369,
+    76,
+    11,
+    498
+   ],
+   "opp_intents": [
+    636216,
+    5366,
+    1688,
+    4,
+    52,
+    207
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900004,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "juego_de_posicion"
+   ],
+   "goals_for": 3,
+   "goals_against": 1,
+   "steps": 59332,
+   "intents": [
+    649239,
+    2460,
+    379,
+    64,
+    2,
+    508
+   ],
+   "opp_intents": [
+    644978,
+    5643,
+    1774,
+    1,
+    58,
+    198
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900005,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "catenaccio"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 61059,
+   "intents": [
+    668484,
+    2226,
+    363,
+    55,
+    12,
+    509
+   ],
+   "opp_intents": [
+    663740,
+    5829,
+    1838,
+    7,
+    62,
+    173
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900005,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "catenaccio"
+   ],
+   "goals_for": 3,
+   "goals_against": 1,
+   "steps": 57729,
+   "intents": [
+    631668,
+    2592,
+    300,
+    47,
+    8,
+    404
+   ],
+   "opp_intents": [
+    627254,
+    5713,
+    1819,
+    4,
+    46,
+    183
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900006,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "catenaccio"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 59120,
+   "intents": [
+    646882,
+    2574,
+    335,
+    68,
+    0,
+    461
+   ],
+   "opp_intents": [
+    642850,
+    5441,
+    1776,
+    1,
+    46,
+    206
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900006,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58649,
+   "intents": [
+    641828,
+    2482,
+    301,
+    82,
+    1,
+    445
+   ],
+   "opp_intents": [
+    637612,
+    5419,
+    1831,
+    1,
+    60,
+    216
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900007,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "catenaccio"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 59524,
+   "intents": [
+    651156,
+    2734,
+    331,
+    58,
+    7,
+    478
+   ],
+   "opp_intents": [
+    647054,
+    5677,
+    1780,
+    1,
+    70,
+    182
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900007,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "gegenpress"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 59393,
+   "intents": [
+    649853,
+    2496,
+    380,
+    61,
+    2,
+    531
+   ],
+   "opp_intents": [
+    646116,
+    5174,
+    1771,
+    0,
+    60,
+    202
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900008,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "catenaccio"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 57791,
+   "intents": [
+    632336,
+    2462,
+    349,
+    67,
+    0,
+    487
+   ],
+   "opp_intents": [
+    628170,
+    5387,
+    1889,
+    1,
+    49,
+    205
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900008,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "zona_mista"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 58148,
+   "intents": [
+    636351,
+    2409,
+    344,
+    40,
+    2,
+    482
+   ],
+   "opp_intents": [
+    631746,
+    5885,
+    1778,
+    2,
+    52,
+    165
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900009,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "catenaccio"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58941,
+   "intents": [
+    644681,
+    2566,
+    409,
+    56,
+    7,
+    632
+   ],
+   "opp_intents": [
+    640848,
+    5536,
+    1724,
+    3,
+    46,
+    194
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900009,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "juego_de_posicion"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 59855,
+   "intents": [
+    654795,
+    2686,
+    338,
+    67,
+    2,
+    517
+   ],
+   "opp_intents": [
+    631288,
+    5691,
+    1733,
+    2,
+    63,
+    199
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900010,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "catenaccio"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 58501,
+   "intents": [
+    640606,
+    2064,
+    340,
+    66,
+    0,
+    435
+   ],
+   "opp_intents": [
+    635903,
+    5596,
+    1785,
+    2,
+    69,
+    156
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900010,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "catenaccio"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 57629,
+   "intents": [
+    630864,
+    2285,
+    330,
+    45,
+    1,
+    394
+   ],
+   "opp_intents": [
+    626032,
+    5778,
+    1886,
+    1,
+    39,
+    183
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900011,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "catenaccio"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 57388,
+   "intents": [
+    584427,
+    2455,
+    248,
+    45,
+    1,
+    398
+   ],
+   "opp_intents": [
+    623212,
+    5974,
+    1887,
+    1,
+    21,
+    173
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900011,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 57518,
+   "intents": [
+    629403,
+    2451,
+    298,
+    58,
+    3,
+    485
+   ],
+   "opp_intents": [
+    625030,
+    5621,
+    1844,
+    0,
+    47,
+    156
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900012,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "catenaccio"
+   ],
+   "goals_for": 3,
+   "goals_against": 1,
+   "steps": 59523,
+   "intents": [
+    651387,
+    2378,
+    355,
+    81,
+    5,
+    547
+   ],
+   "opp_intents": [
+    647313,
+    5427,
+    1767,
+    5,
+    60,
+    181
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900012,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "gegenpress"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58527,
+   "intents": [
+    640567,
+    2404,
+    285,
+    80,
+    0,
+    461
+   ],
+   "opp_intents": [
+    636373,
+    5362,
+    1811,
+    1,
+    44,
+    206
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900013,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "catenaccio"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58812,
+   "intents": [
+    643874,
+    2140,
+    341,
+    64,
+    2,
+    511
+   ],
+   "opp_intents": [
+    639072,
+    5818,
+    1815,
+    3,
+    36,
+    188
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900013,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58846,
+   "intents": [
+    643726,
+    2679,
+    347,
+    59,
+    3,
+    492
+   ],
+   "opp_intents": [
+    640058,
+    5264,
+    1715,
+    1,
+    79,
+    189
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900014,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "catenaccio"
+   ],
+   "goals_for": 2,
+   "goals_against": 4,
+   "steps": 58365,
+   "intents": [
+    590219,
+    2300,
+    349,
+    35,
+    2,
+    495
+   ],
+   "opp_intents": [
+    634167,
+    5899,
+    1688,
+    11,
+    54,
+    196
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900014,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "juego_de_posicion"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 59171,
+   "intents": [
+    647521,
+    2539,
+    331,
+    62,
+    0,
+    428
+   ],
+   "opp_intents": [
+    643601,
+    5295,
+    1716,
+    2,
+    63,
+    204
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900015,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "catenaccio"
+   ],
+   "goals_for": 3,
+   "goals_against": 1,
+   "steps": 58084,
+   "intents": [
+    635970,
+    2165,
+    327,
+    34,
+    2,
+    426
+   ],
+   "opp_intents": [
+    631223,
+    5731,
+    1760,
+    4,
+    42,
+    164
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900015,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "catenaccio"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 58255,
+   "intents": [
+    637669,
+    2247,
+    335,
+    56,
+    1,
+    497
+   ],
+   "opp_intents": [
+    633196,
+    5571,
+    1844,
+    2,
+    26,
+    166
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900016,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "catenaccio"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58506,
+   "intents": [
+    640137,
+    2540,
+    336,
+    65,
+    7,
+    481
+   ],
+   "opp_intents": [
+    635951,
+    5513,
+    1835,
+    2,
+    61,
+    204
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900016,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58503,
+   "intents": [
+    640483,
+    2243,
+    331,
+    53,
+    1,
+    422
+   ],
+   "opp_intents": [
+    636216,
+    5227,
+    1817,
+    0,
+    76,
+    197
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900017,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "catenaccio"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 59548,
+   "intents": [
+    651839,
+    2236,
+    372,
+    53,
+    9,
+    519
+   ],
+   "opp_intents": [
+    647638,
+    5320,
+    1802,
+    1,
+    104,
+    163
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900017,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "gegenpress"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 60031,
+   "intents": [
+    657114,
+    2302,
+    365,
+    59,
+    3,
+    498
+   ],
+   "opp_intents": [
+    652920,
+    5410,
+    1772,
+    3,
+    55,
+    181
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900018,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "catenaccio"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 58401,
+   "intents": [
+    639375,
+    2242,
+    282,
+    56,
+    0,
+    456
+   ],
+   "opp_intents": [
+    634564,
+    5738,
+    1865,
+    1,
+    49,
+    194
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900018,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58041,
+   "intents": [
+    635273,
+    2306,
+    334,
+    53,
+    2,
+    483
+   ],
+   "opp_intents": [
+    630874,
+    5549,
+    1808,
+    1,
+    54,
+    165
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900019,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "catenaccio"
+   ],
+   "goals_for": 4,
+   "goals_against": 2,
+   "steps": 58845,
+   "intents": [
+    644037,
+    2391,
+    343,
+    63,
+    3,
+    458
+   ],
+   "opp_intents": [
+    639765,
+    5562,
+    1740,
+    4,
+    52,
+    172
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900019,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "juego_de_posicion"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 59024,
+   "intents": [
+    645444,
+    2802,
+    339,
+    78,
+    0,
+    601
+   ],
+   "opp_intents": [
+    641884,
+    5355,
+    1744,
+    2,
+    63,
+    216
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900020,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "catenaccio"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 59122,
+   "intents": [
+    647112,
+    2356,
+    352,
+    61,
+    1,
+    460
+   ],
+   "opp_intents": [
+    642680,
+    5674,
+    1748,
+    1,
+    63,
+    176
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900020,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "catenaccio"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 57969,
+   "intents": [
+    634275,
+    2438,
+    356,
+    56,
+    0,
+    534
+   ],
+   "opp_intents": [
+    629828,
+    5817,
+    1760,
+    2,
+    43,
+    209
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900021,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "catenaccio"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58478,
+   "intents": [
+    639973,
+    2394,
+    300,
+    70,
+    3,
+    518
+   ],
+   "opp_intents": [
+    635312,
+    5826,
+    1839,
+    1,
+    67,
+    213
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900021,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 58388,
+   "intents": [
+    638954,
+    2399,
+    395,
+    53,
+    0,
+    467
+   ],
+   "opp_intents": [
+    635089,
+    5127,
+    1785,
+    1,
+    68,
+    198
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900022,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "catenaccio"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58894,
+   "intents": [
+    644242,
+    2637,
+    362,
+    55,
+    2,
+    536
+   ],
+   "opp_intents": [
+    640123,
+    5638,
+    1785,
+    0,
+    75,
+    213
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900022,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "gegenpress"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58983,
+   "intents": [
+    645680,
+    2315,
+    334,
+    66,
+    3,
+    415
+   ],
+   "opp_intents": [
+    641501,
+    5277,
+    1798,
+    2,
+    68,
+    167
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900023,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "catenaccio"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 58290,
+   "intents": [
+    638213,
+    2206,
+    281,
+    57,
+    4,
+    429
+   ],
+   "opp_intents": [
+    633419,
+    5735,
+    1775,
+    7,
+    64,
+    190
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "catenaccio",
+   "seed": 900023,
+   "side": 1,
+   "manager_plans": [
+    "catenaccio",
+    "zona_mista"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 58339,
+   "intents": [
+    638260,
+    2474,
+    381,
+    42,
+    1,
+    571
+   ],
+   "opp_intents": [
+    633894,
+    5793,
+    1788,
+    2,
+    42,
+    210
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900000,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 59160,
+   "intents": [
+    647400,
+    2441,
+    374,
+    49,
+    0,
+    496
+   ],
+   "opp_intents": [
+    643403,
+    5261,
+    1812,
+    2,
+    50,
+    232
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900000,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "catenaccio"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 59723,
+   "intents": [
+    653951,
+    2188,
+    364,
+    53,
+    0,
+    397
+   ],
+   "opp_intents": [
+    649580,
+    5271,
+    1844,
+    1,
+    64,
+    193
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900001,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "zona_mista"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 59398,
+   "intents": [
+    650149,
+    2323,
+    349,
+    89,
+    6,
+    462
+   ],
+   "opp_intents": [
+    645917,
+    5337,
+    1850,
+    4,
+    56,
+    214
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900001,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 59057,
+   "intents": [
+    646252,
+    2492,
+    351,
+    70,
+    1,
+    461
+   ],
+   "opp_intents": [
+    642230,
+    5301,
+    1798,
+    0,
+    57,
+    241
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900002,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "zona_mista"
+   ],
+   "goals_for": 4,
+   "goals_against": 0,
+   "steps": 59334,
+   "intents": [
+    649157,
+    2633,
+    355,
+    73,
+    3,
+    453
+   ],
+   "opp_intents": [
+    645279,
+    5282,
+    1763,
+    2,
+    91,
+    257
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900002,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "gegenpress"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 58455,
+   "intents": [
+    640327,
+    1987,
+    247,
+    48,
+    0,
+    396
+   ],
+   "opp_intents": [
+    635348,
+    5467,
+    1946,
+    0,
+    55,
+    189
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900003,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "zona_mista"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 59412,
+   "intents": [
+    650402,
+    2317,
+    316,
+    76,
+    10,
+    411
+   ],
+   "opp_intents": [
+    599671,
+    5435,
+    1726,
+    5,
+    76,
+    194
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900003,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 58664,
+   "intents": [
+    642240,
+    2236,
+    315,
+    55,
+    0,
+    458
+   ],
+   "opp_intents": [
+    637663,
+    5467,
+    1857,
+    2,
+    82,
+    233
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900004,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "zona_mista"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58683,
+   "intents": [
+    642184,
+    2478,
+    380,
+    75,
+    2,
+    394
+   ],
+   "opp_intents": [
+    638264,
+    5159,
+    1781,
+    5,
+    52,
+    252
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900004,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "juego_de_posicion"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 59341,
+   "intents": [
+    649779,
+    2165,
+    341,
+    59,
+    5,
+    402
+   ],
+   "opp_intents": [
+    645291,
+    5318,
+    1866,
+    7,
+    47,
+    222
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900005,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 58748,
+   "intents": [
+    642765,
+    2463,
+    417,
+    48,
+    1,
+    534
+   ],
+   "opp_intents": [
+    638614,
+    5513,
+    1818,
+    4,
+    42,
+    237
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900005,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "catenaccio"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 59228,
+   "intents": [
+    648362,
+    2275,
+    355,
+    57,
+    4,
+    455
+   ],
+   "opp_intents": [
+    643789,
+    5546,
+    1890,
+    2,
+    48,
+    233
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900006,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "zona_mista"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 59348,
+   "intents": [
+    649353,
+    2594,
+    375,
+    55,
+    13,
+    438
+   ],
+   "opp_intents": [
+    645414,
+    5213,
+    1907,
+    1,
+    43,
+    250
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900006,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58842,
+   "intents": [
+    643976,
+    2424,
+    317,
+    71,
+    2,
+    472
+   ],
+   "opp_intents": [
+    639866,
+    5270,
+    1850,
+    2,
+    46,
+    228
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900007,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 58944,
+   "intents": [
+    645102,
+    2412,
+    340,
+    71,
+    0,
+    459
+   ],
+   "opp_intents": [
+    640884,
+    5246,
+    1987,
+    1,
+    52,
+    214
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900007,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "gegenpress"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58112,
+   "intents": [
+    636060,
+    2349,
+    337,
+    49,
+    0,
+    437
+   ],
+   "opp_intents": [
+    631742,
+    5330,
+    1910,
+    2,
+    44,
+    204
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900008,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "zona_mista"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 57907,
+   "intents": [
+    634095,
+    2162,
+    302,
+    59,
+    0,
+    359
+   ],
+   "opp_intents": [
+    629497,
+    5351,
+    1934,
+    1,
+    50,
+    144
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900008,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "zona_mista"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 58744,
+   "intents": [
+    643143,
+    2200,
+    369,
+    43,
+    0,
+    429
+   ],
+   "opp_intents": [
+    638336,
+    5758,
+    1859,
+    1,
+    37,
+    193
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900009,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 59517,
+   "intents": [
+    651183,
+    2526,
+    411,
+    78,
+    0,
+    489
+   ],
+   "opp_intents": [
+    647198,
+    5387,
+    1750,
+    7,
+    71,
+    274
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900009,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "juego_de_posicion"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58949,
+   "intents": [
+    644930,
+    2571,
+    370,
+    70,
+    1,
+    497
+   ],
+   "opp_intents": [
+    640858,
+    5443,
+    1870,
+    1,
+    36,
+    231
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900010,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "zona_mista"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 60370,
+   "intents": [
+    660667,
+    2517,
+    342,
+    76,
+    2,
+    466
+   ],
+   "opp_intents": [
+    656650,
+    5261,
+    1771,
+    3,
+    105,
+    280
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900010,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "catenaccio"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 58016,
+   "intents": [
+    635090,
+    2201,
+    322,
+    42,
+    8,
+    513
+   ],
+   "opp_intents": [
+    630163,
+    5855,
+    1880,
+    5,
+    49,
+    224
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900011,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "zona_mista"
+   ],
+   "goals_for": 4,
+   "goals_against": 0,
+   "steps": 59861,
+   "intents": [
+    655262,
+    2357,
+    370,
+    68,
+    0,
+    414
+   ],
+   "opp_intents": [
+    651132,
+    5208,
+    1855,
+    2,
+    53,
+    221
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900011,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 60591,
+   "intents": [
+    663029,
+    2571,
+    395,
+    78,
+    3,
+    425
+   ],
+   "opp_intents": [
+    628114,
+    4953,
+    1730,
+    3,
+    101,
+    231
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900012,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "zona_mista"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 58682,
+   "intents": [
+    642183,
+    2394,
+    397,
+    56,
+    3,
+    469
+   ],
+   "opp_intents": [
+    637994,
+    5355,
+    1885,
+    2,
+    42,
+    224
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900012,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "gegenpress"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 57864,
+   "intents": [
+    633354,
+    2315,
+    312,
+    61,
+    2,
+    460
+   ],
+   "opp_intents": [
+    628886,
+    5416,
+    1945,
+    0,
+    33,
+    224
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900013,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "zona_mista"
+   ],
+   "goals_for": 3,
+   "goals_against": 4,
+   "steps": 58808,
+   "intents": [
+    643620,
+    2457,
+    343,
+    65,
+    5,
+    398
+   ],
+   "opp_intents": [
+    639353,
+    5418,
+    1838,
+    4,
+    55,
+    220
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900013,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "zona_mista"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 58918,
+   "intents": [
+    644671,
+    2517,
+    383,
+    64,
+    0,
+    463
+   ],
+   "opp_intents": [
+    640390,
+    5578,
+    1832,
+    1,
+    61,
+    236
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900014,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "zona_mista"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 60085,
+   "intents": [
+    657799,
+    2389,
+    337,
+    48,
+    0,
+    362
+   ],
+   "opp_intents": [
+    653479,
+    5366,
+    1819,
+    1,
+    68,
+    202
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900014,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "juego_de_posicion"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 60423,
+   "intents": [
+    661169,
+    2552,
+    401,
+    83,
+    1,
+    447
+   ],
+   "opp_intents": [
+    657669,
+    4909,
+    1753,
+    0,
+    82,
+    240
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900015,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "zona_mista"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 58102,
+   "intents": [
+    636157,
+    2074,
+    371,
+    50,
+    0,
+    470
+   ],
+   "opp_intents": [
+    631443,
+    5566,
+    1858,
+    2,
+    42,
+    211
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900015,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "catenaccio"
+   ],
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 58630,
+   "intents": [
+    641491,
+    2521,
+    364,
+    57,
+    0,
+    497
+   ],
+   "opp_intents": [
+    636919,
+    5817,
+    1893,
+    2,
+    34,
+    265
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900016,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 59031,
+   "intents": [
+    606645,
+    2256,
+    286,
+    61,
+    2,
+    388
+   ],
+   "opp_intents": [
+    641523,
+    5715,
+    1820,
+    1,
+    53,
+    229
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900016,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 57327,
+   "intents": [
+    627642,
+    2202,
+    274,
+    43,
+    0,
+    436
+   ],
+   "opp_intents": [
+    622849,
+    5564,
+    1931,
+    4,
+    49,
+    200
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900017,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "zona_mista"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 59570,
+   "intents": [
+    651822,
+    2586,
+    366,
+    57,
+    3,
+    436
+   ],
+   "opp_intents": [
+    647692,
+    5391,
+    1898,
+    4,
+    45,
+    240
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900017,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "gegenpress"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58122,
+   "intents": [
+    635868,
+    2570,
+    371,
+    58,
+    1,
+    474
+   ],
+   "opp_intents": [
+    631873,
+    5312,
+    1863,
+    2,
+    51,
+    241
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900018,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58811,
+   "intents": [
+    643754,
+    2325,
+    318,
+    73,
+    4,
+    447
+   ],
+   "opp_intents": [
+    639600,
+    5146,
+    1899,
+    1,
+    52,
+    223
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900018,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "zona_mista"
+   ],
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 59810,
+   "intents": [
+    654514,
+    2508,
+    377,
+    66,
+    0,
+    445
+   ],
+   "opp_intents": [
+    650312,
+    5467,
+    1846,
+    0,
+    56,
+    229
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900019,
+   "side": 0,
+   "manager_plans": [
+    "juego_de_posicion",
+    "zona_mista"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 58132,
+   "intents": [
+    604366,
+    2272,
+    337,
+    48,
+    18,
+    342
+   ],
+   "opp_intents": [
+    631938,
+    5484,
+    1758,
+    7,
+    29,
+    236
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900019,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "juego_de_posicion"
+   ],
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 59836,
+   "intents": [
+    654861,
+    2467,
+    392,
+    70,
+    1,
+    405
+   ],
+   "opp_intents": [
+    650968,
+    5096,
+    1838,
+    1,
+    68,
+    225
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900020,
+   "side": 0,
+   "manager_plans": [
+    "catenaccio",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 59251,
+   "intents": [
+    648510,
+    2409,
+    346,
+    70,
+    2,
+    424
+   ],
+   "opp_intents": [
+    643884,
+    5716,
+    1895,
+    2,
+    41,
+    223
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900020,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "catenaccio"
+   ],
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 58027,
+   "intents": [
+    635226,
+    2223,
+    345,
+    45,
+    12,
+    446
+   ],
+   "opp_intents": [
+    630640,
+    5572,
+    1827,
+    6,
+    58,
+    194
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900021,
+   "side": 0,
+   "manager_plans": [
+    "salida_lavolpiana",
+    "zona_mista"
+   ],
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 59402,
+   "intents": [
+    650135,
+    2423,
+    376,
+    79,
+    2,
+    407
+   ],
+   "opp_intents": [
+    646302,
+    4989,
+    1800,
+    2,
+    47,
+    282
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900021,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "salida_lavolpiana"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 59257,
+   "intents": [
+    648702,
+    2246,
+    354,
+    50,
+    0,
+    475
+   ],
+   "opp_intents": [
+    609803,
+    5498,
+    1883,
+    1,
+    66,
+    214
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900022,
+   "side": 0,
+   "manager_plans": [
+    "gegenpress",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 58911,
+   "intents": [
+    644684,
+    2441,
+    395,
+    77,
+    2,
+    422
+   ],
+   "opp_intents": [
+    640507,
+    5312,
+    1883,
+    2,
+    60,
+    257
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900022,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "gegenpress"
+   ],
+   "goals_for": 0,
+   "goals_against": 0,
+   "steps": 59034,
+   "intents": [
+    646232,
+    2269,
+    381,
+    71,
+    3,
+    418
+   ],
+   "opp_intents": [
+    642132,
+    5119,
+    1839,
+    1,
+    58,
+    225
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900023,
+   "side": 0,
+   "manager_plans": [
+    "zona_mista",
+    "zona_mista"
+   ],
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 59062,
+   "intents": [
+    646285,
+    2460,
+    411,
+    58,
+    8,
+    460
+   ],
+   "opp_intents": [
+    642203,
+    5379,
+    1805,
+    2,
+    56,
+    237
+   ]
+  },
+  {
+   "mode": "det",
+   "opp": "zona_mista",
+   "seed": 900023,
+   "side": 1,
+   "manager_plans": [
+    "zona_mista",
+    "zona_mista"
+   ],
+   "goals_for": 3,
+   "goals_against": 2,
+   "steps": 60127,
+   "intents": [
+    658056,
+    2486,
+    401,
+    70,
+    1,
+    383
+   ],
+   "opp_intents": [
+    653870,
+    5441,
+    1779,
+    5,
+    73,
+    229
+   ]
+  }
+ ]
+}

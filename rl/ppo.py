@@ -1,0 +1,324 @@
+"""Step 3: PPO 미세조정 (BC 정책에서 출발, MAPPO식 공유 actor + critic).
+
+- 수집: TrainEnv (전체 90분 managed match, 행마다 우리 쪽/상대 전술/감독 전술 무작위).
+  B경기 × T step × 우리 11명. 신경망은 확률적으로 행동한다.
+- 보상(팀 공유): 득점 +1, 실점 −1, 공 위치 전진 보조 α·m·(γΦ' − Φ).
+  Φ = 공 x 위치(우리 골라인 0 → 상대 골라인 1). m = 0: 득점이 난 전이, 인플레이가 아닌 전이(재개),
+  전후반이 바뀌는 전이, segment 마지막 step.
+- 종료: 경기 종료(terminated) → bootstrap 0. segment 절단(truncated) → V(다음 관측)로 bootstrap.
+- 업데이트: GAE(γ, λ), advantage 정규화, clip, 엔트로피(이산/연속 따로), 근사 KL이 목표 초과 시 그 iteration의
+  남은 미니배치 중단, 비활성 선수/유효하지 않은 step은 손실에서 제외.
+- critic 워밍업: 처음 `--critic-warmup` iteration은 critic만.
+- BC KL 정규화: KL(π_BC || π) 계수를 `--bc-kl`에서 `--bc-kl-decay` iteration 동안 0으로 선형 감소.
+- 매 iteration metrics.csv, 끝난 경기 결과는 matches.csv(상대 전술별 승패, 확률적 정책 기준).
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import pickle
+import subprocess
+import time
+from pathlib import Path
+
+import jax
+import jax.numpy as jnp
+import numpy as np
+import optax
+
+from footballworld import FootballWorld
+from rl.features import FEATURE_VERSION
+from rl.league import INTENT_NAMES, plan_code
+from rl.match_setup import TACTICS
+from rl.model import N_INTENT, actor_forward, critic_forward, gauss_logp, init_critic, n_params
+from rl.pool import load, parse_seeds
+from rl.train_env import TrainEnv
+
+N_FEAT = 1056
+
+
+def make_sampler(pool, seeds, opp_weights):
+    w = np.array([opp_weights[t] for t in TACTICS], dtype=np.float64); w /= w.sum()
+
+    def sampler(rng, k):
+        rows = []
+        for _ in range(k):
+            s = int(rng.choice(seeds)); our = int(rng.integers(2))
+            mp = [None, None]
+            mp[our] = TACTICS[rng.integers(5)]
+            mp[1 - our] = TACTICS[rng.choice(5, p=w)]
+            rows.append((load(pool, s, tuple(mp)), int(rng.integers(1 << 30)),
+                         (plan_code(mp[0]), plan_code(mp[1])), our, False))
+        return rows
+
+    return sampler
+
+
+def cat_kl(logits_p, logits_q):
+    lp, lq = jax.nn.log_softmax(logits_p), jax.nn.log_softmax(logits_q)
+    p = jnp.exp(lp)
+    return jnp.sum(jnp.where(p > 0, p * (lp - lq), 0.0), -1)
+
+
+def gauss_kl(m1, ls1, m2, ls2):  # KL(N1 || N2), 차원 합
+    return jnp.sum(ls2 - ls1 + (jnp.exp(2 * ls1) + (m1 - m2) ** 2) / (2 * jnp.exp(2 * ls2)) - 0.5, -1)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--init", required=True, help="BC 체크포인트 (actor)")
+    ap.add_argument("--batch", type=int, default=512)
+    ap.add_argument("--T", type=int, default=64)
+    ap.add_argument("--minutes", type=float, default=60)
+    ap.add_argument("--pool", default="train")
+    ap.add_argument("--seeds", default="0-39")
+    ap.add_argument("--opp-gegenpress", type=float, default=0.4, help="gegenpress 상대 비율, 나머지는 균등")
+    ap.add_argument("--gamma", type=float, default=0.999)
+    ap.add_argument("--lam", type=float, default=0.95)
+    ap.add_argument("--alpha", type=float, default=0.05, help="전진 보조 보상 계수")
+    ap.add_argument("--lr", type=float, default=5e-5)
+    ap.add_argument("--init-std", type=float, default=0.15, help="PPO 시작 시 연속값 std 하한 (BC는 0.06으로 너무 작음)")
+    ap.add_argument("--critic-lr", type=float, default=3e-4)
+    ap.add_argument("--clip", type=float, default=0.2)
+    ap.add_argument("--epochs", type=int, default=4)
+    ap.add_argument("--minibatches", type=int, default=8)
+    ap.add_argument("--target-kl", type=float, default=0.02)
+    ap.add_argument("--ent-disc", type=float, default=0.01)
+    ap.add_argument("--ent-cont", type=float, default=0.001)
+    ap.add_argument("--max-grad", type=float, default=0.5)
+    ap.add_argument("--critic-warmup", type=int, default=20)
+    ap.add_argument("--bc-kl", type=float, default=1.0)
+    ap.add_argument("--bc-kl-decay", type=int, default=400)
+    ap.add_argument("--hidden-critic", type=int, nargs="+", default=[512, 512, 256])
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--no-stagger", action="store_true",
+                    help="기본은 첫 세대 경기를 무작위 시점에 잘라(truncated) 경기 시간대를 분산시킨다")
+    ap.add_argument("--resume", action="store_true")
+    a = ap.parse_args()
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    ckpt_path = out / "ckpt.pkl"
+    if not a.resume:
+        (out / "config.json").write_text(json.dumps(vars(a), indent=1))
+        (out / "git_commit.txt").write_text(subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout)
+
+    init_ck = pickle.load(open(a.init, "rb"))
+    assert init_ck.get("feature_version", FEATURE_VERSION) == FEATURE_VERSION
+    bc_actor = jax.tree.map(jnp.asarray, init_ck["actor"])
+    actor = dict(bc_actor, log_std=jnp.maximum(bc_actor["log_std"], jnp.log(a.init_std)))
+    key = jax.random.key(a.seed)
+    critic = init_critic(jax.random.fold_in(key, 1), N_FEAT, tuple(a.hidden_critic))
+    a_opt = optax.chain(optax.clip_by_global_norm(a.max_grad), optax.adam(a.lr))
+    c_opt = optax.chain(optax.clip_by_global_norm(a.max_grad), optax.adam(a.critic_lr))
+    a_state, c_state = a_opt.init(actor), c_opt.init(critic)
+    it, elapsed0 = 0, 0.0
+    if a.resume and ckpt_path.exists():
+        ck = pickle.load(open(ckpt_path, "rb"))
+        actor, critic = jax.tree.map(jnp.asarray, ck["actor"]), jax.tree.map(jnp.asarray, ck["critic"])
+        a_state, c_state = jax.tree.map(jnp.asarray, ck["a_state"]), jax.tree.map(jnp.asarray, ck["c_state"])
+        it, elapsed0 = ck["iteration"], ck["elapsed_s"]
+        print(f"resumed at iteration {it}", flush=True)
+    print(f"actor {n_params(actor):,} critic {n_params(critic):,}", flush=True)
+
+    opp_w = {t: (a.opp_gegenpress if t == "gegenpress" else (1 - a.opp_gegenpress) / 4) for t in TACTICS}
+    te = TrainEnv(FootballWorld(), actor, N_FEAT, a.batch, a.T, make_sampler(a.pool, parse_seeds(a.seeds), opp_w),
+                  opp_nn_enabled=False)
+    te.rng = np.random.default_rng(a.seed + 7919 * it)
+    te.reset(actor, actor)
+
+    G, LAM, T = a.gamma, a.lam, a.T
+
+    @jax.jit
+    def prepare(critic, buf, steps, final_score, next_feat, terminated):
+        B = steps.shape[0]
+        tt = jnp.arange(T)[None, :]
+        valid = tt < steps[:, None]                                   # [B, T]
+        has_next = (tt + 1) < steps[:, None]
+        sh = lambda x: jnp.concatenate([x[:, 1:], x[:, -1:]], 1)       # t+1 (마지막 칸은 자리표시)
+        next_score = jnp.where(has_next[..., None], sh(buf.score), final_score[:, None, :])
+        d = (next_score - buf.score).astype(jnp.float32)
+        r_goal = d[..., 0] - d[..., 1]
+        m = (has_next & buf.live & sh(buf.live) & (buf.period == sh(buf.period)) & (r_goal == 0)
+             & (next_score.sum(-1) == buf.score.sum(-1)))
+        r_shape = a.alpha * m * (G * sh(buf.ball_x) - buf.ball_x)
+        reward = (r_goal + r_shape) * valid                            # [B, T]
+        v = critic_forward(critic, buf.feat)                           # [B, T, 11]
+        v_next_seg = critic_forward(critic, next_feat)                 # [B, 11]
+        # 다음 상태 가치: segment 안이면 v[t+1], 마지막 유효 step이면 truncated → V(next), terminated → 0
+        last = valid & ~has_next
+        boot = jnp.where(terminated[:, None, None], 0.0, v_next_seg[:, None, :])
+        v_next = jnp.where(has_next[..., None], sh(v), jnp.where(last[..., None], boot, 0.0))
+        nonterm = jnp.where(last & terminated[:, None], 0.0, 1.0)[..., None]
+        delta = reward[..., None] + G * v_next * nonterm - v
+        cont = (has_next[..., None]).astype(jnp.float32)  # GAE 연결 여부
+
+        def back(carry, x):
+            dl, c = x
+            g = dl + G * LAM * c * carry
+            return g, g
+        _, adv = jax.lax.scan(back, jnp.zeros_like(delta[:, 0]), (jnp.swapaxes(delta, 0, 1), jnp.swapaxes(cont, 0, 1)),
+                              reverse=True)
+        adv = jnp.swapaxes(adv, 0, 1)
+        ret = adv + v
+        mask = valid[..., None] & buf.active
+        stats = dict(r_goal=(r_goal * valid).sum() / B, r_shape=(r_shape * valid).sum() / B,
+                     v_mean=(v * mask).sum() / mask.sum(), ret_mean=(ret * mask).sum() / mask.sum())
+        return adv, ret, mask, stats
+
+    def loss_fn(actor, critic, mb, kl_coef, train_actor):
+        logits, mean, log_std = actor_forward(actor, mb["feat"], mb["avail"])
+        logp_i = jnp.take_along_axis(jax.nn.log_softmax(logits), mb["intent"][:, None], -1)[:, 0]
+        logp = logp_i + gauss_logp(mb["cont"], mean, log_std)
+        ratio = jnp.exp(logp - mb["logp"])
+        adv = mb["adv"]
+        w = mb["mask"].astype(jnp.float32); n = jnp.maximum(w.sum(), 1.0)
+        adv = (adv - (adv * w).sum() / n) / (jnp.sqrt((((adv - (adv * w).sum() / n) ** 2) * w).sum() / n) + 1e-8)
+        pg = -jnp.minimum(ratio * adv, jnp.clip(ratio, 1 - a.clip, 1 + a.clip) * adv)
+        p = jax.nn.softmax(logits)
+        ent_d = -jnp.sum(jnp.where(p > 0, p * jax.nn.log_softmax(logits), 0.0), -1)
+        ent_c = jnp.sum(log_std + 0.5 * jnp.log(2 * jnp.pi * jnp.e)) * jnp.ones_like(ent_d)
+        bl, bm, bs = actor_forward(bc_actor, mb["feat"], mb["avail"])
+        # 연속값 쪽은 평균 차이만 (std는 현재 값, gradient 없음): BC의 작은 std로 끌어내리지 않게
+        sd = jax.lax.stop_gradient(jnp.exp(log_std))
+        kl_bc = cat_kl(bl, logits) + jnp.sum((mean - bm) ** 2 / (2 * sd ** 2), -1)
+        v = critic_forward(critic, mb["feat"])
+        v_loss = 0.5 * (v - mb["ret"]) ** 2
+        avg = lambda x: (x * w).sum() / n
+        a_loss = avg(pg) - a.ent_disc * avg(ent_d) - a.ent_cont * avg(ent_c) + kl_coef * avg(kl_bc)
+        total = jnp.where(train_actor, a_loss, 0.0) + avg(v_loss)
+        approx_kl = avg((ratio - 1) - (logp - mb["logp"]))
+        clipfrac = avg((jnp.abs(ratio - 1) > a.clip).astype(jnp.float32))
+        return total, dict(pg=avg(pg), v_loss=avg(v_loss), ent_d=avg(ent_d), ent_c=avg(ent_c), kl_bc=avg(kl_bc),
+                           approx_kl=approx_kl, clipfrac=clipfrac)
+
+    @jax.jit
+    def update(actor, critic, a_state, c_state, data, kl_coef, train_actor, k):
+        N = data["mask"].shape[0]
+        mbs = N // a.minibatches
+
+        def epoch(carry, ke):
+            perm = jax.random.permutation(ke, N)[: mbs * a.minibatches].reshape(a.minibatches, mbs)
+
+            def one(carry, idx):
+                actor, critic, a_state, c_state, stopped = carry
+                mb = jax.tree.map(lambda x: x[idx], data)
+                (_, st), (ga, gc) = jax.value_and_grad(loss_fn, argnums=(0, 1), has_aux=True)(
+                    actor, critic, mb, kl_coef, train_actor)
+                ua, na = a_opt.update(ga, a_state, actor)
+                uc, nc = c_opt.update(gc, c_state, critic)
+                do_a = train_actor & ~stopped
+                actor = jax.tree.map(lambda p, u: jnp.where(do_a, p + u, p), actor, ua)
+                a_state = jax.tree.map(lambda o, n_: jnp.where(do_a, n_, o), a_state, na)
+                critic = optax.apply_updates(critic, uc)
+                stopped = stopped | (st["approx_kl"] > a.target_kl)
+                st["stopped"] = stopped.astype(jnp.float32)
+                return (actor, critic, a_state, nc, stopped), st
+            return jax.lax.scan(one, carry, perm)
+
+        carry = (actor, critic, a_state, c_state, jnp.bool_(False))
+        carry, st = jax.lax.scan(epoch, carry, jax.random.split(k, a.epochs))
+        actor, critic, a_state, c_state, _ = carry
+        return actor, critic, a_state, c_state, jax.tree.map(lambda x: x.mean(), st), jax.tree.map(lambda x: x[-1, -1], st)
+
+    @jax.jit
+    def flatten(actor, buf, adv, ret, mask):
+        """이전 정책 log-prob은 저장된(bfloat16) 특성으로 다시 계산한다. 행동할 때는 float32 특성이었으므로
+        그대로 쓰면 연속값 std가 작을 때 비율이 크게 틀어진다(스모크 테스트에서 근사 KL 0.3~0.9)."""
+        f = lambda x: x.reshape(-1, *x.shape[3:])
+        d = dict(feat=f(buf.feat), avail=f(buf.avail), intent=f(buf.intent), cont=f(buf.cont),
+                 adv=f(adv), ret=f(ret), mask=f(mask))
+        logits, mean, log_std = actor_forward(actor, d["feat"], d["avail"])
+        d["logp"] = (jnp.take_along_axis(jax.nn.log_softmax(logits), d["intent"][:, None], -1)[:, 0]
+                     + gauss_logp(d["cont"], mean, log_std))
+        return d
+
+    mf = open(out / "metrics.csv", "a", newline=""); mw = None
+    gf = open(out / "matches.csv", "a", newline=""); gw = csv.writer(gf)
+    if gf.tell() == 0:
+        gw.writerow(["iteration", "elapsed_s", "opp", "our_side", "goals_for", "goals_against"])
+    recent = []  # 최근 끝난 경기 (opp, gf, ga)
+    stag_rng = np.random.default_rng(a.seed + 99)
+    row_steps = np.zeros(a.batch, np.int64)
+    cut_at = (np.full(a.batch, np.iinfo(np.int64).max) if a.no_stagger
+              else stag_rng.integers(0, 56_000, a.batch))
+    budget = a.minutes * 60
+    t_start = time.time() - elapsed0
+    while time.time() - t_start < budget:
+        te.set_params(actor, deterministic=False, salt=it)
+        t0 = time.time()
+        seg = te.run_segment(to_host=False)
+        t_env = time.time() - t0
+        steps = jnp.asarray(seg.steps); term = jnp.asarray(seg.terminated)
+        adv, ret, mask, rst = prepare(critic, seg.buf, steps, jnp.asarray(seg.final_score), seg.next_feat, term)
+        data = flatten(actor, seg.buf, adv, ret, mask)
+        kl_coef = a.bc_kl * max(0.0, 1.0 - max(0, it - a.critic_warmup) / a.bc_kl_decay)
+        train_actor = it >= a.critic_warmup
+        key, k = jax.random.split(key)
+        t1 = time.time()
+        actor, critic, a_state, c_state, st, st_last = update(actor, critic, a_state, c_state, data,
+                                                               jnp.float32(kl_coef), jnp.bool_(train_actor), k)
+        st, st_last, rst = jax.device_get((st, st_last, rst))
+        t_upd = time.time() - t1
+        # 끝난 경기 기록 후 교체
+        done = np.flatnonzero(seg.terminated)
+        for i in done:
+            fgf, fga = int(seg.final_score[i, 0]), int(seg.final_score[i, 1])
+            opp = TACTICS[int(seg.opp_plan[i])]
+            gw.writerow([it, round(time.time() - t_start), opp, int(seg.our_team[i]), fgf, fga])
+            recent.append((opp, fgf, fga))
+        gf.flush()
+        recent = recent[-300:]
+        row_steps += seg.steps
+        cut = np.flatnonzero((~seg.terminated) & (row_steps >= cut_at))  # 첫 세대 분산용 절단 (truncated 처리)
+        repl = np.union1d(done, cut).astype(np.int64)
+        te.replace_rows(repl, actor, actor)
+        row_steps[repl] = 0
+        cut_at[repl] = np.iinfo(np.int64).max
+        intents = np.bincount(np.asarray(jax.device_get(data["intent"]))[np.asarray(jax.device_get(data["mask"]))],
+                              minlength=N_INTENT)
+        log_std = np.asarray(actor["log_std"])
+        pts = [3 * (x[1] > x[2]) + (x[1] == x[2]) for x in recent]
+        row = dict(iteration=it, elapsed_s=round(time.time() - t_start, 1), t_env=round(t_env, 2), t_upd=round(t_upd, 2),
+                   train_actor=int(train_actor), kl_coef=round(kl_coef, 4), r_goal_per_row=rst["r_goal"],
+                   r_shape_per_row=rst["r_shape"], v_mean=rst["v_mean"], ret_mean=rst["ret_mean"],
+                   pg=st["pg"], v_loss=st["v_loss"], ent_disc=st["ent_d"], ent_cont=st["ent_c"], kl_bc=st["kl_bc"],
+                   approx_kl=st["approx_kl"], clipfrac=st["clipfrac"], early_stop=st_last["stopped"],
+                   std_mean=float(np.exp(log_std).mean()), matches_done=len(done), rows_cut=len(cut),
+                   recent_n=len(recent), recent_points=float(np.mean(pts)) if pts else float("nan"),
+                   recent_gd=float(np.mean([x[1] - x[2] for x in recent])) if recent else float("nan"),
+                   nan=int(not all(np.isfinite(float(v)) for v in st.values())))
+        for c, name in enumerate(INTENT_NAMES):
+            row[f"frac_{name}"] = intents[c] / max(intents.sum(), 1)
+        row = {k_: (round(float(v), 6) if isinstance(v, (float, np.floating, np.ndarray)) else v) for k_, v in row.items()}
+        if mw is None:
+            mw = csv.DictWriter(mf, fieldnames=list(row))
+            if mf.tell() == 0:
+                mw.writeheader()
+        mw.writerow(row); mf.flush()
+        if it % 10 == 0:
+            print(json.dumps({k_: row[k_] for k_ in ("iteration", "elapsed_s", "t_env", "t_upd", "kl_coef", "r_goal_per_row",
+                                                     "r_shape_per_row", "v_loss", "approx_kl", "clipfrac", "kl_bc",
+                                                     "ent_disc", "recent_n", "recent_points", "recent_gd", "nan")}), flush=True)
+        it += 1
+        if it % 20 == 0 or row["nan"]:
+            pickle.dump(dict(actor=jax.device_get(actor), critic=jax.device_get(critic), a_state=jax.device_get(a_state),
+                             c_state=jax.device_get(c_state), iteration=it, elapsed_s=time.time() - t_start,
+                             n_feat=N_FEAT, hidden=init_ck.get("hidden"), feature_version=FEATURE_VERSION,
+                             init=a.init), open(str(ckpt_path) + ".tmp", "wb"))
+            Path(str(ckpt_path) + ".tmp").replace(ckpt_path)
+            if it % 100 == 0:
+                import shutil
+                shutil.copy(ckpt_path, out / f"ckpt_{it:05d}.pkl")
+        if row["nan"]:
+            print("NaN detected, stopping", flush=True)
+            break
+    pickle.dump(dict(actor=jax.device_get(actor), critic=jax.device_get(critic), a_state=jax.device_get(a_state),
+                     c_state=jax.device_get(c_state), iteration=it, elapsed_s=time.time() - t_start, n_feat=N_FEAT,
+                     hidden=init_ck.get("hidden"), feature_version=FEATURE_VERSION, init=a.init),
+                open(ckpt_path, "wb"))
+    print("done", it, flush=True)
+
+
+if __name__ == "__main__":
+    main()

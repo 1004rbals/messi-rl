@@ -64,7 +64,7 @@ def main():
                                  -1 if mode == "teacher" else side, False, tuple(pp)))
     print(f"{len(rows)} matches", flush=True)
     env = FootballWorld()
-    te = TrainEnv(env, actor, n_feat, len(rows), T=1, sampler=None)
+    te = TrainEnv(env, actor, n_feat, len(rows), T=1, sampler=None, opp_nn_enabled=False)
     te.reset(actor, actor, rows=rows)
     te.set_params(actor, actor, deterministic=np.array([g["mode"] == "det" for g in games]), salt=12345)
     t0 = time.time()
