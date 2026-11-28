@@ -1,0 +1,25 @@
+{
+ "out": "runs/20261128-1009_bc_v3_dagger",
+ "batch": 256,
+ "T": 64,
+ "minutes": 90.0,
+ "teacher": "gegenpress",
+ "pool": "train",
+ "seeds": "0-39",
+ "select": 60000,
+ "ring": 400000,
+ "updates": 300,
+ "mb": 4096,
+ "lr": 0.0003,
+ "hidden": [
+  512,
+  512,
+  256
+ ],
+ "contact_weight": 5.0,
+ "dagger_start": 0.0,
+ "dagger_frac": 0.75,
+ "init": "runs/20261128-0934_bc_v2_short/ckpt.pkl",
+ "seed": 3,
+ "resume": false
+}

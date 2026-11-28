@@ -1,0 +1,1 @@
+python -m rl.bc --out runs/20261128-1009_bc_v3_dagger --batch 256 --T 64 --minutes 90 --teacher gegenpress --ring 400000 --select 60000 --hidden 512 512 256 --init runs/20261128-0934_bc_v2_short/ckpt.pkl --dagger-start 0 --dagger-frac 0.75 --seed 3
