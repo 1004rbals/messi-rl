@@ -144,6 +144,8 @@ def main():
     ap.add_argument("--eval-opps", nargs="*", default=[], help="중간 평가에 넣을 체크포인트 상대")
     ap.add_argument("--no-prioritized", action="store_true")
     ap.add_argument("--dual-clip", type=float, default=3.0, help="0이면 끔")
+    ap.add_argument("--final-eval", action="store_true",
+                    help="학습이 끝나면 최종 체크포인트를 규칙 전술 + --eval-opps로 바로 평가 (seed 24개)")
     ap.add_argument("--anchor-kl", type=float, default=0.0,
                     help=">0이면 KL 기준을 BC 대신 --init-ppo 정책으로 두고 이 계수를 계속 건다(표류 방지)")
     ap.add_argument("--lr-decay-iters", type=int, default=0, help=">0이면 actor lr을 이 iteration 동안 0까지 선형 감소")
@@ -433,6 +435,14 @@ def main():
                      hidden=init_ck.get("hidden"), feature_version=FEATURE_VERSION, init=a.init),
                 open(ckpt_path, "wb"))
     print("done", it, flush=True)
+    if a.final_eval:
+        if eval_proc is not None and eval_proc.poll() is None:
+            eval_proc.wait()
+        cmd = [sys.executable, "-m", "rl.eval_nn", "--ckpt", str(ckpt_path), "--modes", "det",
+               "--opponents", *TACTICS, *a.eval_opps, "--out", str(out / "eval_final.json")]
+        print("final eval:", " ".join(cmd), flush=True)
+        subprocess.run(cmd, stdout=open(out / "eval_final.log", "w"), stderr=subprocess.STDOUT)
+        print("final eval done", flush=True)
 
 
 if __name__ == "__main__":
