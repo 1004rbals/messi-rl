@@ -58,3 +58,9 @@
 - 실수 반복: 최종 평가 후 약 10시간 GPU 유휴 → `rl/league_loop.py`로 학습→평가→선정→다음 학습을 자동 반복하게 함.
 - 비교: 8h 최종은 stab1 상대 1.54, 규칙 2.93. 2시간 스냅샷은 stab1 상대 1.83이지만 8h 최종에게 0.85. 비전이적이지만 8h 최종이 가장 강함 → champion `ppo_8h`(수동 승격, 자동 규칙 1.6은 미달).
 - 리그 루프 시작: 사이클당 4시간 학습(champion 기준 KL 0.05, 최근 champion 3개 + 스냅샷 상대 40%) + 후보 2개(최종, 중간) 평가 → 승격 규칙: champion 상대 ≥1.6, 규칙 평균 ≥2.7, 직전 champion 상대 ≥1.5. 승격 시 자동 export/커밋/push.
+
+## 2026-12-01 (리그 루프 중단)
+- 리그 결과: 사이클 1 승격(`league_c01_final`: ppo_8h 상대 1.62, 규칙 평균 2.96, stab1 상대 2.38). 사이클 2 유지(후보 champion 상대 1.40/1.35). 사이클 3 시작 직후 GPU 메모리 부족으로 실패 → 사이클 4가 champion에서 다시 시작.
+- 01:59경 사용자 요청으로 모든 작업 중단(컴퓨터 종료). 사이클 4(`runs/20261201-0046_league_c04`)는 660 iteration에서 멈춤(ckpt.pkl 저장됨, 1시간 스냅샷 snap_00530).
+- 재개 방법: `league/state.json`은 cycle 3 기준으로 남아 있음. `nohup python -m rl.league_loop --cycles N --hours 4 > league/loop.log 2>&1 &`로 사이클 4부터 새로 시작(중단된 사이클 4는 버림). 할 일: 메모리 부족이면 같은 사이클 재시도하도록 league_loop 수정.
+- 현재 champion: `league_c01_final` (`champions/league_c01_final/`).
