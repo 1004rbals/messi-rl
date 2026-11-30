@@ -6,3 +6,8 @@ $ /home/rbals/miniconda3/envs/rl-class/bin/python -c import os; os.environ['JAX_
 from rl.export import export; from footballworld import FootballWorld
 export('runs/20261130-1307_league_c01/ckpt.pkl', 'champions/league_c01_final/policy_export.pkl', FootballWorld())
 {"time": "2026-11-30 18:56", "msg": "promoted", "cycle": 1, "champion": "league_c01_final", "rule_avg": 2.9583333333333335, "rule_worst": 2.8958333333333335, "vs_champ": 1.625, "vs_prev": 2.375}
+{"time": "2026-11-30 18:56", "msg": "cycle start", "cycle": 2, "champion": "league_c01_final", "start": "runs/20261130-1307_league_c01/ckpt.pkl", "out": "runs/20261130-1856_league_c02"}
+$ /home/rbals/miniconda3/envs/rl-class/bin/python -m rl.ppo --out runs/20261130-1856_league_c02 --init runs/20261128-1009_bc_v3_dagger/ckpt.pkl --init-ppo runs/20261130-1307_league_c01/ckpt.pkl --critic-warmup 0 --bc-kl 0 --anchor-kl 0.05 --lr 3e-5 --lr-decay-iters 2240 --batch 512 --T 64 --minutes 240.0 --opp-ckpts champions/ppo_stab1/policy_export.pkl champions/ppo_8h/policy_export.pkl champions/league_c01_final/policy_export.pkl --ckpt-frac 0.4 --pool-slots 6 --snapshot-every-min 60.0 --eval-every-min 0 --seed 102
+{"time": "2026-12-01 00:42", "msg": "candidate", "cycle": 2, "name": "final", "ckpt": "runs/20261130-1856_league_c02/ckpt.pkl", "rule_avg": 2.9625, "rule_worst": 2.9166666666666665, "vs_champ": 1.3958333333333333, "vs_prev": 1.8958333333333333}
+{"time": "2026-12-01 00:42", "msg": "candidate", "cycle": 2, "name": "mid", "ckpt": "runs/20261130-1856_league_c02/snap_00741.pkl", "rule_avg": 2.9583333333333335, "rule_worst": 2.8958333333333335, "vs_champ": 1.3541666666666667, "vs_prev": 1.9166666666666667}
+{"time": "2026-12-01 00:42", "msg": "no promotion", "cycle": 2}
