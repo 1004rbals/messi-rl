@@ -148,6 +148,7 @@ def main():
                     help="학습이 끝나면 최종 체크포인트를 규칙 전술 + --eval-opps로 바로 평가 (seed 24개)")
     ap.add_argument("--anchor-kl", type=float, default=0.0,
                     help=">0이면 KL 기준을 BC 대신 --init-ppo 정책으로 두고 이 계수를 계속 건다(표류 방지)")
+    ap.add_argument("--anchor-ppo", default=None, help="KL 기준 정책 체크포인트 (생략 시 --init-ppo)")
     ap.add_argument("--lr-decay-iters", type=int, default=0, help=">0이면 actor lr을 이 iteration 동안 0까지 선형 감소")
     ap.add_argument("--no-stagger", action="store_true",
                     help="기본은 첫 세대 경기를 무작위 시점에 잘라(truncated) 경기 시간대를 분산시킨다")
@@ -188,7 +189,7 @@ def main():
     ref_actor = bc_actor  # KL 기준 정책
     if a.anchor_kl > 0:
         assert a.init_ppo, "--anchor-kl은 --init-ppo 정책을 기준으로 한다"
-        ref_actor = jax.tree.map(jnp.asarray, pickle.load(open(a.init_ppo, "rb"))["actor"])
+        ref_actor = jax.tree.map(jnp.asarray, pickle.load(open(a.anchor_ppo or a.init_ppo, "rb"))["actor"])
 
     opp_w = {t: (a.opp_gegenpress if t == "gegenpress" else (1 - a.opp_gegenpress) / 4) for t in TACTICS}
     opp_pool = OppPool(opp_w, a.ckpt_frac, prioritized=not a.no_prioritized)
