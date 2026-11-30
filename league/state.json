@@ -1,0 +1,9 @@
+{
+ "cycle": 0,
+ "start_ckpt": "runs/20261129-1702_ppo_stab_8h/ckpt.pkl",
+ "champions": [
+  {"name": "ppo_3h", "ckpt": "runs/20261128-1735_ppo_cont2/ckpt.pkl", "export": "champions/ppo_3h/policy_export.pkl"},
+  {"name": "ppo_stab1", "ckpt": "runs/20261129-0356_ppo_stab_test2h/ckpt.pkl", "export": "champions/ppo_stab1/policy_export.pkl"},
+  {"name": "ppo_8h", "ckpt": "runs/20261129-1702_ppo_stab_8h/ckpt.pkl", "export": "champions/ppo_8h/policy_export.pkl"}
+ ]
+}
