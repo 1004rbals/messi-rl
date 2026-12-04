@@ -14,3 +14,7 @@
 {"time": "2026-12-05 01:58", "msg": "candidate", "cycle": 4, "name": "final", "ckpt": "runs/20261204-2042_league_c04/ckpt.pkl", "rule_avg": 2.9750000000000005, "rule_worst": 2.9583333333333335, "vs_champ": 1.75, "vs_prev": 2.2708333333333335}
 {"time": "2026-12-05 01:58", "msg": "candidate", "cycle": 4, "name": "mid", "ckpt": "runs/20261204-2042_league_c04/snap_01188.pkl", "rule_avg": 2.9916666666666667, "rule_worst": 2.9583333333333335, "vs_champ": 1.5625, "vs_prev": 2.1041666666666665}
 {"time": "2026-12-05 01:58", "msg": "promoted", "cycle": 4, "champion": "league_c04_final", "rule_avg": 2.9750000000000005, "rule_worst": 2.9583333333333335, "vs_champ": 1.75, "vs_prev": 2.2708333333333335}
+{"time": "2026-12-05 01:58", "msg": "arch_switch: league decision", "decision": "promoted"}
+{"time": "2026-12-05 01:59", "msg": "arch_switch: distill start", "teacher": "league_c04_final", "out": "runs/20261205-0159_distill_attn"}
+{"time": "2026-12-05 02:05", "msg": "arch_switch: distill failed", "rc": 1}
+{"time": "2026-12-05 02:05", "msg": "arch_switch: distill start", "teacher": "league_c04_final", "out": "runs/20261205-0205_distill_attn"}

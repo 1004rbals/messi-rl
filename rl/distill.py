@@ -141,7 +141,8 @@ def main():
         t_env = time.time() - t0
         key, k1, k2 = jax.random.split(key, 3)
         new, mask = select(seg.buf, jnp.asarray(seg.steps), k1)
-        val = jax.device_get(validate(student, new, mask))
+        # 검증은 일부(1/7, 약 8,500개)만: attention에 6만 개를 한 번에 넣으면 GPU 메모리 부족 (4.4GB 할당)
+        val = jax.device_get(validate(student, jax.tree.map(lambda x: x[::7], new), mask[::7]))
         ring = push(ring, new, ptr); ptr = (ptr + M) % R; filled = min(filled + M, R)
         student, opt_state, st = train(student, opt_state, ring, filled, k2)
         st = np.asarray(jax.device_get(st))

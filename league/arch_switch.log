@@ -1,1 +1,7 @@
 {"time": "2026-12-04 23:35", "msg": "arch_switch: waiting for league decision", "cycle": 4}
+{"time": "2026-12-05 01:58", "msg": "arch_switch: league decision", "decision": "promoted"}
+{"time": "2026-12-05 01:59", "msg": "arch_switch: distill start", "teacher": "league_c04_final", "out": "runs/20261205-0159_distill_attn"}
+$ /home/rbals/miniconda3/envs/rl-class/bin/python -m rl.distill --teacher champions/league_c04_final/policy_export.pkl --out runs/20261205-0159_distill_attn --opp-ckpts champions/ppo_8h/policy_export.pkl champions/league_c01_final/policy_export.pkl champions/league_c04_final/policy_export.pkl --minutes 90.0
+{"time": "2026-12-05 02:05", "msg": "arch_switch: distill failed", "rc": 1}
+{"time": "2026-12-05 02:05", "msg": "arch_switch: distill start", "teacher": "league_c04_final", "out": "runs/20261205-0205_distill_attn"}
+$ /home/rbals/miniconda3/envs/rl-class/bin/python -m rl.distill --teacher champions/league_c04_final/policy_export.pkl --out runs/20261205-0205_distill_attn --opp-ckpts champions/ppo_8h/policy_export.pkl champions/league_c01_final/policy_export.pkl champions/league_c04_final/policy_export.pkl --minutes 90.0
