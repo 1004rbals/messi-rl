@@ -64,3 +64,8 @@
 - 01:59경 사용자 요청으로 모든 작업 중단(컴퓨터 종료). 사이클 4(`runs/20261201-0046_league_c04`)는 660 iteration에서 멈춤(ckpt.pkl 저장됨, 1시간 스냅샷 snap_00530).
 - 재개 방법: `league/state.json`은 cycle 3 기준으로 남아 있음. `nohup python -m rl.league_loop --cycles N --hours 4 > league/loop.log 2>&1 &`로 사이클 4부터 새로 시작(중단된 사이클 4는 버림). 할 일: 메모리 부족이면 같은 사이클 재시도하도록 league_loop 수정.
 - 현재 champion: `league_c01_final` (`champions/league_c01_final/`).
+
+## 2026-12-04 (리그 루프 재개)
+- league_loop 수정: 시작 직후 GPU 메모리 부족이면 같은 사이클을 최대 2번 재시도, GPU 대기는 프로세스 종료 + 실제 메모리 사용량 3GB 미만까지 확인.
+- 출발점: 중단된 사이클 4 체크포인트(`runs/20261201-0046_league_c04/ckpt.pkl`, 660 it). 기준 정책은 champion `league_c01_final`.
+- 리그 루프 10사이클(사이클당 4시간 학습 + 평가 약 50분) 재시작.

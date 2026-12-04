@@ -43,15 +43,33 @@ def run(cmd, logfile=None):
     return subprocess.run(cmd, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT if out else None).returncode
 
 
-def wait_gpu_free(timeout=600):
-    """다른 rl 작업이 GPU를 쓰는 중이면 끝날 때까지 기다린다 (메모리 부족 방지)."""
+def gpu_used_mb():
+    r = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
+                       capture_output=True, text=True)
+    try:
+        return int(r.stdout.strip().splitlines()[0])
+    except (ValueError, IndexError):
+        return 0
+
+
+def wait_gpu_free(timeout=900, max_used_mb=3000):
+    """다른 rl 작업이 끝나고 GPU 메모리가 실제로 비워질 때까지 기다린다 (메모리 부족 방지)."""
     t0 = time.time()
     while time.time() - t0 < timeout:
         r = subprocess.run(["pgrep", "-f", "python -m rl.(ppo|eval_nn|bc)"], capture_output=True, text=True)
-        if not r.stdout.strip():
+        if not r.stdout.strip() and gpu_used_mb() < max_used_mb:
             break
         time.sleep(20)
-    time.sleep(15)
+    time.sleep(30)
+
+
+def oom_at_start(logfile):
+    """학습이 시작 직후 GPU 메모리 부족으로 죽었는지 (metrics가 거의 없고 로그에 OOM)."""
+    try:
+        text = open(logfile, errors="ignore").read()
+    except FileNotFoundError:
+        return False
+    return "RESOURCE_EXHAUSTED" in text and '"iteration": 20' not in text
 
 
 def summarize(path, champ_export, prev_export):
@@ -93,6 +111,16 @@ def main():
         Path(ROOT / out).mkdir(parents=True, exist_ok=True)
         (ROOT / out / "cmd.txt").write_text(" ".join(cmd))
         rc = run(cmd, ROOT / out / "stdout.log")
+        for retry in range(2):  # 시작 직후 메모리 부족이면 같은 사이클을 다시 시도
+            if rc == 0 or not oom_at_start(ROOT / out / "stdout.log"):
+                break
+            log("OOM at start, retrying", cycle=c, retry=retry + 1)
+            (ROOT / out / "stdout.log").rename(ROOT / out / f"stdout_oom{retry + 1}.log")
+            for f in ("metrics.csv", "matches.csv"):
+                (ROOT / out / f).unlink(missing_ok=True)
+            time.sleep(120)
+            wait_gpu_free()
+            rc = run(cmd, ROOT / out / "stdout.log")
         if rc != 0:
             log("training failed", cycle=c, rc=rc)
             # NaN 등으로 실패: 다음 사이클은 champion에서 다시 (seed는 바뀜)
