@@ -130,3 +130,25 @@ def encode(env, obs_si, roster, tactics: Tactics, observers=None):
     active = obs_si.valid & obs_si.players.on_pitch[k, safe] & ~obs_si.players.sent_off[k, safe]
     avail = avail.at[:, 0].set(True)  # MOVE는 항상 가능 (마스크가 전부 False가 되는 것을 막음)
     return feats, avail, active
+
+
+def make_global_encoder(env, sample_rollout):
+    """MAPPO critic용 전역 상태 인코더. rollout → [G] float32.
+    global_state_view를 평탄화하고: 실수 블록 그대로, 불리언 블록 0/1, 정수 블록은 선수 고유번호(player_id)를
+    빼고 작은 one-hot(값+1을 [0,15]로 자름). 팀 id는 절대값(0/1)이라 critic에 우리 팀 one-hot을 따로 준다."""
+    import numpy as np
+    view = env.global_state_view(sample_rollout)
+    _, layout = env.flatten_global_state(view)
+    keep = []
+    for leaf in layout.leaves:
+        if str(leaf.dtype) == "int32" and "player_id" not in leaf.path:
+            keep += list(range(leaf.offset, leaf.offset + leaf.size))
+    keep = np.asarray(keep, np.int32)
+
+    def encode_global(rollout):
+        flat, _ = env.flatten_global_state(env.global_state_view(rollout))
+        ints = jnp.asarray(flat.int32)[keep]
+        return jnp.concatenate([jnp.asarray(flat.float32, jnp.float32), jnp.asarray(flat.boolean, jnp.float32),
+                                jax.nn.one_hot(jnp.clip(ints + 1, 0, CAT - 1), CAT).reshape(-1)])
+
+    return encode_global

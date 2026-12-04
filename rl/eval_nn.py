@@ -74,9 +74,7 @@ def main():
     env = FootballWorld()
     te = TrainEnv(env, actor, n_feat, len(rows), T=1, sampler=None, opp_nn_enabled=bool(ckpt_opps))
     te.reset(actor, actor, rows=rows)
-    opp_stack = (jax.tree.map(lambda *x: jnp.stack(x), *opp_actors) if opp_actors
-                 else jax.tree.map(lambda x: x[None], actor))
-    te.set_params(actor, opp_stack, opp_stacked=True,
+    te.set_params(actor, opp_list=opp_actors or [actor],
                   deterministic=np.array([g["mode"] == "det" for g in games]), salt=12345)
     t0 = time.time()
     steps = np.zeros(len(rows), np.int64)

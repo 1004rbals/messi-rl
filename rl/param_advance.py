@@ -36,7 +36,8 @@ def make_param_managed_advance(env, policy, num_steps: int):
         def advance(carry):
             current_rollout, policy_state, steps_executed, _, _, _ = carry
             observations = env.observe_all_si(current_rollout)
-            policy_step = policy.step_with_params(params, observations, roster, policy_state, match_key)
+            policy_step = policy.step_with_params(params, observations, roster, policy_state, match_key,
+                                                  rollout=current_rollout)
             validate_player_policy_step(policy_step, policy_state)
             step = R._step_assuming_live(env, current_rollout, setup, policy_step.action,
                                          R._transition_key(match_key, current_rollout))

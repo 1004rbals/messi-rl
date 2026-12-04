@@ -105,6 +105,7 @@ def main():
                "--minutes", str(a.hours * 60), "--opp-ckpts", *recent_exports, "--ckpt-frac", "0.4",
                "--pool-slots", str(len(recent_exports) + 3), "--snapshot-every-min", str(a.hours * 60 / 4),
                "--eval-every-min", "0", "--seed", str(100 + c)]
+        cmd += st.get("ppo_extra", [])  # 예: ["--central-critic"] (새 구조 전환 후)
         # 기준 정책(anchor)은 champion: --init-ppo가 기준이 되므로, 출발점이 champion이 아니면 별도 처리
         if st["start_ckpt"] != champ["ckpt"]:
             cmd += ["--anchor-ppo", champ["ckpt"]]

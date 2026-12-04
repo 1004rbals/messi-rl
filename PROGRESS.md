@@ -69,3 +69,5 @@
 - league_loop 수정: 시작 직후 GPU 메모리 부족이면 같은 사이클을 최대 2번 재시도, GPU 대기는 프로세스 종료 + 실제 메모리 사용량 3GB 미만까지 확인.
 - 출발점: 중단된 사이클 4 체크포인트(`runs/20261201-0046_league_c04/ckpt.pkl`, 660 it). 기준 정책은 champion `league_c01_final`.
 - 리그 루프 10사이클(사이클당 4시간 학습 + 평가 약 50분) 재시작.
+- 사용자 승인(12/04): actor 표현력 강화 ①의도별 연속값 출력 ②선수 토큰 attention actor + MAPPO 중앙집중 critic을 함께 적용. CLAUDE.md 3장 갱신.
+- 구현: rl/model.py(attention actor 37만 파라미터, 의도별 평균/log-std, 기존 MLP 체크포인트 호환, MAPPO critic: 전역 특성 1,587차원 + 슬롯/팀 one-hot), 상대 pool에 MLP/attention 혼합 가능, 경기 진행 루프에서 전역 상태 기록, rl/distill.py(champion → 새 구조 증류, DAgger), rl/arch_switch.py(리그 사이클 4 결정 → 리그 중지 → 증류 90분 → 평가 → PPO 4시간(MAPPO critic 워밍업 40 it, 메모리 부족 시 경기 수 512→384→256) → 승격 판단 → 새 구조로 리그 재시작). CPU 스모크 테스트 통과.

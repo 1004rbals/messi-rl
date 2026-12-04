@@ -59,11 +59,14 @@ class LeaguePlayer:
     def step(self, observations, roster, state, match_key):
         return self.step_with_params(None, observations, roster, state, match_key)
 
-    def step_with_params(self, params, observations, roster, state, match_key):
+    def step_with_params(self, params, observations, roster, state, match_key, rollout=None):
         out = self.rule.step(observations, roster, state.rule, match_key)
         action, extra = out.action, state.extra
         if self.override is not None:
-            action, extra = self.override(observations, roster, action, extra, match_key, params)
+            if rollout is None:
+                action, extra = self.override(observations, roster, action, extra, match_key, params)
+            else:
+                action, extra = self.override(observations, roster, action, extra, match_key, params, rollout=rollout)
         n = roster.team_id.shape[-1]
         idx = jnp.arange(n)
         active = observations.valid & observations.players.on_pitch[idx, idx] & ~observations.players.sent_off[idx, idx]
