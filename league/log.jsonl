@@ -9,3 +9,8 @@
 {"time": "2026-12-01 00:42", "msg": "cycle start", "cycle": 3, "champion": "league_c01_final", "start": "runs/20261130-1856_league_c02/ckpt.pkl", "out": "runs/20261201-0042_league_c03"}
 {"time": "2026-12-01 00:46", "msg": "training failed", "cycle": 3, "rc": 1}
 {"time": "2026-12-01 00:46", "msg": "cycle start", "cycle": 4, "champion": "league_c01_final", "start": "runs/20261130-1307_league_c01/ckpt.pkl", "out": "runs/20261201-0046_league_c04"}
+{"time": "2026-12-04 20:42", "msg": "cycle start", "cycle": 4, "champion": "league_c01_final", "start": "runs/20261201-0046_league_c04/ckpt.pkl", "out": "runs/20261204-2042_league_c04"}
+{"time": "2026-12-04 23:35", "msg": "arch_switch: waiting for league decision", "cycle": 4}
+{"time": "2026-12-05 01:58", "msg": "candidate", "cycle": 4, "name": "final", "ckpt": "runs/20261204-2042_league_c04/ckpt.pkl", "rule_avg": 2.9750000000000005, "rule_worst": 2.9583333333333335, "vs_champ": 1.75, "vs_prev": 2.2708333333333335}
+{"time": "2026-12-05 01:58", "msg": "candidate", "cycle": 4, "name": "mid", "ckpt": "runs/20261204-2042_league_c04/snap_01188.pkl", "rule_avg": 2.9916666666666667, "rule_worst": 2.9583333333333335, "vs_champ": 1.5625, "vs_prev": 2.1041666666666665}
+{"time": "2026-12-05 01:58", "msg": "promoted", "cycle": 4, "champion": "league_c04_final", "rule_avg": 2.9750000000000005, "rule_worst": 2.9583333333333335, "vs_champ": 1.75, "vs_prev": 2.2708333333333335}
