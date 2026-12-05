@@ -76,34 +76,37 @@ def init_attn_actor(key, d=128, layers=2, heads=4, head_hidden=256, log_std=-1.0
 
 
 def _attn_encode(p, feat):
-    """feat [..., 1056] → (자기 토큰 출력, 전역 토큰 출력) [..., d] 두 개."""
+    """feat [..., 1056] → (자기 토큰 출력, 전역 토큰 출력) [..., d] 두 개.
+    앞쪽 차원을 모두 하나(N)로 합쳐 [N, 23, d] 3차원 배열로만 계산한다.
+    (12/05: 여러 앞 차원을 가진 einsum 버전이 vmap 배치 240/336에서 XLA GPU 커널 오류로 행 7/8이 틀린 값을 냄.)"""
     x = feat.astype(jnp.float32)
     lead = x.shape[:-1]
-    tok = x[..., : N_SLOTS * SLOT_DIM].reshape(*lead, N_SLOTS, SLOT_DIM)
-    glob = x[..., N_SLOTS * SLOT_DIM:]
+    x = x.reshape(-1, x.shape[-1])
+    n = x.shape[0]
+    tok = x[:, : N_SLOTS * SLOT_DIM].reshape(n, N_SLOTS, SLOT_DIM)
+    glob = x[:, N_SLOTS * SLOT_DIM:]
     d = p["tok_in"]["w"].shape[1]
-    h_heads = p["n_heads"].shape[0]
-    # 토큰 종류: 0 자기 자신, 1 우리 팀, 2 상대, 3 전역
+    nh = p["n_heads"].shape[0]
+    dh = d // nh
     kind = jnp.concatenate([jnp.zeros((1,), jnp.int32), jnp.ones((10,), jnp.int32), jnp.full((11,), 2, jnp.int32)])
-    t = tok @ p["tok_in"]["w"] + p["tok_in"]["b"] + p["type_emb"][kind]
-    g = (glob @ p["glob_in"]["w"] + p["glob_in"]["b"] + p["type_emb"][3])[..., None, :]
-    h = jnp.concatenate([g, t], -2)                                     # [..., 23, d]
-    valid = jnp.concatenate([jnp.ones((*lead, 2), bool), tok[..., 1:, ON_PITCH_COL] > 0.5], -1)  # 전역, 자기 항상 유효
+    t = jnp.dot(tok, p["tok_in"]["w"]) + p["tok_in"]["b"] + p["type_emb"][kind][None]
+    g = (jnp.dot(glob, p["glob_in"]["w"]) + p["glob_in"]["b"] + p["type_emb"][3])[:, None, :]
+    h = jnp.concatenate([g, t], 1)                                         # [n, 23, d]
+    valid = jnp.concatenate([jnp.ones((n, 2), bool), tok[:, 1:, ON_PITCH_COL] > 0.5], -1)   # [n, 23]
+    bias = jnp.where(valid, 0.0, NEG)[:, None, None, :]                    # [n, 1, 1, 23]
     for blk in p["blocks"]:
         y = _ln(blk["ln1"], h)
-        qkv = y @ blk["qkv"]["w"] + blk["qkv"]["b"]
-        q, k, v = jnp.split(qkv, 3, -1)
-        sh = lambda z: z.reshape(*z.shape[:-1], h_heads, d // h_heads)
-        q, k, v = sh(q), sh(k), sh(v)
-        att = jnp.einsum("...qhd,...khd->...hqk", q, k) / jnp.sqrt(d // h_heads)
-        att = jnp.where(valid[..., None, None, :], att, NEG)
+        qkv = jnp.dot(y, blk["qkv"]["w"]) + blk["qkv"]["b"]                # [n, 23, 3d]
+        qkv = qkv.reshape(n, 23, 3, nh, dh).transpose(2, 0, 3, 1, 4)       # [3, n, nh, 23, dh]
+        q, k, v = qkv[0], qkv[1], qkv[2]
+        att = jnp.matmul(q, jnp.swapaxes(k, -1, -2)) / jnp.sqrt(dh) + bias  # [n, nh, 23, 23]
         att = jax.nn.softmax(att, -1)
-        o = jnp.einsum("...hqk,...khd->...qhd", att, v).reshape(*lead, 23, d)
-        h = h + o @ blk["o"]["w"] + blk["o"]["b"]
+        o = jnp.matmul(att, v).transpose(0, 2, 1, 3).reshape(n, 23, d)     # [n, 23, d]
+        h = h + jnp.dot(o, blk["o"]["w"]) + blk["o"]["b"]
         y = _ln(blk["ln2"], h)
-        h = h + jax.nn.gelu(y @ blk["f1"]["w"] + blk["f1"]["b"]) @ blk["f2"]["w"] + blk["f2"]["b"]
+        h = h + jnp.dot(jax.nn.gelu(jnp.dot(y, blk["f1"]["w"]) + blk["f1"]["b"]), blk["f2"]["w"]) + blk["f2"]["b"]
     h = _ln(p["ln_f"], h)
-    return h[..., 1, :], h[..., 0, :]
+    return h[:, 1, :].reshape(*lead, d), h[:, 0, :].reshape(*lead, d)
 
 
 def is_attn(params):
@@ -114,6 +117,9 @@ def actor_dist(params, feat, avail):
     """→ logits [...,6] (마스크 적용), 의도별 평균 [...,6,7], log-std [6,7]."""
     if is_attn(params):
         s, g = _attn_encode(params, feat)
+        # 인코더 출력(토큰 슬라이스)과 출력 MLP가 한 커널로 합쳐지면 XLA GPU가 배치 240/336에서 틀린 값을 낸다
+        # (12/05 진단: 각 단계 따로는 일치, 합치면 행 7/8 오류). 장벽으로 합치지 못하게 한다.
+        s, g = jax.lax.optimization_barrier((s, g))
         out = mlp(params["head"], jnp.concatenate([s, g], -1))
         logits = out[..., :N_INTENT]
         means = out[..., N_INTENT:].reshape(*out.shape[:-1], N_INTENT, N_CONT)

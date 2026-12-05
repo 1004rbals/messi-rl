@@ -139,19 +139,20 @@ def main():
         snaps = sorted((ROOT / out).glob("snap_*.pkl"))
         mid = str(snaps[len(snaps) // 2].relative_to(ROOT)) if snaps else None
         cands = [("final", final)] + ([("mid", mid)] if mid else [])
-        procs = []
-        wait_gpu_free()
-        for name, ck in cands:
-            ev = f"{out}/eval_cand_{name}.json"
-            procs.append((name, ck, ev, subprocess.Popen(
-                [sys.executable, "-m", "rl.eval_nn", "--ckpt", ck, "--modes", "det", "--opponents", *TACTICS,
-                 *eval_opps, "--out", ev], cwd=ROOT, stdout=open(ROOT / f"{out}/eval_cand_{name}.log", "w"),
-                stderr=subprocess.STDOUT)))
         results = []
-        for name, ck, ev, p in procs:
-            p.wait()
-            if (ROOT / ev).exists():
+        for name, ck in cands:  # 하나씩 (동시 평가 중 잘못된 결과가 나온 적이 있음, 12/05)
+            ev = f"{out}/eval_cand_{name}.json"
+            for attempt in range(2):
+                wait_gpu_free()
+                run([sys.executable, "-m", "rl.eval_nn", "--ckpt", ck, "--modes", "det", "--opponents", *TACTICS,
+                     *eval_opps, "--out", ev], ROOT / f"{out}/eval_cand_{name}.log")
+                if not (ROOT / ev).exists():
+                    break
                 s = summarize(ROOT / ev, champ["export"], prev["export"] if prev else None)
+                if s["rule_avg"] >= 1.5 or attempt == 1:  # 규칙 평균이 비정상적으로 낮으면 한 번 다시 평가
+                    break
+                log("suspicious eval, re-running", cycle=c, name=name, rule_avg=s["rule_avg"])
+            if (ROOT / ev).exists():
                 results.append((name, ck, ev, s))
                 log("candidate", cycle=c, name=name, ckpt=ck, **{k: v for k, v in s.items() if k != "summary"})
         ok = [r for r in results if (r[3]["vs_champ"] or 0) >= 1.6 and r[3]["rule_avg"] >= 2.7

@@ -28,3 +28,5 @@
 {"time": "2026-12-05 17:46", "msg": "arch_switch: ppo start", "out": "runs/20261205-1532_ppo_attn_mappo", "batch": 384, "resume": true}
 {"time": "2026-12-05 22:38", "msg": "arch_switch: ppo candidate", "rule_avg": 0.375, "rule_worst": 0.375, "vs_champ": 0.20833333333333334, "vs_prev": 0.20833333333333334}
 {"time": "2026-12-05 22:38", "msg": "arch_switch: no promotion"}
+{"time": "2026-12-05 22:38", "msg": "arch_switch: league restarted with new architecture"}
+{"time": "2026-12-05 22:38", "msg": "cycle start", "cycle": 5, "champion": "league_c04_final", "start": "runs/20261205-1532_ppo_attn_mappo/ckpt.pkl", "out": "runs/20261205-2238_league_c05"}

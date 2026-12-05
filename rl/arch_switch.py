@@ -97,7 +97,7 @@ def ppo_stage(a, st, champ, prev, recent, student):
            "--lr-decay-iters", str(int(a.ppo_hours * 500)), "--T", "64",
            "--minutes", str(a.ppo_hours * 60), "--opp-ckpts", *recent, "--ckpt-frac", "0.4",
            "--pool-slots", str(len(recent) + 3), "--snapshot-every-min", str(a.ppo_hours * 60 / 4),
-           "--eval-every-min", "0", "--final-eval", "--eval-opps", *eval_opps, "--seed", "77"]
+           "--eval-every-min", "0", "--seed", "77"]
     from rl.league_loop import oom_at_start
     Path(ROOT / pout).mkdir(parents=True, exist_ok=True)
     batches = [int(x) for x in a.batches.split(",")]
@@ -116,8 +116,14 @@ def ppo_stage(a, st, champ, prev, recent, student):
             for f in ("metrics.csv", "matches.csv"):
                 (ROOT / pout / f).unlink(missing_ok=True)
         time.sleep(60)
-    if rc != 0 or not (ROOT / pout / "eval_final.json").exists():
-        log("arch_switch: ppo failed or no eval", rc=rc); return
+    if rc != 0:
+        log("arch_switch: ppo failed", rc=rc); return
+    # 평가는 PPO 프로세스가 끝난 뒤 따로 (GPU를 비운 상태)
+    wait_gpu_free()
+    run([sys.executable, "-m", "rl.eval_nn", "--ckpt", f"{pout}/ckpt.pkl", "--modes", "det", "--opponents", *TACTICS,
+         *eval_opps, "--out", f"{pout}/eval_final.json"], ROOT / pout / "eval_final.log")
+    if not (ROOT / pout / "eval_final.json").exists():
+        log("arch_switch: final eval failed"); return
     s = summarize(ROOT / pout / "eval_final.json", champ["export"], prev["export"] if prev else None)
     log("arch_switch: ppo candidate", **{k: v for k, v in s.items() if k != "summary"})
 
