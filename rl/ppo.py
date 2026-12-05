@@ -338,7 +338,12 @@ def main():
                  adv=f(adv), ret=f(ret), mask=f(mask), slot=f(buf.slots),
                  gidx=jnp.repeat(jnp.arange(B * T_), 11),
                  our=jnp.repeat(our, T_ * 11))
-        d["logp"] = action_logp(actor, d["feat"], d["avail"], d["intent"], d["cont"])[0]
+        # 전체 샘플을 한 번에 넣으면 attention 모델에서 GPU 메모리 부족 → 4,096개씩 나눠 계산
+        N = d["intent"].shape[0]; C = 4096; pad = (-N) % C
+        padf = lambda x: jnp.concatenate([x, jnp.zeros((pad, *x.shape[1:]), x.dtype)]).reshape(-1, C, *x.shape[1:])
+        lp = jax.lax.map(lambda xs: action_logp(actor, *xs)[0],
+                         (padf(d["feat"]), padf(d["avail"]), padf(d["intent"]), padf(d["cont"])))
+        d["logp"] = lp.reshape(-1)[:N]
         glob = buf.glob.reshape(B * T_, -1)
         return d, glob
 

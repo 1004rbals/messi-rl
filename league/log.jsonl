@@ -18,3 +18,8 @@
 {"time": "2026-12-05 01:59", "msg": "arch_switch: distill start", "teacher": "league_c04_final", "out": "runs/20261205-0159_distill_attn"}
 {"time": "2026-12-05 02:05", "msg": "arch_switch: distill failed", "rc": 1}
 {"time": "2026-12-05 02:05", "msg": "arch_switch: distill start", "teacher": "league_c04_final", "out": "runs/20261205-0205_distill_attn"}
+{"time": "2026-12-05 04:25", "msg": "arch_switch: distilled student", "rule_avg": 2.9750000000000005, "rule_worst": 2.9583333333333335, "vs_champ": 0.7083333333333334, "vs_prev": null}
+{"time": "2026-12-05 04:25", "msg": "arch_switch: ppo start", "out": "runs/20261205-0425_ppo_attn_mappo", "batch": 512}
+{"time": "2026-12-05 04:31", "msg": "arch_switch: ppo start", "out": "runs/20261205-0425_ppo_attn_mappo", "batch": 384}
+{"time": "2026-12-05 04:46", "msg": "arch_switch: ppo start", "out": "runs/20261205-0425_ppo_attn_mappo", "batch": 256}
+{"time": "2026-12-05 05:02", "msg": "arch_switch: ppo failed or no eval", "rc": 1}

@@ -43,6 +43,7 @@ def main():
     ap.add_argument("--distill-min", type=float, default=90)
     ap.add_argument("--ppo-hours", type=float, default=4)
     ap.add_argument("--league-cycles", type=int, default=10)
+    ap.add_argument("--student", default=None, help="이미 증류된 학생 체크포인트가 있으면 증류/평가를 건너뛴다")
     a = ap.parse_args()
     if a.wait_cycle is not None:
         log("arch_switch: waiting for league decision", cycle=a.wait_cycle)
@@ -54,6 +55,16 @@ def main():
     recent = [x["export"] for x in st["champions"][-3:]]
     stamp = datetime.now().strftime("%Y%m%d-%H%M")
 
+    if a.student:
+        student = a.student
+    else:
+        student = distill_and_eval(a, champ, recent, stamp)
+        if student is None:
+            return
+    ppo_stage(a, st, champ, prev, recent, student)
+
+
+def distill_and_eval(a, champ, recent, stamp):
     # 2. 증류
     dout = f"runs/{stamp}_distill_attn"
     log("arch_switch: distill start", teacher=champ["name"], out=dout)
@@ -61,7 +72,7 @@ def main():
     rc = run([sys.executable, "-m", "rl.distill", "--teacher", champ["export"], "--out", dout,
               "--opp-ckpts", *recent, "--minutes", str(a.distill_min)], ROOT / f"{dout}.log")
     if rc != 0:
-        log("arch_switch: distill failed", rc=rc); return
+        log("arch_switch: distill failed", rc=rc); return None
     student = f"{dout}/ckpt.pkl"
 
     # 3. 증류 평가
@@ -71,12 +82,16 @@ def main():
          champ["export"], "--out", ev], ROOT / f"{dout}/eval.log")
     s = summarize(ROOT / ev, champ["export"], None)
     log("arch_switch: distilled student", **{k: v for k, v in s.items() if k != "summary"})
+    return student
+
+
+def ppo_stage(a, st, champ, prev, recent, student):
 
     # 4. PPO (새 구조 + MAPPO critic)
     pout = f"runs/{datetime.now().strftime('%Y%m%d-%H%M')}_ppo_attn_mappo"
     eval_opps = [champ["export"]] + ([prev["export"]] if prev else [])
     base = [sys.executable, "-m", "rl.ppo", "--out", pout, "--init", student, "--central-critic",
-           "--critic-warmup", "40", "--bc-kl", "0", "--anchor-kl", "0.05", "--lr", "3e-5", "--minibatches", "16",
+           "--critic-warmup", "40", "--bc-kl", "0", "--anchor-kl", "0.05", "--lr", "3e-5", "--minibatches", "64", "--epochs", "2",
            "--lr-decay-iters", str(int(a.ppo_hours * 500)), "--T", "64",
            "--minutes", str(a.ppo_hours * 60), "--opp-ckpts", *recent, "--ckpt-frac", "0.4",
            "--pool-slots", str(len(recent) + 3), "--snapshot-every-min", str(a.ppo_hours * 60 / 4),
@@ -117,7 +132,7 @@ def main():
         log("arch_switch: no promotion")
         msg = "새 구조(attention+MAPPO) PPO 4시간: champion 유지, 리그는 새 구조로 계속"
     st["start_ckpt"] = final
-    st["ppo_extra"] = ["--central-critic", "--minibatches", "16", "--batch", str(batch)]
+    st["ppo_extra"] = ["--central-critic", "--minibatches", "64", "--epochs", "2", "--batch", str(batch)]
     json.dump(st, open(LEAGUE / "state.json", "w"), indent=1)
     subprocess.run(["git", "add", "champions", "league"], cwd=ROOT)
     subprocess.run(["git", "commit", "-q", "-m", msg + "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"],

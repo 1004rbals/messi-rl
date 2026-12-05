@@ -72,3 +72,6 @@
 - 사용자 승인(12/04): actor 표현력 강화 ①의도별 연속값 출력 ②선수 토큰 attention actor + MAPPO 중앙집중 critic을 함께 적용. CLAUDE.md 3장 갱신.
 - 구현: rl/model.py(attention actor 37만 파라미터, 의도별 평균/log-std, 기존 MLP 체크포인트 호환, MAPPO critic: 전역 특성 1,587차원 + 슬롯/팀 one-hot), 상대 pool에 MLP/attention 혼합 가능, 경기 진행 루프에서 전역 상태 기록, rl/distill.py(champion → 새 구조 증류, DAgger), rl/arch_switch.py(리그 사이클 4 결정 → 리그 중지 → 증류 90분 → 평가 → PPO 4시간(MAPPO critic 워밍업 40 it, 메모리 부족 시 경기 수 512→384→256) → 승격 판단 → 새 구조로 리그 재시작). CPU 스모크 테스트 통과.
 - 12/05 01:58 리그 사이클 4: league_c04_final 승격(champion 상대 1.75, 규칙 2.98). 이어서 새 구조 증류가 검증 단계 GPU 메모리 부족(attention에 6만 샘플 한 번에)으로 멈춤 → 검증을 1/7 샘플로 줄여 02:05 파이프라인 재시작.
+- 12/05 증류(90분) 완료: 교사와 의도 일치 0.88, 규칙 상대 평균 2.98(골득실 +4.2~+5.3)이지만 교사(champion) 직접 대결 0.71(승 12% 패 54%).
+- 새 구조 PPO가 512/384/256 모두 메모리 부족으로 실패(05:02), 15:20까지 GPU 유휴. 원인: PPO 직전 이전 log-prob 재계산에서 전체 샘플을 attention에 한 번에 넣음 → 4,096개씩 나눠 계산. 업데이트 미니배치 64(약 5,600 샘플). GPU 시험: 최대 9.4GB, env 6.4초 + 업데이트 18.7초/it → epoch 2로 줄임.
+- 파이프라인을 PPO 단계부터 재시작(--student).
