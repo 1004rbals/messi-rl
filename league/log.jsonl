@@ -26,3 +26,5 @@
 {"time": "2026-12-05 15:32", "msg": "arch_switch: ppo start", "out": "runs/20261205-1532_ppo_attn_mappo", "batch": 512}
 {"time": "2026-12-05 15:48", "msg": "arch_switch: ppo failed or no eval", "rc": 1}
 {"time": "2026-12-05 17:46", "msg": "arch_switch: ppo start", "out": "runs/20261205-1532_ppo_attn_mappo", "batch": 384, "resume": true}
+{"time": "2026-12-05 22:38", "msg": "arch_switch: ppo candidate", "rule_avg": 0.375, "rule_worst": 0.375, "vs_champ": 0.20833333333333334, "vs_prev": 0.20833333333333334}
+{"time": "2026-12-05 22:38", "msg": "arch_switch: no promotion"}

@@ -1,6 +1,6 @@
 {
  "cycle": 4,
- "start_ckpt": "runs/20261204-2042_league_c04/ckpt.pkl",
+ "start_ckpt": "runs/20261205-1532_ppo_attn_mappo/ckpt.pkl",
  "champions": [
   {
    "name": "ppo_3h",
@@ -41,5 +41,14 @@
     "vs_prev": 2.2708333333333335
    }
   }
+ ],
+ "ppo_extra": [
+  "--central-critic",
+  "--minibatches",
+  "64",
+  "--epochs",
+  "2",
+  "--batch",
+  "384"
  ]
 }
