@@ -112,13 +112,20 @@ def main():
         Path(ROOT / out).mkdir(parents=True, exist_ok=True)
         (ROOT / out / "cmd.txt").write_text(" ".join(cmd))
         rc = run(cmd, ROOT / out / "stdout.log")
-        for retry in range(2):  # 시작 직후 메모리 부족이면 같은 사이클을 다시 시도
-            if rc == 0 or not oom_at_start(ROOT / out / "stdout.log"):
+        for retry in range(3):  # 메모리 부족이면(언제든) 같은 사이클을 체크포인트에서 이어 감, 2번째부터 경기 수 줄임
+            text = open(ROOT / out / "stdout.log", errors="ignore").read()
+            if rc == 0 or "RESOURCE_EXHAUSTED" not in text:
                 break
-            log("OOM at start, retrying", cycle=c, retry=retry + 1)
             (ROOT / out / "stdout.log").rename(ROOT / out / f"stdout_oom{retry + 1}.log")
-            for f in ("metrics.csv", "matches.csv"):
-                (ROOT / out / f).unlink(missing_ok=True)
+            resume = (ROOT / out / "ckpt.pkl").exists()
+            if not resume:
+                for f in ("metrics.csv", "matches.csv"):
+                    (ROOT / out / f).unlink(missing_ok=True)
+            b = cmd[cmd.index("--batch") + 1] if "--batch" in cmd else "512"
+            if retry >= 1:
+                b = str(max(256, int(b) - 128))
+            cmd = [x for x in cmd if x != "--resume"] + ["--batch", b] + (["--resume"] if resume else [])
+            log("OOM, retrying", cycle=c, retry=retry + 1, batch=b, resume=resume)
             time.sleep(120)
             wait_gpu_free()
             rc = run(cmd, ROOT / out / "stdout.log")

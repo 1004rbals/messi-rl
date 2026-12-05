@@ -43,6 +43,8 @@ def main():
     ap.add_argument("--distill-min", type=float, default=90)
     ap.add_argument("--ppo-hours", type=float, default=4)
     ap.add_argument("--league-cycles", type=int, default=10)
+    ap.add_argument("--ppo-out", default=None, help="이 PPO 실행 폴더를 체크포인트에서 이어 간다")
+    ap.add_argument("--batches", default="512,384,256", help="메모리 부족 시 차례로 줄일 경기 수")
     ap.add_argument("--student", default=None, help="이미 증류된 학생 체크포인트가 있으면 증류/평가를 건너뛴다")
     a = ap.parse_args()
     if a.wait_cycle is not None:
@@ -88,7 +90,7 @@ def distill_and_eval(a, champ, recent, stamp):
 def ppo_stage(a, st, champ, prev, recent, student):
 
     # 4. PPO (새 구조 + MAPPO critic)
-    pout = f"runs/{datetime.now().strftime('%Y%m%d-%H%M')}_ppo_attn_mappo"
+    pout = a.ppo_out or f"runs/{datetime.now().strftime('%Y%m%d-%H%M')}_ppo_attn_mappo"
     eval_opps = [champ["export"]] + ([prev["export"]] if prev else [])
     base = [sys.executable, "-m", "rl.ppo", "--out", pout, "--init", student, "--central-critic",
            "--critic-warmup", "40", "--bc-kl", "0", "--anchor-kl", "0.05", "--lr", "3e-5", "--minibatches", "64", "--epochs", "2",
@@ -98,17 +100,21 @@ def ppo_stage(a, st, champ, prev, recent, student):
            "--eval-every-min", "0", "--final-eval", "--eval-opps", *eval_opps, "--seed", "77"]
     from rl.league_loop import oom_at_start
     Path(ROOT / pout).mkdir(parents=True, exist_ok=True)
-    for batch in (512, 384, 256):  # 메모리 부족이면 경기 수를 줄여 다시
-        cmd = base + ["--batch", str(batch)]
-        log("arch_switch: ppo start", out=pout, batch=batch)
+    batches = [int(x) for x in a.batches.split(",")]
+    for n_try, batch in enumerate(batches):  # 메모리 부족이면(언제든) 경기 수를 줄여 체크포인트에서 이어 감
+        resume = (ROOT / pout / "ckpt.pkl").exists()
+        cmd = base + ["--batch", str(batch)] + (["--resume"] if resume else [])
+        log("arch_switch: ppo start", out=pout, batch=batch, resume=resume)
         wait_gpu_free()
         (ROOT / pout / "cmd.txt").write_text(" ".join(cmd))
         rc = run(cmd, ROOT / pout / "stdout.log")
-        if rc == 0 or not oom_at_start(ROOT / pout / "stdout.log"):
+        text = open(ROOT / pout / "stdout.log", errors="ignore").read()
+        if rc == 0 or "RESOURCE_EXHAUSTED" not in text:
             break
-        (ROOT / pout / "stdout.log").rename(ROOT / pout / f"stdout_oom_b{batch}.log")
-        for f in ("metrics.csv", "matches.csv"):
-            (ROOT / pout / f).unlink(missing_ok=True)
+        (ROOT / pout / "stdout.log").rename(ROOT / pout / f"stdout_oom_{n_try}_b{batch}.log")
+        if not resume and not (ROOT / pout / "ckpt.pkl").exists():
+            for f in ("metrics.csv", "matches.csv"):
+                (ROOT / pout / f).unlink(missing_ok=True)
         time.sleep(60)
     if rc != 0 or not (ROOT / pout / "eval_final.json").exists():
         log("arch_switch: ppo failed or no eval", rc=rc); return

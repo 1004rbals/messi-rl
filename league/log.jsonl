@@ -23,3 +23,6 @@
 {"time": "2026-12-05 04:31", "msg": "arch_switch: ppo start", "out": "runs/20261205-0425_ppo_attn_mappo", "batch": 384}
 {"time": "2026-12-05 04:46", "msg": "arch_switch: ppo start", "out": "runs/20261205-0425_ppo_attn_mappo", "batch": 256}
 {"time": "2026-12-05 05:02", "msg": "arch_switch: ppo failed or no eval", "rc": 1}
+{"time": "2026-12-05 15:32", "msg": "arch_switch: ppo start", "out": "runs/20261205-1532_ppo_attn_mappo", "batch": 512}
+{"time": "2026-12-05 15:48", "msg": "arch_switch: ppo failed or no eval", "rc": 1}
+{"time": "2026-12-05 17:46", "msg": "arch_switch: ppo start", "out": "runs/20261205-1532_ppo_attn_mappo", "batch": 384, "resume": true}
