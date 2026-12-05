@@ -22,3 +22,8 @@ $ /home/rbals/miniconda3/envs/rl-class/bin/python -m rl.ppo --out runs/20261205-
 {"time": "2026-12-05 22:38", "msg": "arch_switch: ppo candidate", "rule_avg": 0.375, "rule_worst": 0.375, "vs_champ": 0.20833333333333334, "vs_prev": 0.20833333333333334}
 {"time": "2026-12-05 22:38", "msg": "arch_switch: no promotion"}
 {"time": "2026-12-05 22:38", "msg": "arch_switch: league restarted with new architecture"}
+{"time": "2026-12-06 01:02", "msg": "arch_switch: ppo start", "out": "runs/20261206-0102_ppo_attn_mappo", "batch": 384, "resume": false}
+$ /home/rbals/miniconda3/envs/rl-class/bin/python -m rl.ppo --out runs/20261206-0102_ppo_attn_mappo --init runs/20261205-0205_distill_attn/ckpt.pkl --central-critic --critic-warmup 40 --bc-kl 0 --anchor-kl 0.05 --lr 3e-5 --minibatches 64 --epochs 2 --lr-decay-iters 2000 --T 64 --minutes 240.0 --opp-ckpts champions/ppo_8h/policy_export.pkl champions/league_c01_final/policy_export.pkl champions/league_c04_final/policy_export.pkl --ckpt-frac 0.4 --pool-slots 6 --snapshot-every-min 60.0 --eval-every-min 0 --seed 77 --batch 384
+$ /home/rbals/miniconda3/envs/rl-class/bin/python -m rl.eval_nn --ckpt runs/20261206-0102_ppo_attn_mappo/ckpt.pkl --modes det --opponents salida_lavolpiana juego_de_posicion gegenpress catenaccio zona_mista champions/league_c04_final/policy_export.pkl champions/league_c01_final/policy_export.pkl --out runs/20261206-0102_ppo_attn_mappo/eval_final.json
+{"time": "2026-12-06 05:57", "msg": "arch_switch: ppo candidate", "rule_avg": 2.975, "rule_worst": 2.9166666666666665, "vs_champ": 1.0416666666666667, "vs_prev": 1.4166666666666667}
+{"time": "2026-12-06 05:57", "msg": "arch_switch: no promotion"}

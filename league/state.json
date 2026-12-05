@@ -1,6 +1,6 @@
 {
  "cycle": 4,
- "start_ckpt": "runs/20261205-1532_ppo_attn_mappo/ckpt.pkl",
+ "start_ckpt": "runs/20261206-0102_ppo_attn_mappo/ckpt.pkl",
  "champions": [
   {
    "name": "ppo_3h",
