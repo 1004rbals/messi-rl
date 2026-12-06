@@ -35,3 +35,6 @@
 {"time": "2026-12-06 05:57", "msg": "arch_switch: no promotion"}
 {"time": "2026-12-06 05:57", "msg": "arch_switch: league restarted with new architecture"}
 {"time": "2026-12-06 05:57", "msg": "cycle start", "cycle": 5, "champion": "league_c04_final", "start": "runs/20261206-0102_ppo_attn_mappo/ckpt.pkl", "out": "runs/20261206-0557_league_c05"}
+{"time": "2026-12-06 10:51", "msg": "candidate", "cycle": 5, "name": "final", "ckpt": "runs/20261206-0557_league_c05/ckpt.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 2.3541666666666665, "vs_prev": 2.8125}
+{"time": "2026-12-06 11:44", "msg": "candidate", "cycle": 5, "name": "mid", "ckpt": "runs/20261206-0557_league_c05/snap_00583.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 2.3958333333333335, "vs_prev": 2.5}
+{"time": "2026-12-06 11:44", "msg": "promoted", "cycle": 5, "champion": "league_c05_mid", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 2.3958333333333335, "vs_prev": 2.5}
