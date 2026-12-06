@@ -1,6 +1,6 @@
 {
- "cycle": 6,
- "start_ckpt": "runs/20261206-1144_league_c06/ckpt.pkl",
+ "cycle": 7,
+ "start_ckpt": "runs/20261206-2221_league_c07/ckpt.pkl",
  "champions": [
   {
    "name": "ppo_3h",
