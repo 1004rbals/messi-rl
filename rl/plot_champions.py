@@ -14,6 +14,7 @@ ROWS = [
     ("league c01", 2.96, 1.62),
     ("league c04", 2.98, 1.75),
     ("c05 (attn)", 3.00, 2.40),
+    ("c06 (attn)", 3.00, 1.77),
 ]
 BLUE, INK, INK2, GRID = "#257de0", "#191919", "#666666", "#e6e6e6"
 names = [r[0] for r in ROWS]

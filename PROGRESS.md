@@ -86,3 +86,5 @@
 - 발표용 정리 문서 `reports/METHODS.md`와 계보 그래프 `reports/champion_lineage.png` 추가(사용자 요청, 계속 갱신).
 - 12/06 11:44 리그 사이클 5(새 구조): 후보 최종/중간 모두 champion(c04, MLP)을 2.35/2.40으로 이김, 규칙 5개 전승(골득실 +9~+13) → **새 구조 첫 champion `league_c05_mid` 승격**. 경기별 점수 분포 정상, 10분 영상 정상(상대 골킥 20·GK 캐치 18 = 우리 슛 압박). 사이클 6 자동 시작.
 - 12/06 16:51 리그 사이클 6 최종 후보: champion(c05_mid) 상대 1.77, 규칙 3.00, c04 상대 2.77 → 승격 기준 통과(중간 후보 평가 후 결정, 18:40경).
+- 12/06 17:56 리그 사이클 6: `league_c06_final` 승격(c05_mid 상대 1.77, c04 상대 2.77, 규칙 전승). 점수 분포 정상. 사이클 7이 시작됐으나 18:50 사용자 요청(다른 GPU 작업)으로 모든 실험 중단, 예약 점검 비활성화.
+- 재개 방법: `league/state.json`(cycle 6, champion league_c06_final, start = c06 ckpt, ppo_extra = 새 구조 옵션)에서 `nohup python -m rl.league_loop --cycles N --hours 4 >> league/loop.log 2>&1 &`. 중단된 사이클 7 폴더(runs/20261206-1756_league_c07)는 버림.
