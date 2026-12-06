@@ -44,3 +44,4 @@
 {"time": "2026-12-06 17:56", "msg": "promoted", "cycle": 6, "champion": "league_c06_final", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.7708333333333333, "vs_prev": 2.7708333333333335}
 {"time": "2026-12-06 17:56", "msg": "cycle start", "cycle": 7, "champion": "league_c06_final", "start": "runs/20261206-1144_league_c06/ckpt.pkl", "out": "runs/20261206-1756_league_c07"}
 {"time": "2026-12-06 22:21", "msg": "cycle start", "cycle": 7, "champion": "league_c06_final", "start": "runs/20261206-1144_league_c06/ckpt.pkl", "out": "runs/20261206-2221_league_c07"}
+{"time": "2026-12-07 03:40", "msg": "candidate", "cycle": 7, "name": "final", "ckpt": "runs/20261206-2221_league_c07/ckpt.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.4583333333333333, "vs_prev": 2.5}
