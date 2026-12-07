@@ -55,3 +55,4 @@
 {"time": "2026-12-07 16:46", "msg": "candidate", "cycle": 9, "name": "final", "ckpt": "runs/20261207-1130_league_c09/ckpt.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 2.3333333333333335, "vs_prev": 2.6666666666666665}
 {"time": "2026-12-07 18:00", "msg": "candidate", "cycle": 9, "name": "mid", "ckpt": "runs/20261207-1130_league_c09/snap_00355.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 2.0208333333333335, "vs_prev": 2.7291666666666665}
 {"time": "2026-12-07 18:00", "msg": "promoted", "cycle": 9, "champion": "league_c09_final", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 2.3333333333333335, "vs_prev": 2.6666666666666665}
+{"time": "2026-12-07 18:00", "msg": "cycle start", "cycle": 10, "champion": "league_c09_final", "start": "runs/20261207-1130_league_c09/ckpt.pkl", "out": "runs/20261207-1800_league_c10"}
