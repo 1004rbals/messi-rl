@@ -90,3 +90,4 @@
 - 재개 방법: `league/state.json`(cycle 6, champion league_c06_final, start = c06 ckpt, ppo_extra = 새 구조 옵션)에서 `nohup python -m rl.league_loop --cycles N --hours 4 >> league/loop.log 2>&1 &`. 중단된 사이클 7 폴더(runs/20261206-1756_league_c07)는 버림.
 - 12/06 22:21 사용자 요청으로 리그 재개: 사이클 7(새 구조, champion league_c06_final에서 시작). 다른 프로그램이 GPU 1.3GB를 더 쓰는 상태라 메모리 10.7GB(메모리 부족 시 자동으로 경기 수 축소 후 재개). 점검 04:15 예약.
 - 12/07 03:40 리그 사이클 7 최종 후보: champion(c06) 상대 1.46, 규칙 3.00, c05 상대 2.50 → 기준 1.6 미달(중간 후보 평가 중). GPU 공유로 iteration당 약 25초(평소 13초)라 학습량이 절반(약 570 it).
+- 12/07 04:56 사이클 7: 중간 후보도 champion 상대 1.46 → 승격 없음, 사이클 8 시작(사이클 7 최종에서 이어 감). 10:14 사이클 8 최종 후보: champion(c06) 상대 2.10, 규칙 3.00, c05 상대 2.33 → 기준 통과(중간 후보 평가 후 결정). iteration당 평균 18.6초.
