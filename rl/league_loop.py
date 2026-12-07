@@ -176,7 +176,14 @@ def main():
         else:
             log("no promotion", cycle=c)
             msg = f"리그 사이클 {c}: champion 유지 ({champ['name']})"
-        st["start_ckpt"] = final
+        # 다음 출발점: 승격되면 승격된 체크포인트, 아니면 가장 나은 후보가 champion 이상(≥1.5)일 때만 최종에서 이어 가고
+        # champion보다 약하면 champion에서 다시 (12/08: 최종 체크포인트가 중간보다 약한 경우가 반복됨)
+        if ok:
+            st["start_ckpt"] = best[1]
+        else:
+            best_vs = max([r[3]["vs_champ"] or 0 for r in results], default=0)
+            st["start_ckpt"] = final if best_vs >= 1.5 else champ["ckpt"]
+        log("next start", cycle=c, start=st["start_ckpt"])
         st["cycle"] = c
         json.dump(st, open(st_path, "w"), indent=1)
         subprocess.run(["git", "add", "champions", "league"], cwd=ROOT)
