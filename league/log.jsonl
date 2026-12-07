@@ -62,3 +62,7 @@
 {"time": "2026-12-08 00:33", "msg": "cycle start", "cycle": 11, "champion": "league_c09_final", "start": "runs/20261207-1800_league_c10/ckpt.pkl", "out": "runs/20261208-0033_league_c11"}
 {"time": "2026-12-08 00:39", "msg": "OOM, retrying", "cycle": 11, "retry": 1, "batch": "512", "resume": false}
 {"time": "2026-12-08 00:52", "msg": "OOM, retrying", "cycle": 11, "retry": 2, "batch": "384", "resume": false}
+{"time": "2026-12-08 02:58", "msg": "OOM, retrying", "cycle": 11, "retry": 3, "batch": "384", "resume": true}
+{"time": "2026-12-08 06:17", "msg": "candidate", "cycle": 11, "name": "final", "ckpt": "runs/20261208-0033_league_c11/ckpt.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.2083333333333333, "vs_prev": 2.3333333333333335}
+{"time": "2026-12-08 07:31", "msg": "candidate", "cycle": 11, "name": "mid", "ckpt": "runs/20261208-0033_league_c11/snap_00267.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.75, "vs_prev": 2.5625}
+{"time": "2026-12-08 07:31", "msg": "promoted", "cycle": 11, "champion": "league_c11_mid", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.75, "vs_prev": 2.5625}
