@@ -60,3 +60,8 @@ $ /home/rbals/miniconda3/envs/rl-class/bin/python -m rl.ppo --out runs/20261207-
 $ /home/rbals/miniconda3/envs/rl-class/bin/python -m rl.eval_nn --ckpt runs/20261207-0456_league_c08/ckpt.pkl --modes det --opponents salida_lavolpiana juego_de_posicion gegenpress catenaccio zona_mista champions/league_c06_final/policy_export.pkl champions/league_c05_mid/policy_export.pkl --out runs/20261207-0456_league_c08/eval_cand_final.json
 {"time": "2026-12-07 10:14", "msg": "candidate", "cycle": 8, "name": "final", "ckpt": "runs/20261207-0456_league_c08/ckpt.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 2.1041666666666665, "vs_prev": 2.3333333333333335}
 $ /home/rbals/miniconda3/envs/rl-class/bin/python -m rl.eval_nn --ckpt runs/20261207-0456_league_c08/snap_00377.pkl --modes det --opponents salida_lavolpiana juego_de_posicion gegenpress catenaccio zona_mista champions/league_c06_final/policy_export.pkl champions/league_c05_mid/policy_export.pkl --out runs/20261207-0456_league_c08/eval_cand_mid.json
+{"time": "2026-12-07 11:30", "msg": "candidate", "cycle": 8, "name": "mid", "ckpt": "runs/20261207-0456_league_c08/snap_00377.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 2.0416666666666665, "vs_prev": 2.3125}
+$ /home/rbals/miniconda3/envs/rl-class/bin/python -c import os; os.environ['JAX_PLATFORMS']='cpu'
+from rl.export import export; from footballworld import FootballWorld
+export('runs/20261207-0456_league_c08/ckpt.pkl', 'champions/league_c08_final/policy_export.pkl', FootballWorld())
+{"time": "2026-12-07 11:30", "msg": "promoted", "cycle": 8, "champion": "league_c08_final", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 2.1041666666666665, "vs_prev": 2.3333333333333335}
