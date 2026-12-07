@@ -121,7 +121,8 @@ def main():
             if not resume:
                 for f in ("metrics.csv", "matches.csv"):
                     (ROOT / out / f).unlink(missing_ok=True)
-            b = cmd[cmd.index("--batch") + 1] if "--batch" in cmd else "512"
+            idx = [i for i, x in enumerate(cmd) if x == "--batch"]  # 마지막 --batch가 실제 값 (argparse 규칙)
+            b = cmd[idx[-1] + 1] if idx else "512"
             if retry >= 1:
                 b = str(max(256, int(b) - 128))
             cmd = [x for x in cmd if x != "--resume"] + ["--batch", b] + (["--resume"] if resume else [])
