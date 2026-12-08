@@ -73,3 +73,4 @@
 {"time": "2026-12-08 14:40", "msg": "no promotion", "cycle": 12}
 {"time": "2026-12-08 14:40", "msg": "next start", "cycle": 12, "start": "runs/20261208-0033_league_c11/snap_00267.pkl"}
 {"time": "2026-12-08 14:40", "msg": "cycle start", "cycle": 13, "champion": "league_c11_mid", "start": "runs/20261208-0033_league_c11/snap_00267.pkl", "out": "runs/20261208-1440_league_c13"}
+{"time": "2026-12-08 16:47", "msg": "cycle start", "cycle": 13, "champion": "league_c11_mid", "start": "runs/20261208-0033_league_c11/snap_00267.pkl", "out": "runs/20261208-1647_league_c13"}

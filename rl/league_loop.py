@@ -103,7 +103,7 @@ def main():
                "--critic-warmup", "0", "--bc-kl", "0", "--anchor-kl", "0.05", "--lr", "3e-5",
                "--lr-decay-iters", str(int(a.hours * 560)), "--batch", "512", "--T", "64",
                "--minutes", str(a.hours * 60), "--opp-ckpts", *recent_exports, "--ckpt-frac", "0.4",
-               "--pool-slots", str(len(recent_exports) + 3), "--snapshot-every-min", str(a.hours * 60 / 4),
+               "--pool-slots", str(len(recent_exports) + 3), "--snapshot-every-min", str(a.hours * 60 / 6),
                "--eval-every-min", "0", "--seed", str(100 + c)]
         cmd += st.get("ppo_extra", [])  # 예: ["--central-critic"] (새 구조 전환 후)
         # 기준 정책(anchor)은 champion: --init-ppo가 기준이 되므로, 출발점이 champion이 아니면 별도 처리
@@ -138,8 +138,24 @@ def main():
             continue
         final = f"{out}/ckpt.pkl"
         snaps = sorted((ROOT / out).glob("snap_*.pkl"))
-        mid = str(snaps[len(snaps) // 2].relative_to(ROOT)) if snaps else None
-        cands = [("final", final)] + ([("mid", mid)] if mid else [])
+        # 후보 거르기(12/08 사용자 선택): 스냅샷 전부 + 최종을 champion과 한 번의 평가로 붙여 본다.
+        # champion을 주인공(--ckpt)으로, 후보들을 상대(--opponents)로 두면 한 배치(후보당 48경기)로 끝난다.
+        pool_c = [("final", final)] + [(p.stem, str(p.relative_to(ROOT))) for p in snaps]
+        scr = f"{out}/screen.json"
+        wait_gpu_free()
+        run([sys.executable, "-m", "rl.eval_nn", "--ckpt", champ["export"], "--modes", "det",
+             "--opponents", *[ck for _, ck in pool_c], "--out", scr], ROOT / f"{out}/screen.log")
+        scored = []
+        if (ROOT / scr).exists():
+            t = json.load(open(ROOT / scr))["table"]
+            for name, ck in pool_c:
+                r = t.get(f"det vs {ck}")
+                if r:
+                    pts = 3 * r["loss"] + r["draw"]  # 후보 관점 승점 = champion의 패*3 + 무
+                    scored.append((pts, name, ck))
+            log("screen", cycle=c, scores={n: round(p, 2) for p, n, _ in scored})
+        scored.sort(reverse=True)
+        cands = [(n, ck) for _, n, ck in scored[:2]] or [("final", final)]
         results = []
         for name, ck in cands:  # 하나씩 (동시 평가 중 잘못된 결과가 나온 적이 있음, 12/05)
             ev = f"{out}/eval_cand_{name}.json"
