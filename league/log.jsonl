@@ -74,3 +74,4 @@
 {"time": "2026-12-08 14:40", "msg": "next start", "cycle": 12, "start": "runs/20261208-0033_league_c11/snap_00267.pkl"}
 {"time": "2026-12-08 14:40", "msg": "cycle start", "cycle": 13, "champion": "league_c11_mid", "start": "runs/20261208-0033_league_c11/snap_00267.pkl", "out": "runs/20261208-1440_league_c13"}
 {"time": "2026-12-08 16:47", "msg": "cycle start", "cycle": 13, "champion": "league_c11_mid", "start": "runs/20261208-0033_league_c11/snap_00267.pkl", "out": "runs/20261208-1647_league_c13"}
+{"time": "2026-12-08 23:46", "msg": "screen", "cycle": 13, "scores": {"final": 1.6, "snap_00066": 1.25, "snap_00128": 1.25, "snap_00190": 1.46, "snap_00251": 1.38, "snap_00313": 1.6}}
