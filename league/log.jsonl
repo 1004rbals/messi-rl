@@ -79,3 +79,4 @@
 {"time": "2026-12-09 02:49", "msg": "candidate", "cycle": 13, "name": "final", "ckpt": "runs/20261208-1647_league_c13/ckpt.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.4791666666666667, "vs_prev": 2.1666666666666665}
 {"time": "2026-12-09 02:49", "msg": "no promotion", "cycle": 13}
 {"time": "2026-12-09 02:49", "msg": "next start", "cycle": 13, "start": "runs/20261208-0033_league_c11/snap_00267.pkl"}
+{"time": "2026-12-09 02:49", "msg": "cycle start", "cycle": 14, "champion": "league_c11_mid", "start": "runs/20261208-0033_league_c11/snap_00267.pkl", "out": "runs/20261209-0249_league_c14"}
