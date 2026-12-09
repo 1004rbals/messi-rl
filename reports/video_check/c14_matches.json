@@ -1,0 +1,250 @@
+{
+ "D_rule_ref": {
+  "frames": 56637,
+  "minutes": 94.4,
+  "final_score": [
+   0,
+   1
+  ],
+  "team0": {
+   "possession_pct": 48.1,
+   "passes": 947,
+   "shots": 5,
+   "shot_dist_median_m": 14.0,
+   "goals": 0,
+   "goals_last_touch_by_opponent": 0,
+   "restarts": {
+    "throwin": 11,
+    "goalkick": 7,
+    "corner": 0,
+    "freekick": 16,
+    "penalty": 0,
+    "offside": 0,
+    "gk_hold": 17
+   },
+   "yellow_cards": 0,
+   "sent_off_end": 0,
+   "gk_dist_from_own_goal_m": 3.0,
+   "centroid_x_attack_frame_m": -17.0,
+   "depth_spread_m": 16.7,
+   "width_spread_m": 13.3,
+   "mean_speed_mps": 1.52,
+   "idle_pct(<0.3m/s)": 4.8,
+   "out_of_pitch_pct": 0.0,
+   "close_pairs_<1.5m": 0.01
+  },
+  "team1 (ours)": {
+   "possession_pct": 51.9,
+   "passes": 955,
+   "shots": 27,
+   "shot_dist_median_m": 16.2,
+   "goals": 1,
+   "goals_last_touch_by_opponent": 0,
+   "restarts": {
+    "throwin": 7,
+    "goalkick": 2,
+    "corner": 2,
+    "freekick": 5,
+    "penalty": 0,
+    "offside": 2,
+    "gk_hold": 6
+   },
+   "yellow_cards": 2,
+   "sent_off_end": 0,
+   "gk_dist_from_own_goal_m": 3.2,
+   "centroid_x_attack_frame_m": -10.9,
+   "depth_spread_m": 18.4,
+   "width_spread_m": 14.1,
+   "mean_speed_mps": 1.57,
+   "idle_pct(<0.3m/s)": 5.3,
+   "out_of_pitch_pct": 0.0,
+   "close_pairs_<1.5m": 0.03
+  }
+ },
+ "B_vs_catenaccio": {
+  "frames": 65267,
+  "minutes": 108.8,
+  "final_score": [
+   1,
+   22
+  ],
+  "team0": {
+   "possession_pct": 87.3,
+   "passes": 1476,
+   "shots": 2,
+   "shot_dist_median_m": 16.8,
+   "goals": 1,
+   "goals_last_touch_by_opponent": 0,
+   "restarts": {
+    "throwin": 17,
+    "goalkick": 227,
+    "corner": 0,
+    "freekick": 8,
+    "penalty": 0,
+    "offside": 3,
+    "gk_hold": 202
+   },
+   "yellow_cards": 0,
+   "sent_off_end": 0,
+   "gk_dist_from_own_goal_m": 2.8,
+   "centroid_x_attack_frame_m": -20.0,
+   "depth_spread_m": 17.1,
+   "width_spread_m": 13.8,
+   "mean_speed_mps": 1.68,
+   "idle_pct(<0.3m/s)": 3.1,
+   "out_of_pitch_pct": 0.0,
+   "close_pairs_<1.5m": 0.01
+  },
+  "team1 (ours)": {
+   "possession_pct": 12.7,
+   "passes": 264,
+   "shots": 294,
+   "shot_dist_median_m": 22.6,
+   "goals": 22,
+   "goals_last_touch_by_opponent": 1,
+   "restarts": {
+    "throwin": 30,
+    "goalkick": 1,
+    "corner": 18,
+    "freekick": 2,
+    "penalty": 0,
+    "offside": 3,
+    "gk_hold": 2
+   },
+   "yellow_cards": 0,
+   "sent_off_end": 0,
+   "gk_dist_from_own_goal_m": 8.5,
+   "centroid_x_attack_frame_m": 2.5,
+   "depth_spread_m": 20.2,
+   "width_spread_m": 15.1,
+   "mean_speed_mps": 1.92,
+   "idle_pct(<0.3m/s)": 4.3,
+   "out_of_pitch_pct": 0.0,
+   "close_pairs_<1.5m": 0.07
+  }
+ },
+ "A_vs_c11": {
+  "frames": 64405,
+  "minutes": 107.3,
+  "final_score": [
+   7,
+   7
+  ],
+  "team0 (ours)": {
+   "possession_pct": 47.7,
+   "passes": 466,
+   "shots": 77,
+   "shot_dist_median_m": 30.3,
+   "goals": 7,
+   "goals_last_touch_by_opponent": 1,
+   "restarts": {
+    "throwin": 33,
+    "goalkick": 70,
+    "corner": 6,
+    "freekick": 3,
+    "penalty": 0,
+    "offside": 15,
+    "gk_hold": 60
+   },
+   "yellow_cards": 0,
+   "sent_off_end": 0,
+   "gk_dist_from_own_goal_m": 5.4,
+   "centroid_x_attack_frame_m": -6.6,
+   "depth_spread_m": 20.7,
+   "width_spread_m": 18.8,
+   "mean_speed_mps": 1.9,
+   "idle_pct(<0.3m/s)": 4.6,
+   "out_of_pitch_pct": 0.0,
+   "close_pairs_<1.5m": 0.06
+  },
+  "team1": {
+   "possession_pct": 52.3,
+   "passes": 484,
+   "shots": 80,
+   "shot_dist_median_m": 37.3,
+   "goals": 7,
+   "goals_last_touch_by_opponent": 0,
+   "restarts": {
+    "throwin": 21,
+    "goalkick": 58,
+    "corner": 1,
+    "freekick": 0,
+    "penalty": 0,
+    "offside": 37,
+    "gk_hold": 50
+   },
+   "yellow_cards": 0,
+   "sent_off_end": 0,
+   "gk_dist_from_own_goal_m": 5.5,
+   "centroid_x_attack_frame_m": -6.1,
+   "depth_spread_m": 20.4,
+   "width_spread_m": 18.8,
+   "mean_speed_mps": 1.93,
+   "idle_pct(<0.3m/s)": 4.4,
+   "out_of_pitch_pct": 0.0,
+   "close_pairs_<1.5m": 0.08
+  }
+ },
+ "C_gk_out": {
+  "frames": 64503,
+  "minutes": 107.5,
+  "final_score": [
+   16,
+   1
+  ],
+  "team0 (ours)": {
+   "possession_pct": 9.4,
+   "passes": 250,
+   "shots": 226,
+   "shot_dist_median_m": 26.9,
+   "goals": 16,
+   "goals_last_touch_by_opponent": 1,
+   "restarts": {
+    "throwin": 27,
+    "goalkick": 0,
+    "corner": 14,
+    "freekick": 1,
+    "penalty": 2,
+    "offside": 6,
+    "gk_hold": 1
+   },
+   "yellow_cards": 0,
+   "sent_off_end": 1,
+   "gk_dist_from_own_goal_m": 8.7,
+   "centroid_x_attack_frame_m": 1.1,
+   "depth_spread_m": 19.4,
+   "width_spread_m": 15.0,
+   "mean_speed_mps": 1.88,
+   "idle_pct(<0.3m/s)": 4.7,
+   "out_of_pitch_pct": 0.0,
+   "close_pairs_<1.5m": 0.09
+  },
+  "team1": {
+   "possession_pct": 90.6,
+   "passes": 1528,
+   "shots": 1,
+   "shot_dist_median_m": 17.0,
+   "goals": 1,
+   "goals_last_touch_by_opponent": 0,
+   "restarts": {
+    "throwin": 7,
+    "goalkick": 201,
+    "corner": 0,
+    "freekick": 11,
+    "penalty": 0,
+    "offside": 1,
+    "gk_hold": 204
+   },
+   "yellow_cards": 0,
+   "sent_off_end": 0,
+   "gk_dist_from_own_goal_m": 2.9,
+   "centroid_x_attack_frame_m": -19.8,
+   "depth_spread_m": 16.9,
+   "width_spread_m": 14.8,
+   "mean_speed_mps": 1.64,
+   "idle_pct(<0.3m/s)": 2.9,
+   "out_of_pitch_pct": 0.0,
+   "close_pairs_<1.5m": 0.01
+  }
+ }
+}
