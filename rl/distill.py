@@ -52,6 +52,7 @@ def main():
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--d", type=int, default=128)
     ap.add_argument("--layers", type=int, default=2)
+    ap.add_argument("--head-hidden", type=int, default=256)
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
@@ -60,7 +61,7 @@ def main():
 
     teacher = jax.tree.map(jnp.asarray, pickle.load(open(a.teacher, "rb"))["actor"])
     key = jax.random.key(a.seed)
-    student = init_attn_actor(key, d=a.d, layers=a.layers)
+    student = init_attn_actor(key, d=a.d, layers=a.layers, head_hidden=a.head_hidden)
     t_ls = jnp.broadcast_to(teacher["log_std"], (N_INTENT, N_CONT))
     student = dict(student, log_std=t_ls)
     print(f"student params {n_params(student):,}", flush=True)

@@ -94,14 +94,25 @@ def _attn_encode(p, feat):
     h = jnp.concatenate([g, t], 1)                                         # [n, 23, d]
     valid = jnp.concatenate([jnp.ones((n, 2), bool), tok[:, 1:, ON_PITCH_COL] > 0.5], -1)   # [n, 23]
     bias = jnp.where(valid, 0.0, NEG)[:, None, None, :]                    # [n, 1, 1, 23]
-    for blk in p["blocks"]:
+    nblk = len(p["blocks"])
+    for li, blk in enumerate(p["blocks"]):
         y = _ln(blk["ln1"], h)
-        qkv = jnp.dot(y, blk["qkv"]["w"]) + blk["qkv"]["b"]                # [n, 23, 3d]
-        qkv = qkv.reshape(n, 23, 3, nh, dh).transpose(2, 0, 3, 1, 4)       # [3, n, nh, 23, dh]
-        q, k, v = qkv[0], qkv[1], qkv[2]
-        att = jnp.matmul(q, jnp.swapaxes(k, -1, -2)) / jnp.sqrt(dh) + bias  # [n, nh, 23, 23]
+        if li < nblk - 1:
+            qkv = jnp.dot(y, blk["qkv"]["w"]) + blk["qkv"]["b"]                # [n, 23, 3d]
+            qkv = qkv.reshape(n, 23, 3, nh, dh).transpose(2, 0, 3, 1, 4)       # [3, n, nh, 23, dh]
+            q, k, v = qkv[0], qkv[1], qkv[2]
+            nq = 23
+        else:
+            # 마지막 층: 출력에 쓰는 토큰 2개(전역, 자기 자신)의 query만 계산 → 결과는 같고 계산량은 크게 줄어듦
+            w, b = blk["qkv"]["w"], blk["qkv"]["b"]
+            q = (jnp.dot(y[:, :2], w[:, :d]) + b[:d]).reshape(n, 2, nh, dh).transpose(0, 2, 1, 3)
+            kv = (jnp.dot(y, w[:, d:]) + b[d:]).reshape(n, 23, 2, nh, dh).transpose(2, 0, 3, 1, 4)
+            k, v = kv[0], kv[1]
+            h = h[:, :2]
+            nq = 2
+        att = jnp.matmul(q, jnp.swapaxes(k, -1, -2)) / jnp.sqrt(dh) + bias  # [n, nh, nq, 23]
         att = jax.nn.softmax(att, -1)
-        o = jnp.matmul(att, v).transpose(0, 2, 1, 3).reshape(n, 23, d)     # [n, 23, d]
+        o = jnp.matmul(att, v).transpose(0, 2, 1, 3).reshape(n, nq, d)
         h = h + jnp.dot(o, blk["o"]["w"]) + blk["o"]["b"]
         y = _ln(blk["ln2"], h)
         h = h + jnp.dot(jax.nn.gelu(jnp.dot(y, blk["f1"]["w"]) + blk["f1"]["b"]), blk["f2"]["w"]) + blk["f2"]["b"]

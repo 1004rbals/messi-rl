@@ -93,14 +93,17 @@ def main():
         c = st["cycle"] + 1
         champ = st["champions"][-1]
         prev = st["champions"][-2] if len(st["champions"]) > 1 else None
-        recent_exports = [x["export"] for x in st["champions"][-3:]]
+        recent_exports = [x["export"] for x in st["champions"][-3:]] + st.get("extra_opps", [])
         eval_opps = [champ["export"]] + ([prev["export"]] if prev else [])
         stamp = datetime.now().strftime("%Y%m%d-%H%M")
         out = f"runs/{stamp}_league_c{c:02d}"
         log("cycle start", cycle=c, champion=champ["name"], start=st["start_ckpt"], out=out)
         wait_gpu_free()
-        cmd = [sys.executable, "-m", "rl.ppo", "--out", out, "--init", BC_INIT, "--init-ppo", st["start_ckpt"],
-               "--critic-warmup", "0", "--bc-kl", "0", "--anchor-kl", "0.05", "--lr", "3e-5",
+        import pickle as _pk
+        has_critic = "critic" in _pk.load(open(ROOT / st["start_ckpt"], "rb"))
+        init_args = (["--init", BC_INIT, "--init-ppo", st["start_ckpt"], "--critic-warmup", "0"] if has_critic
+                     else ["--init", st["start_ckpt"], "--critic-warmup", "40"])  # 증류 직후: critic 새로 + 워밍업
+        cmd = [sys.executable, "-m", "rl.ppo", "--out", out, *init_args, "--bc-kl", "0", "--anchor-kl", "0.05", "--lr", "3e-5",
                "--lr-decay-iters", str(int(a.hours * 560)), "--batch", "512", "--T", "64",
                "--minutes", str(a.hours * 60), "--opp-ckpts", *recent_exports, "--ckpt-frac", "0.4",
                "--pool-slots", str(len(recent_exports) + 3), "--snapshot-every-min", str(a.hours * 60 / 6),

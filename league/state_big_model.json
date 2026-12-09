@@ -1,0 +1,126 @@
+{
+ "cycle": 14,
+ "start_ckpt": "runs/20261209-0249_league_c14/snap_00467.pkl",
+ "champions": [
+  {
+   "name": "ppo_3h",
+   "ckpt": "runs/20261128-1735_ppo_cont2/ckpt.pkl",
+   "export": "champions/ppo_3h/policy_export.pkl"
+  },
+  {
+   "name": "ppo_stab1",
+   "ckpt": "runs/20261129-0356_ppo_stab_test2h/ckpt.pkl",
+   "export": "champions/ppo_stab1/policy_export.pkl"
+  },
+  {
+   "name": "ppo_8h",
+   "ckpt": "runs/20261129-1702_ppo_stab_8h/ckpt.pkl",
+   "export": "champions/ppo_8h/policy_export.pkl"
+  },
+  {
+   "name": "league_c01_final",
+   "ckpt": "runs/20261130-1307_league_c01/ckpt.pkl",
+   "export": "champions/league_c01_final/policy_export.pkl",
+   "cycle": 1,
+   "stats": {
+    "rule_avg": 2.9583333333333335,
+    "rule_worst": 2.8958333333333335,
+    "vs_champ": 1.625,
+    "vs_prev": 2.375
+   }
+  },
+  {
+   "name": "league_c04_final",
+   "ckpt": "runs/20261204-2042_league_c04/ckpt.pkl",
+   "export": "champions/league_c04_final/policy_export.pkl",
+   "cycle": 4,
+   "stats": {
+    "rule_avg": 2.9750000000000005,
+    "rule_worst": 2.9583333333333335,
+    "vs_champ": 1.75,
+    "vs_prev": 2.2708333333333335
+   }
+  },
+  {
+   "name": "league_c05_mid",
+   "ckpt": "runs/20261206-0557_league_c05/snap_00583.pkl",
+   "export": "champions/league_c05_mid/policy_export.pkl",
+   "cycle": 5,
+   "stats": {
+    "rule_avg": 3.0,
+    "rule_worst": 3.0,
+    "vs_champ": 2.3958333333333335,
+    "vs_prev": 2.5
+   }
+  },
+  {
+   "name": "league_c06_final",
+   "ckpt": "runs/20261206-1144_league_c06/ckpt.pkl",
+   "export": "champions/league_c06_final/policy_export.pkl",
+   "cycle": 6,
+   "stats": {
+    "rule_avg": 3.0,
+    "rule_worst": 3.0,
+    "vs_champ": 1.7708333333333333,
+    "vs_prev": 2.7708333333333335
+   }
+  },
+  {
+   "name": "league_c08_final",
+   "ckpt": "runs/20261207-0456_league_c08/ckpt.pkl",
+   "export": "champions/league_c08_final/policy_export.pkl",
+   "cycle": 8,
+   "stats": {
+    "rule_avg": 3.0,
+    "rule_worst": 3.0,
+    "vs_champ": 2.1041666666666665,
+    "vs_prev": 2.3333333333333335
+   }
+  },
+  {
+   "name": "league_c09_final",
+   "ckpt": "runs/20261207-1130_league_c09/ckpt.pkl",
+   "export": "champions/league_c09_final/policy_export.pkl",
+   "cycle": 9,
+   "stats": {
+    "rule_avg": 3.0,
+    "rule_worst": 3.0,
+    "vs_champ": 2.3333333333333335,
+    "vs_prev": 2.6666666666666665
+   }
+  },
+  {
+   "name": "league_c11_mid",
+   "ckpt": "runs/20261208-0033_league_c11/snap_00267.pkl",
+   "export": "champions/league_c11_mid/policy_export.pkl",
+   "cycle": 11,
+   "stats": {
+    "rule_avg": 3.0,
+    "rule_worst": 3.0,
+    "vs_champ": 1.75,
+    "vs_prev": 2.5625
+   }
+  },
+  {
+   "name": "league_c14_snap_00467",
+   "ckpt": "runs/20261209-0249_league_c14/snap_00467.pkl",
+   "export": "champions/league_c14_snap_00467/policy_export.pkl",
+   "cycle": 14,
+   "stats": {
+    "rule_avg": 3.0,
+    "rule_worst": 3.0,
+    "vs_champ": 1.7291666666666667,
+    "vs_prev": 2.3333333333333335
+   }
+  }
+ ],
+ "ppo_extra": [
+  "--central-critic",
+  "--minibatches",
+  "64",
+  "--epochs",
+  "2",
+  "--batch",
+  "384"
+ ]
+}
