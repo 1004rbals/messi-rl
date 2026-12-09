@@ -1,0 +1,4 @@
+checking 1 entry
+  1004rbals: format ok (1004rbals)
+  1004rbals as team 0 vs rule policy, seed 0: 24-1 (66,000 steps, 515 s, 4.7 ms per decision)
+  1004rbals as team 1 vs rule policy, seed 1: 23-1 (64,642 steps, 479 s, 4.5 ms per decision)
