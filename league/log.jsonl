@@ -85,3 +85,4 @@
 {"time": "2026-12-09 11:02", "msg": "candidate", "cycle": 14, "name": "snap_00585", "ckpt": "runs/20261209-0249_league_c14/snap_00585.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.375, "vs_prev": 1.5208333333333333}
 {"time": "2026-12-09 11:02", "msg": "promoted", "cycle": 14, "champion": "league_c14_snap_00467", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.7291666666666667, "vs_prev": 2.3333333333333335}
 {"time": "2026-12-09 11:02", "msg": "next start", "cycle": 14, "start": "runs/20261209-0249_league_c14/snap_00467.pkl"}
+{"time": "2026-12-09 11:02", "msg": "cycle start", "cycle": 15, "champion": "league_c14_snap_00467", "start": "runs/20261209-0249_league_c14/snap_00467.pkl", "out": "runs/20261209-1102_league_c15"}
