@@ -132,3 +132,4 @@
 - `rl/submission.py`(NNTeamPolicy): 학습 때와 같은 특성·actor, 포메이션은 apply_tactics(SI)를 정규화해 상태에 저장. save_submission 실측: 현 champion c14(attention d=128) **1억 4,900만 flops(거부)**, MLP 512-512-256 2,079만(거부).
 - attention 마지막 층은 출력 토큰 2개만 query 계산(같은 결과, 계산량 절감). 실측: d=48·2층 1,575만, d=80·1층 1,111만, d=64·1층 763만, d=64·2층 2,633만(거부). → **d=48·2층(6.8만 파라미터)** 선택.
 - 큰 모델 리그 중지(상태 보관 league/state_big_model.json). c14를 교사로 작은 모델 증류(90분, 18:23~) → 평가 → export·제출 검사 → 작은 모델 리그 시작을 `rl/start_small_track.py`로 자동 진행. 큰 champion c14·c11은 연습 상대(extra_opps)로 pool에 유지.
+- 12/09 19:0x 사용자 전달: 제출물 크기·계산량 제한은 다시 공지 예정 → 작은 모델 증류(runs/20261209-1823_distill_small48, 중간에 중단)와 작은 모델 트랙 자동 시작을 멈춤, 예약 점검 삭제. league/state.json은 큰 모델 리그 상태(champion c14) 그대로. 모든 실험 정지 상태, 사용자 지시 대기.
