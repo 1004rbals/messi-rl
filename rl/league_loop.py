@@ -200,8 +200,9 @@ def main():
         if ok:
             st["start_ckpt"] = best[1]
         else:
-            best_vs = max([r[3]["vs_champ"] or 0 for r in results], default=0)
-            st["start_ckpt"] = final if best_vs >= 1.5 else champ["ckpt"]
+            # 12/11: 최종이 아니라 가장 나은 후보에서 이어 간다 (c18: 최고 snap 1.52인데 최종 0.92에서 이어 간 문제)
+            top = max(results, key=lambda r: r[3]["vs_champ"] or 0, default=None)
+            st["start_ckpt"] = top[1] if top and (top[3]["vs_champ"] or 0) >= 1.5 else champ["ckpt"]
         log("next start", cycle=c, start=st["start_ckpt"])
         st["cycle"] = c
         json.dump(st, open(st_path, "w"), indent=1)
