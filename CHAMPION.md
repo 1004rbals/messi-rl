@@ -4,21 +4,23 @@
 
 | 항목 | 내용 |
 |---|---|
-| 정책 | **league_c14_snap_00467** — 새 구조(attention actor + 의도별 연속값, MAPPO critic으로 학습), 결정적 모드 |
-| 체크포인트 | `champions/league_c14_snap_00467/policy_export.pkl` (원본 `runs/20261209-0249_league_c14/snap_00467.pkl`) |
-| 선택 이유 | 사이클 14 후보 6개 거르기에서 1위(2.08). 정식 평가: 이전 champion(league_c11_mid) 상대 1.73(승 50% 무 23% 패 27%, 골득실 +1.15), 그 전 champion(c09) 상대 2.33, 규칙 전술 5개 전승(골득실 +20.8~+22.8) |
-| 날짜 | 2026-12-09 |
+| 정책 | **league_c20_snap_00611** — attention actor + 의도별 연속값, MAPPO critic으로 학습, 결정적 모드 |
+| 체크포인트 | `champions/league_c20_snap_00611/policy_export.pkl` (원본 `runs/20261211-1602_league_c20/snap_00611.pkl`) |
+| 제출 폴더 | `submissions/1004rbals/actor.pkl` = 이 정책 (2026-12-12 교체, validate 통과) |
+| 선택 이유 | 사이클 20 후보 거르기 1위(2.04). 정식 평가: 이전 champion c14 상대 1.90(승 54% 무 27% 패 19%, 골득실 +1.25), 그 전 c11 상대 2.10, 규칙 전술 5개 전승(골득실 +23.2~+25.2) |
+| 날짜 | 2026-12-12 |
 
-## 상대별 성적 (상대당 48경기, 평가 seed 900000~900023)
+## 상대별 성적 (상대당 48경기, 평가 seed 900000~900023, 홈/원정 교대)
 | 상대 | 승 | 무 | 패 | 승점/경기 | 골득실 |
 |---|---|---|---|---|---|
-| 규칙 전술 5개 | 1.00 | 0.00 | 0.00 | 3.00 | +20.8~+22.8 |
-| league_c11_mid (이전 champion) | 0.50 | 0.23 | 0.27 | 1.73 | +1.15 |
-| league_c09_final | 0.71 | 0.21 | 0.08 | 2.33 | +2.19 |
+| 규칙 전술 5개 | 1.00 | 0.00 | 0.00 | 3.00 | +23.2~+25.2 |
+| league_c14_snap_00467 (이전 champion) | 0.54 | 0.27 | 0.19 | 1.90 | +1.25 |
+| league_c11_mid | 0.62 | 0.23 | 0.15 | 2.10 | +1.67 |
 
-- 검증: c11 상대 경기별 점수 분포 정상(행 패턴 없음). 학습 정책끼리 경기당 합계 약 13골.
+- 검증: c14 상대 홈 17승 3무 4패, 원정 9승 10무 5패 — 원정에서 무승부가 많지만 양쪽 모두 우세, 골득실 분포 정상(이상 행 패턴 없음).
 
 ## 이전 champion
+- league_c14_snap_00467 (`champions/league_c14_snap_00467/`, attention): c11 상대 1.73, 규칙 전승, 스타일 점검(과거 정책 6개 상대 모두 2.3 이상) 통과.
 - league_c11_mid (`champions/league_c11_mid/`, attention): c09 상대 1.75, 규칙 전승, 강건성 점검 통과(`reports/robustness/c11mid.json`).
 - league_c09_final (`champions/league_c09_final/`, attention): c08 상대 2.33, 규칙 전승.
 - league_c08_final (`champions/league_c08_final/`, attention): c06 상대 2.10, 규칙 전승.
