@@ -1,5 +1,5 @@
 {
- "cycle": 20,
+ "cycle": 21,
  "start_ckpt": "runs/20261211-1602_league_c20/snap_00611.pkl",
  "champions": [
   {

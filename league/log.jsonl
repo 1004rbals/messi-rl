@@ -130,3 +130,6 @@
 {"time": "2026-12-12 01:31", "msg": "OOM, retrying", "cycle": 21, "retry": 1, "batch": "384", "resume": false}
 {"time": "2026-12-12 07:19", "msg": "screen", "cycle": 21, "scores": {"final": 1.08, "snap_00094": 0.85, "snap_00202": 1.48, "snap_00310": 1.56, "snap_00424": 0.77, "snap_00549": 1.17}}
 {"time": "2026-12-12 08:34", "msg": "candidate", "cycle": 21, "name": "snap_00310", "ckpt": "runs/20261212-0125_league_c21/snap_00310.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.4583333333333333, "vs_prev": 1.6666666666666667}
+{"time": "2026-12-12 09:50", "msg": "candidate", "cycle": 21, "name": "snap_00202", "ckpt": "runs/20261212-0125_league_c21/snap_00202.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.1875, "vs_prev": 1.5}
+{"time": "2026-12-12 09:50", "msg": "no promotion", "cycle": 21}
+{"time": "2026-12-12 09:50", "msg": "next start", "cycle": 21, "start": "runs/20261211-1602_league_c20/snap_00611.pkl"}
