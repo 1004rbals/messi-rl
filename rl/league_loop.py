@@ -85,6 +85,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cycles", type=int, default=10)
     ap.add_argument("--hours", type=float, default=4.0)
+    ap.add_argument("--eval-only-out", default=None, help="첫 사이클: 이미 학습이 끝난 이 폴더로 거르기·평가부터 (중단 후 재개용)")
     a = ap.parse_args()
     LEAGUE.mkdir(exist_ok=True)
     st_path = LEAGUE / "state.json"
@@ -112,9 +113,14 @@ def main():
         # 기준 정책(anchor)은 champion: --init-ppo가 기준이 되므로, 출발점이 champion이 아니면 별도 처리
         if st["start_ckpt"] != champ["ckpt"]:
             cmd += ["--anchor-ppo", champ["ckpt"]]
+        skip = bool(a.eval_only_out)
+        if skip:  # 학습은 끝났고 평가만 남은 사이클
+            out, a.eval_only_out = a.eval_only_out, None
+            log("eval-only resume", cycle=c, out=out)
         Path(ROOT / out).mkdir(parents=True, exist_ok=True)
-        (ROOT / out / "cmd.txt").write_text(" ".join(cmd))
-        rc = run(cmd, ROOT / out / "stdout.log")
+        if not skip:
+            (ROOT / out / "cmd.txt").write_text(" ".join(cmd))
+        rc = 0 if skip else run(cmd, ROOT / out / "stdout.log")
         for retry in range(3):  # 메모리 부족이면(언제든) 같은 사이클을 체크포인트에서 이어 감, 2번째부터 경기 수 줄임
             text = open(ROOT / out / "stdout.log", errors="ignore").read()
             if rc == 0 or "RESOURCE_EXHAUSTED" not in text:

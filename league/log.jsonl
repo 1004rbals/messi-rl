@@ -134,3 +134,5 @@
 {"time": "2026-12-12 09:50", "msg": "no promotion", "cycle": 21}
 {"time": "2026-12-12 09:50", "msg": "next start", "cycle": 21, "start": "runs/20261211-1602_league_c20/snap_00611.pkl"}
 {"time": "2026-12-12 09:50", "msg": "cycle start", "cycle": 22, "champion": "league_c20_snap_00611", "start": "runs/20261211-1602_league_c20/snap_00611.pkl", "out": "runs/20261212-0950_league_c22"}
+{"time": "2026-12-12 22:38", "msg": "cycle start", "cycle": 22, "champion": "league_c20_snap_00611", "start": "runs/20261211-1602_league_c20/snap_00611.pkl", "out": "runs/20261212-2238_league_c22"}
+{"time": "2026-12-12 22:38", "msg": "eval-only resume", "cycle": 22, "out": "runs/20261212-0950_league_c22"}
