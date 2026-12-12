@@ -141,3 +141,4 @@
 {"time": "2026-12-13 02:00", "msg": "candidate", "cycle": 22, "name": "snap_00235", "ckpt": "runs/20261212-0950_league_c22/snap_00235.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.6041666666666667, "vs_prev": 2.1666666666666665}
 {"time": "2026-12-13 02:00", "msg": "promoted", "cycle": 22, "champion": "league_c22_snap_00604", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.625, "vs_prev": 1.7291666666666667}
 {"time": "2026-12-13 02:00", "msg": "next start", "cycle": 22, "start": "runs/20261212-0950_league_c22/snap_00604.pkl"}
+{"time": "2026-12-13 02:00", "msg": "cycle start", "cycle": 23, "champion": "league_c22_snap_00604", "start": "runs/20261212-0950_league_c22/snap_00604.pkl", "out": "runs/20261213-0200_league_c23"}
