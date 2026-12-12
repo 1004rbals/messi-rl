@@ -1,6 +1,6 @@
 {
- "cycle": 21,
- "start_ckpt": "runs/20261211-1602_league_c20/snap_00611.pkl",
+ "cycle": 22,
+ "start_ckpt": "runs/20261212-0950_league_c22/snap_00604.pkl",
  "champions": [
   {
    "name": "ppo_3h",
@@ -123,6 +123,18 @@
     "rule_worst": 3.0,
     "vs_champ": 1.8958333333333333,
     "vs_prev": 2.1041666666666665
+   }
+  },
+  {
+   "name": "league_c22_snap_00604",
+   "ckpt": "runs/20261212-0950_league_c22/snap_00604.pkl",
+   "export": "champions/league_c22_snap_00604/policy_export.pkl",
+   "cycle": 22,
+   "stats": {
+    "rule_avg": 3.0,
+    "rule_worst": 3.0,
+    "vs_champ": 1.625,
+    "vs_prev": 1.7291666666666667
    }
   }
  ],
