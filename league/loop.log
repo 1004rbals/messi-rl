@@ -266,3 +266,9 @@ $ /home/rbals/miniconda3/envs/rl-class/bin/python -m rl.eval_nn --ckpt champions
 $ /home/rbals/miniconda3/envs/rl-class/bin/python -m rl.eval_nn --ckpt runs/20261213-1652_league_c25/snap_00455.pkl --modes det --opponents salida_lavolpiana juego_de_posicion gegenpress catenaccio zona_mista champions/league_c24_final/policy_export.pkl champions/league_c23_snap_00146/policy_export.pkl --out runs/20261213-1652_league_c25/eval_cand_snap_00455.json
 {"time": "2026-12-13 23:59", "msg": "candidate", "cycle": 25, "name": "snap_00455", "ckpt": "runs/20261213-1652_league_c25/snap_00455.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 0.7916666666666666, "vs_prev": 1.4166666666666667}
 $ /home/rbals/miniconda3/envs/rl-class/bin/python -m rl.eval_nn --ckpt runs/20261213-1652_league_c25/snap_00299.pkl --modes det --opponents salida_lavolpiana juego_de_posicion gegenpress catenaccio zona_mista champions/league_c24_final/policy_export.pkl champions/league_c23_snap_00146/policy_export.pkl --out runs/20261213-1652_league_c25/eval_cand_snap_00299.json
+{"time": "2026-12-14 01:16", "msg": "candidate", "cycle": 25, "name": "snap_00299", "ckpt": "runs/20261213-1652_league_c25/snap_00299.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.7708333333333333, "vs_prev": 1.8958333333333333}
+$ /home/rbals/miniconda3/envs/rl-class/bin/python -c import os; os.environ['JAX_PLATFORMS']='cpu'
+from rl.export import export; from footballworld import FootballWorld
+export('runs/20261213-1652_league_c25/snap_00299.pkl', 'champions/league_c25_snap_00299/policy_export.pkl', FootballWorld())
+{"time": "2026-12-14 01:16", "msg": "promoted", "cycle": 25, "champion": "league_c25_snap_00299", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.7708333333333333, "vs_prev": 1.8958333333333333}
+{"time": "2026-12-14 01:16", "msg": "next start", "cycle": 25, "start": "runs/20261213-1652_league_c25/snap_00299.pkl"}
