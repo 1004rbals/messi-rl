@@ -165,3 +165,9 @@
 {"time": "2026-12-14 08:42", "msg": "candidate", "cycle": 26, "name": "snap_00145", "ckpt": "runs/20261214-0116_league_c26/snap_00145.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.2708333333333333, "vs_prev": 1.3541666666666667}
 {"time": "2026-12-14 08:42", "msg": "no promotion", "cycle": 26}
 {"time": "2026-12-14 08:42", "msg": "next start", "cycle": 26, "start": "runs/20261213-1652_league_c25/snap_00299.pkl"}
+{"time": "2026-12-14 08:42", "msg": "cycle start", "cycle": 27, "champion": "league_c25_snap_00299", "start": "runs/20261213-1652_league_c25/snap_00299.pkl", "out": "runs/20261214-0842_league_c27"}
+{"time": "2026-12-14 14:07", "msg": "screen", "cycle": 27, "scores": {"final": 1.02, "snap_00145": 0.67, "snap_00302": 0.98, "snap_00460": 0.77, "snap_00614": 0.88, "snap_00771": 1.1}}
+{"time": "2026-12-14 15:08", "msg": "candidate", "cycle": 27, "name": "snap_00771", "ckpt": "runs/20261214-0842_league_c27/snap_00771.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.3125, "vs_prev": 1.5208333333333333}
+{"time": "2026-12-14 16:10", "msg": "candidate", "cycle": 27, "name": "final", "ckpt": "runs/20261214-0842_league_c27/ckpt.pkl", "rule_avg": 3.0, "rule_worst": 3.0, "vs_champ": 1.0833333333333333, "vs_prev": 0.8541666666666666}
+{"time": "2026-12-14 16:10", "msg": "no promotion", "cycle": 27}
+{"time": "2026-12-14 16:10", "msg": "next start", "cycle": 27, "start": "runs/20261213-1652_league_c25/snap_00299.pkl"}
