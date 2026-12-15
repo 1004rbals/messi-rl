@@ -1,0 +1,20 @@
+승점 행렬 (행이 열을 상대로, 쌍당 48경기, seed 900024~900047)
+                   c20_snap_ c22_snap_ c23_snap_ c24_final c25_snap_ c29_snap_  c30_ckpt
+c20_snap_00611             -      1.17      1.06      0.38      0.48      0.44      1.06
+c22_snap_00604          1.54         -      1.31      0.73      0.77      0.60      1.10
+c23_snap_00146          1.62      1.44         -      0.85      0.77      0.83      1.38
+c24_final               2.44      1.98      1.92         -      0.85      1.02      1.83
+c25_snap_00299          2.29      1.96      2.08      1.85         -      1.40      2.04
+c29_snap_00617          2.38      2.17      1.90      1.77      1.40         -      1.77
+c30_ckpt                1.69      1.67      1.38      1.02      0.79      1.02         -
+
+순위 (평균 승점, 최악 승점, 평균 골득실)
+1. c25_snap_00299           avg 1.94  worst 1.40  GD +0.71
+2. c29_snap_00617           avg 1.90  worst 1.40  GD +0.80
+3. c24_final                avg 1.67  worst 0.85  GD +0.54
+4. c30_ckpt                 avg 1.26  worst 0.79  GD -0.24
+5. c23_snap_00146           avg 1.15  worst 0.77  GD -0.27
+6. c22_snap_00604           avg 1.01  worst 0.60  GD -0.47
+7. c20_snap_00611           avg 0.76  worst 0.38  GD -1.06
+TOP champions/league_c25_snap_00299/policy_export.pkl
+TOP champions/league_c29_snap_00617/policy_export.pkl

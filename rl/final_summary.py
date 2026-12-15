@@ -37,7 +37,7 @@ off = ~np.eye(n, dtype=bool)
 avg = np.array([np.nanmean(pts[i][off[i]]) for i in range(n)])
 worst = np.array([np.nanmin(pts[i][off[i]]) for i in range(n)])
 gavg = np.array([np.nanmean(gd[i][off[i]]) for i in range(n)])
-order = sorted(range(n), key=lambda i: (-(worst[i] >= 1.3), -avg[i]))
+order = sorted(range(n), key=lambda i: (-int(worst[i] >= 1.3), -avg[i]))
 print("\n순위 (평균 승점, 최악 승점, 평균 골득실)")
 for r, i in enumerate(order):
     print(f"{r + 1}. {names[i]:24s} avg {avg[i]:.2f}  worst {worst[i]:.2f}  GD {gavg[i]:+.2f}")
