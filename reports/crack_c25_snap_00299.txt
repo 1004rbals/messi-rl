@@ -1,0 +1,10 @@
+random         pts 3.00 W1.00 D0.00 L0.00 GD +36.79 GF 36.8 GA 0.0 early_end 0
+statue         pts 3.00 W1.00 D0.00 L0.00 GD +35.62 GF 35.6 GA 0.0 early_end 0
+swarm          pts 3.00 W1.00 D0.00 L0.00 GD +39.29 GF 55.0 GA 15.7 early_end 0
+bus            pts 3.00 W1.00 D0.00 L0.00 GD +22.04 GF 22.8 GA 0.8 early_end 0
+rule_shooter   pts 2.29 W0.71 D0.17 L0.12 GD +2.42 GF 11.5 GA 9.0 early_end 0
+rule_hoofer    pts 0.46 W0.12 D0.08 L0.79 GD -2.62 GF 1.6 GA 4.2 early_end 0
+rule_tackler   pts 3.00 W1.00 D0.00 L0.00 GD +23.08 GF 23.1 GA 0.0 early_end 0
+rule_noisy     pts 3.00 W1.00 D0.00 L0.00 GD +39.83 GF 40.3 GA 0.5 early_end 0
+rule_highline  pts 3.00 W1.00 D0.00 L0.00 GD +14.12 GF 14.4 GA 0.2 early_end 0
+rule_deep      pts 3.00 W1.00 D0.00 L0.00 GD +31.46 GF 31.6 GA 0.2 early_end 0

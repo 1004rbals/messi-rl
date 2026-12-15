@@ -1,0 +1,88 @@
+승점 행렬 (행이 열을 상대로, 쌍당 48경기, seed 900024~900047)
+                   c20_snap_ c22_snap_ c23_snap_ c24_final c25_snap_ c29_snap_  c30_ckpt
+c20_snap_00611             -      1.17      1.06      0.38      0.48      0.44      1.06
+c22_snap_00604          1.54         -      1.31      0.73      0.77      0.60      1.10
+c23_snap_00146          1.62      1.44         -      0.85      0.77      0.83      1.38
+c24_final               2.44      1.98      1.92         -      0.85      1.02      1.83
+c25_snap_00299          2.29      1.96      2.08      1.85         -      1.40      2.04
+c29_snap_00617          2.38      2.17      1.90      1.77      1.40         -      1.77
+c30_ckpt                1.69      1.67      1.38      1.02      0.79      1.02         -
+
+순위 (평균 승점, 최악 승점, 평균 골득실)
+1. c25_snap_00299           avg 1.94  worst 1.40  GD +0.71
+2. c29_snap_00617           avg 1.90  worst 1.40  GD +0.80
+3. c24_final                avg 1.67  worst 0.85  GD +0.54
+4. c30_ckpt                 avg 1.26  worst 0.79  GD -0.24
+5. c23_snap_00146           avg 1.15  worst 0.77  GD -0.27
+6. c22_snap_00604           avg 1.01  worst 0.60  GD -0.47
+7. c20_snap_00611           avg 0.76  worst 0.38  GD -1.06
+TOP champions/league_c25_snap_00299/policy_export.pkl
+TOP champions/league_c29_snap_00617/policy_export.pkl
+
+[B0] 스타일+규칙: {'det': {'avg_points': 2.9114583333333326, 'worst_points': 2.4166666666666665, 'rule_avg': 3.0, 'ckpt_avg': 2.848214285714286}}
+  det vs salida_lavolpiana                                pts 3.00 GD +26.23
+  det vs juego_de_posicion                                pts 3.00 GD +25.29
+  det vs gegenpress                                       pts 3.00 GD +24.92
+  det vs catenaccio                                       pts 3.00 GD +25.56
+  det vs zona_mista                                       pts 3.00 GD +24.65
+  det vs champions/bc_v3/policy_export.pkl                pts 3.00 GD +31.19
+  det vs champions/ppo_3h/policy_export.pkl               pts 3.00 GD +11.81
+  det vs champions/ppo_8h/policy_export.pkl               pts 2.81 GD +9.06
+  det vs champions/league_c04_final/policy_export.pkl     pts 2.96 GD +10.54
+  det vs champions/league_c06_final/policy_export.pkl     pts 2.96 GD +7.65
+  det vs champions/league_c09_final/policy_export.pkl     pts 2.79 GD +2.79
+  et vs champions/league_c14_snap_00467/policy_export.pkl pts 2.42 GD +1.92
+
+[C0] champions/league_c25_snap_00299/policy_export.pkl 강건성
+  base vs gegenpress                                      pts 3.00 GD +24.79
+  base vs catenaccio                                      pts 3.00 GD +25.38
+  se vs champions/league_c29_snap_00617/policy_export.pkl pts 0.96 GD -1.21
+  our10 vs gegenpress                                     pts 3.00 GD +21.92
+  our10 vs catenaccio                                     pts 3.00 GD +21.29
+  10 vs champions/league_c29_snap_00617/policy_export.pkl pts 0.62 GD -1.50
+  our9 vs gegenpress                                      pts 3.00 GD +18.88
+  our9 vs catenaccio                                      pts 3.00 GD +18.25
+  r9 vs champions/league_c29_snap_00617/policy_export.pkl pts 0.29 GD -3.29
+  our_gk vs gegenpress                                    pts 3.00 GD +17.46
+  our_gk vs catenaccio                                    pts 3.00 GD +17.75
+  gk vs champions/league_c29_snap_00617/policy_export.pkl pts 0.58 GD -1.38
+  opp10 vs gegenpress                                     pts 3.00 GD +25.17
+  opp10 vs catenaccio                                     pts 3.00 GD +24.92
+  10 vs champions/league_c29_snap_00617/policy_export.pkl pts 2.42 GD +1.71
+
+[B1] 스타일+규칙: {'det': {'avg_points': 2.9201388888888893, 'worst_points': 2.5208333333333335, 'rule_avg': 3.0, 'ckpt_avg': 2.8630952380952377}}
+  det vs salida_lavolpiana                                pts 3.00 GD +27.25
+  det vs juego_de_posicion                                pts 3.00 GD +25.06
+  det vs gegenpress                                       pts 3.00 GD +26.46
+  det vs catenaccio                                       pts 3.00 GD +26.25
+  det vs zona_mista                                       pts 3.00 GD +26.00
+  det vs champions/bc_v3/policy_export.pkl                pts 3.00 GD +30.44
+  det vs champions/ppo_3h/policy_export.pkl               pts 2.94 GD +10.23
+  det vs champions/ppo_8h/policy_export.pkl               pts 3.00 GD +10.33
+  det vs champions/league_c04_final/policy_export.pkl     pts 3.00 GD +11.35
+  det vs champions/league_c06_final/policy_export.pkl     pts 2.94 GD +6.71
+  det vs champions/league_c09_final/policy_export.pkl     pts 2.65 GD +2.77
+  et vs champions/league_c14_snap_00467/policy_export.pkl pts 2.52 GD +2.71
+
+[C1] champions/league_c29_snap_00617/policy_export.pkl 강건성
+  base vs gegenpress                                      pts 3.00 GD +26.88
+  base vs catenaccio                                      pts 3.00 GD +25.46
+  se vs champions/league_c25_snap_00299/policy_export.pkl pts 1.67 GD +0.04
+  our10 vs gegenpress                                     pts 3.00 GD +23.58
+  our10 vs catenaccio                                     pts 3.00 GD +21.67
+  10 vs champions/league_c25_snap_00299/policy_export.pkl pts 0.71 GD -0.75
+  our9 vs gegenpress                                      pts 3.00 GD +20.58
+  our9 vs catenaccio                                      pts 3.00 GD +18.62
+  r9 vs champions/league_c25_snap_00299/policy_export.pkl pts 0.33 GD -3.00
+  our_gk vs gegenpress                                    pts 3.00 GD +20.79
+  our_gk vs catenaccio                                    pts 3.00 GD +19.96
+  gk vs champions/league_c25_snap_00299/policy_export.pkl pts 0.79 GD -1.88
+  opp10 vs gegenpress                                     pts 3.00 GD +27.00
+  opp10 vs catenaccio                                     pts 3.00 GD +25.17
+  10 vs champions/league_c25_snap_00299/policy_export.pkl pts 2.21 GD +1.88
+
+[D] 결정적/확률적: {'det': {'avg_points': 2.03125, 'worst_points': 1.0625, 'rule_avg': 3.0, 'ckpt_avg': 1.0625}, 'stoch': {'avg_points': 2.3125, 'worst_points': 1.625, 'rule_avg': 3.0, 'ckpt_avg': 1.625}}
+  et vs champions/league_c29_snap_00617/policy_export.pkl pts 1.06 GD -0.35
+  det vs gegenpress                                       pts 3.00 GD +24.79
+  ch vs champions/league_c29_snap_00617/policy_export.pkl pts 1.62 GD +0.23
+  stoch vs gegenpress                                     pts 3.00 GD +18.38

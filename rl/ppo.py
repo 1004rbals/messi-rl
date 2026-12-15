@@ -81,11 +81,24 @@ class OppPool:
         return {n: round(float(np.mean(r)), 2) for n, r in self.results.items() if r}
 
 
-def make_sampler(pool, seeds, opp_pool: OppPool):
+def make_sampler(pool, seeds, opp_pool: OppPool, scripted=(), scripted_frac=0.0):
+    """scripted: 손으로 짠 상대 이름들(rl/scripted_opps.NAMES). scripted_frac 비율로 그중 하나를 상대로 (prioritized)."""
+    from rl import scripted_opps as SO
+
     def sampler(rng, k):
         rows = []
         for _ in range(k):
             s = int(rng.choice(seeds)); our = int(rng.integers(2))
+            if scripted and rng.random() < scripted_frac:
+                w = np.array([opp_pool._prio("scripted:" + n) for n in scripted]); w /= w.sum()
+                name = scripted[rng.choice(len(scripted), p=w)]
+                mp = [None, None]
+                mp[our] = TACTICS[rng.integers(5)]
+                mp[1 - our] = TACTICS[rng.integers(5)]
+                pp = (plan_code(mp[0]), plan_code(mp[1]))
+                rows.append((load(pool, s, tuple(mp)), int(rng.integers(1 << 30)), pp, our, True, pp,
+                             SO.BASE + SO.NAMES.index(name), True))
+                continue
             tactic, slot = opp_pool.draw(rng)
             mp = [None, None]
             mp[our] = TACTICS[rng.integers(5)]
@@ -118,6 +131,8 @@ def main():
     ap.add_argument("--pool", default="train")
     ap.add_argument("--seeds", default="0-39")
     ap.add_argument("--opp-gegenpress", type=float, default=0.4, help="gegenpress 상대 비율, 나머지는 균등")
+    ap.add_argument("--scripted-opps", nargs="*", default=[], help="손으로 짠 상대(rl/scripted_opps.NAMES)도 섞음")
+    ap.add_argument("--scripted-frac", type=float, default=0.0, help="손짠 상대 비율")
     ap.add_argument("--gamma", type=float, default=0.999)
     ap.add_argument("--lam", type=float, default=0.95)
     ap.add_argument("--alpha", type=float, default=0.05, help="전진 보조 보상 계수")
@@ -203,6 +218,9 @@ def main():
 
     opp_w = {t: (a.opp_gegenpress if t == "gegenpress" else (1 - a.opp_gegenpress) / 4) for t in TACTICS}
     opp_pool = OppPool(opp_w, a.ckpt_frac, prioritized=not a.no_prioritized)
+    if a.scripted_opps:
+        from rl import scripted_opps as SO
+        SO.install()
     use_nn_opp = a.ckpt_frac > 0 and len(a.opp_ckpts) > 0
     K = a.pool_slots if use_nn_opp else 1
     fixed = [(Path(p).parent.name + "/" + Path(p).stem, jax.tree.map(jnp.asarray, pickle.load(open(p, "rb"))["actor"]))
@@ -214,7 +232,7 @@ def main():
         slot_params.append(slot_params[n_fixed - 1]); opp_pool.slot_names.append(opp_pool.slot_names[-1] if fixed else "self")
     slot_params = slot_params[:K]
     next_rot = n_fixed  # 다음 스냅샷이 들어갈 슬롯
-    te = TrainEnv(FootballWorld(), actor, N_FEAT, a.batch, a.T, make_sampler(a.pool, parse_seeds(a.seeds), opp_pool),
+    te = TrainEnv(FootballWorld(), actor, N_FEAT, a.batch, a.T, make_sampler(a.pool, parse_seeds(a.seeds), opp_pool, tuple(a.scripted_opps), a.scripted_frac),
                   opp_nn_enabled=use_nn_opp, record_global=a.central_critic)
     te.rng = np.random.default_rng(a.seed + 7919 * it)
     te.reset(actor, actor)
@@ -382,7 +400,12 @@ def main():
         done = np.flatnonzero(seg.terminated)
         for i in done:
             fgf, fga = int(seg.final_score[i, 0]), int(seg.final_score[i, 1])
-            opp = (opp_pool.slot_names[int(seg.opp_idx[i])] if seg.opp_nn[i] else TACTICS[int(seg.opp_plan[i])])
+            oidx = int(seg.opp_idx[i])
+            if seg.opp_nn[i] and oidx >= 100:
+                from rl import scripted_opps as SO
+                opp = "scripted:" + SO.NAMES[oidx - 100]
+            else:
+                opp = (opp_pool.slot_names[oidx] if seg.opp_nn[i] else TACTICS[int(seg.opp_plan[i])])
             opp_pool.record(opp, fgf, fga)
             gw.writerow([it, round(time.time() - t_start), opp, int(seg.our_team[i]), fgf, fga])
             recent.append((opp, fgf, fga))

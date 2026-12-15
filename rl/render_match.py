@@ -47,6 +47,7 @@ def main():
     ap.add_argument("--side", type=int, default=0)
     ap.add_argument("--steps", type=int, default=None)
     ap.add_argument("--opp-ckpt", default=None, help="상대도 신경망 (이 체크포인트, 결정적)")
+    ap.add_argument("--scripted", default=None, help="상대 선수를 손으로 짠 정책으로 (rl/scripted_opps.NAMES)")
     ap.add_argument("--scenario", default="base", help="rl.robustness 시나리오 (base, our10, our9, our_gk, opp10)")
     ap.add_argument("--rule-only", action="store_true", help="기준 경기: 우리 쪽도 규칙 정책 (--teacher 전술)")
     ap.add_argument("--teacher", default="gegenpress")
@@ -64,6 +65,13 @@ def main():
         intent, cont = rule_action.intent, rule_action.as_continuous_array()
         if a.rule_only:
             return rule_action, extra
+        if a.scripted:
+            from rl import scripted_opps as SO
+            osel = team_slots(roster.team_id, 1 - side)
+            s_i, s_c, _ = SO.scripted(obs, roster, osel, rule_action, key,
+                                      jnp.int32(SO.BASE + SO.NAMES.index(a.scripted)))
+            intent = intent.at[osel].set(s_i)
+            cont = cont.at[osel].set(s_c)
         teams = [(side, actor)] + ([(1 - side, opp_actor)] if opp_actor is not None else [])
         for t, act in teams:
             sel = team_slots(roster.team_id, t)
@@ -94,7 +102,7 @@ def main():
     res = render_managed_event_match(runner, managed, squad, jax.random.key(a.seed), a.out,
                                      maximum_steps=a.steps, workers=a.workers)
     print(json.dumps(dict(outputs=[str(x.video) for x in res.outputs], steps=res.steps_executed, done=bool(res.done),
-                          ours_team=side, opp=a.opp_ckpt or a.opp, scenario=a.scenario, rule_only=a.rule_only,
+                          ours_team=side, opp=a.opp_ckpt or (f'scripted:{a.scripted}' if a.scripted else a.opp), scenario=a.scenario, rule_only=a.rule_only,
                           manager_plans=mp)), flush=True)
     if a.report:
         import subprocess, sys

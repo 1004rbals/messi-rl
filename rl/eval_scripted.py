@@ -29,6 +29,7 @@ def main():
     ap.add_argument("--opps", nargs="+", default=SO.NAMES)
     ap.add_argument("--seeds", default="900024-900035")
     ap.add_argument("--max-steps", type=int, default=80_000)
+    ap.add_argument("--stoch", action="store_true", help="우리 정책을 확률적 모드로")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     SO.install()
@@ -49,7 +50,7 @@ def main():
     env = FootballWorld()
     te = TrainEnv(env, actor, ck["n_feat"], len(rows), T=1, sampler=None, opp_nn_enabled=False)
     te.reset(actor, actor, rows=rows)
-    te.set_params(actor, opp_list=None, deterministic=True, salt=7)
+    te.set_params(actor, opp_list=None, deterministic=not a.stoch, salt=7)
     t0 = time.time()
     steps = np.zeros(len(rows), np.int64)
     while True:
@@ -73,7 +74,7 @@ def main():
                            goal_diff=float((gf - ga).mean()), goals_for=float(gf.mean()), goals_against=float(ga.mean()),
                            early_end=int(sum(g["steps"] < 54000 for g in gs)))
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.out).write_text(json.dumps(dict(ckpt=a.ckpt, seeds=a.seeds, table=table, matches=games), indent=1))
+    Path(a.out).write_text(json.dumps(dict(ckpt=a.ckpt, seeds=a.seeds, stoch=a.stoch, table=table, matches=games), indent=1))
     for k, v in table.items():
         print(f"{k:14s} pts {v['points']:.2f} W{v['win']:.2f} D{v['draw']:.2f} L{v['loss']:.2f} GD {v['goal_diff']:+.2f} "
               f"GF {v['goals_for']:.1f} GA {v['goals_against']:.1f} early_end {v['early_end']}", flush=True)
