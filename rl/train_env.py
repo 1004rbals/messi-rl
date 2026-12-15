@@ -89,6 +89,9 @@ def group_opponents(actors):
     return stacks, tuple(tuple(ix) for ix in index)
 
 
+SCRIPTED = None  # rl/scripted_opps.install()이 설정 (평가 전용, 학습 경로에는 영향 없음)
+
+
 def make_override(env, T, opp_nn_enabled=True, global_encoder=None):
     """opp_nn_enabled=False(정적)면 상대 신경망 계산을 아예 하지 않고 우리 팀 11명 특성만 만든다.
     global_encoder가 있으면 매 step 전역 상태 특성(MAPPO critic 입력)을 기록한다."""
@@ -131,6 +134,10 @@ def make_override(env, T, opp_nn_enabled=True, global_encoder=None):
         rule_i, rule_c = intent[sel], cont[sel]
         intent = intent.at[sel].set(jnp.where(act, i, intent[sel]))
         cont = cont.at[sel].set(jnp.where(act, jnp.clip(c, -1.0, 1.0), cont[sel]))
+        if SCRIPTED is not None:  # 평가 전용: 손으로 짠 상대(opp_idx >= 100), rl/scripted_opps.py
+            s_i, s_c, s_hit = SCRIPTED(obs, roster, osel, rule_action, kp, extra.opp_idx)
+            oi = jnp.where(s_hit, s_i, oi)
+            oc = jnp.where(s_hit, s_c, oc)
         use_o = use & extra.opp_nn
         intent = intent.at[osel].set(jnp.where(use_o, oi, intent[osel]))
         cont = cont.at[osel].set(jnp.where(use_o, jnp.clip(oc, -1.0, 1.0), cont[osel]))
