@@ -48,6 +48,24 @@ python -m rl.ppo --out runs/<이름> --init <BC ckpt> --batch 512 --T 64 --minut
 nohup python -m rl.league_loop --cycles 10 --hours 4 >> league/loop.log 2>&1 &
 ```
 학습은 `--resume`으로 이어서 실행할 수 있다. 장시간 작업은 `nohup`으로 백그라운드 실행한다.
+리그를 중단한 뒤 학습이 끝난 사이클의 평가부터 이어 가려면 `--eval-only-out runs/<그 사이클 폴더>`.
+
+```bash
+# 손으로 짠 상대(rl/scripted_opps.py)를 섞은 미세조정 (최종 champion을 만든 명령)
+python -m rl.ppo --out runs/<이름> --init <BC ckpt> --init-ppo <시작 ckpt> --critic-warmup 0 --bc-kl 0 \
+    --anchor-kl 0.05 --lr 3e-5 --lr-decay-iters 2800 --T 64 --minutes 300 \
+    --opp-ckpts <champion export들> --ckpt-frac 0.45 --pool-slots 6 --snapshot-every-min 50 --eval-every-min 0 \
+    --central-critic --minibatches 64 --epochs 2 --batch 384 \
+    --scripted-opps rule_hoofer rule_shooter bus rule_deep rule_highline rule_tackler --scripted-frac 0.35
+```
+
+## 2.5 최종 선택과 크랙 점검
+```bash
+rl/final_select.sh                       # 새 seed 900024~47: 후보 리그전 → 상위 2개 스타일/강건성/결정적·확률적
+python rl/final_summary.py --full        # 승점 행렬과 순위
+python -m rl.eval_scripted --ckpt <export> --out <json>   # 손으로 짠 이상한 상대 10종 (random, statue, swarm, bus, ...)
+python -m rl.robustness --ckpt <export> --out <json>      # 10명·9명·필드 선수 골키퍼 등
+```
 
 ## 4. Export와 검증 (제출)
 ```bash
@@ -57,11 +75,15 @@ python -m rl.test_export <ckpt.pkl> <out/policy_export.pkl>   # export + 원래 
   → 우리 팀 11명의 `(intent[11], continuous[11,7], slots[11])`.
 - FootballWorld `PlayerPolicy` 어댑터: `rl.export.NNPlayerPolicy(env, params, team)`.
   감독의 포메이션 정보(`tactics`)는 `apply_management_tactics` 훅으로 갱신된다.
+- 리그 제출 폴더: `submissions/1004rbals/` (코드 형식: `policy.py`의 `Policy`, `actor.pkl` = 최종 champion export).
+  champion을 바꿀 때는 `cp champions/<이름>/policy_export.pkl submissions/1004rbals/actor.pkl` 후
+  `JAX_PLATFORMS=cpu python submissions/validate.py submissions/1004rbals --play 1` (90분 한 경기)로 확인.
 
 ## 5. 영상
 ```bash
 python -m rl.render_match --ckpt champions/<이름>/policy_export.pkl --opp gegenpress \
     --seed 900003 --side 0 --steps 6000 --out runs/<이름>/video     # --steps 생략 시 전체 경기
+# 상대: --opp-ckpt <export> (신경망), --scripted rule_hoofer (손짠 상대). 경기 지표: python -m rl.analyze_match <폴더>
 ```
 
 ## 구성
@@ -76,3 +98,5 @@ python -m rl.render_match --ckpt champions/<이름>/policy_export.pkl --opp gege
 | `bc.py`, `ppo.py`, `league_loop.py` | BC, PPO(안정화: dual-clip, 비율 clip, 기준 정책 KL), 자동 리그 |
 | `evaluate.py`, `eval_nn.py` | 규칙 전적표, 신경망 평가 |
 | `export.py`, `test_export.py`, `render_match.py` | 제출용 export/검증, 영상 |
+| `scripted_opps.py`, `eval_scripted.py` | 손으로 짠 이상한 상대 10종(크랙 점검), 평가 |
+| `robustness.py`, `final_select.sh`, `final_summary.py`, `analyze_match.py` | 강건성, 최종 선택, 경기 지표 |
