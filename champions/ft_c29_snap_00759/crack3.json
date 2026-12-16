@@ -1,0 +1,618 @@
+{
+ "ckpt": "runs/20261216-0850_ft_scripted/snap_00759.pkl",
+ "seeds": "900024-900035",
+ "stoch": false,
+ "table": {
+  "rule_hoofer": {
+   "n": 24,
+   "points": 1.2083333333333333,
+   "win": 0.3333333333333333,
+   "draw": 0.20833333333333334,
+   "loss": 0.4583333333333333,
+   "goal_diff": 0.08333333333333333,
+   "goals_for": 2.5,
+   "goals_against": 2.4166666666666665,
+   "early_end": 0
+  },
+  "rule_shooter": {
+   "n": 24,
+   "points": 2.5833333333333335,
+   "win": 0.8333333333333334,
+   "draw": 0.08333333333333333,
+   "loss": 0.08333333333333333,
+   "goal_diff": 5.25,
+   "goals_for": 14.166666666666666,
+   "goals_against": 8.916666666666666,
+   "early_end": 0
+  },
+  "bus": {
+   "n": 24,
+   "points": 3.0,
+   "win": 1.0,
+   "draw": 0.0,
+   "loss": 0.0,
+   "goal_diff": 16.375,
+   "goals_for": 16.625,
+   "goals_against": 0.25,
+   "early_end": 0
+  }
+ },
+ "matches": [
+  {
+   "opp": "rule_hoofer",
+   "seed": 900024,
+   "side": 0,
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900024,
+   "side": 1,
+   "goals_for": 5,
+   "goals_against": 5,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900025,
+   "side": 0,
+   "goals_for": 2,
+   "goals_against": 1,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900025,
+   "side": 1,
+   "goals_for": 2,
+   "goals_against": 3,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900026,
+   "side": 0,
+   "goals_for": 1,
+   "goals_against": 2,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900026,
+   "side": 1,
+   "goals_for": 4,
+   "goals_against": 4,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900027,
+   "side": 0,
+   "goals_for": 6,
+   "goals_against": 2,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900027,
+   "side": 1,
+   "goals_for": 1,
+   "goals_against": 0,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900028,
+   "side": 0,
+   "goals_for": 3,
+   "goals_against": 3,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900028,
+   "side": 1,
+   "goals_for": 3,
+   "goals_against": 6,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900029,
+   "side": 0,
+   "goals_for": 0,
+   "goals_against": 2,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900029,
+   "side": 1,
+   "goals_for": 3,
+   "goals_against": 1,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900030,
+   "side": 0,
+   "goals_for": 3,
+   "goals_against": 4,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900030,
+   "side": 1,
+   "goals_for": 1,
+   "goals_against": 3,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900031,
+   "side": 0,
+   "goals_for": 6,
+   "goals_against": 4,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900031,
+   "side": 1,
+   "goals_for": 4,
+   "goals_against": 5,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900032,
+   "side": 0,
+   "goals_for": 1,
+   "goals_against": 1,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900032,
+   "side": 1,
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900033,
+   "side": 0,
+   "goals_for": 0,
+   "goals_against": 4,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900033,
+   "side": 1,
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900034,
+   "side": 0,
+   "goals_for": 3,
+   "goals_against": 0,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900034,
+   "side": 1,
+   "goals_for": 0,
+   "goals_against": 1,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900035,
+   "side": 0,
+   "goals_for": 6,
+   "goals_against": 1,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_hoofer",
+   "seed": 900035,
+   "side": 1,
+   "goals_for": 4,
+   "goals_against": 4,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900024,
+   "side": 0,
+   "goals_for": 14,
+   "goals_against": 9,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900024,
+   "side": 1,
+   "goals_for": 13,
+   "goals_against": 6,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900025,
+   "side": 0,
+   "goals_for": 19,
+   "goals_against": 5,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900025,
+   "side": 1,
+   "goals_for": 19,
+   "goals_against": 9,
+   "steps": 65540
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900026,
+   "side": 0,
+   "goals_for": 12,
+   "goals_against": 9,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900026,
+   "side": 1,
+   "goals_for": 15,
+   "goals_against": 13,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900027,
+   "side": 0,
+   "goals_for": 9,
+   "goals_against": 11,
+   "steps": 65961
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900027,
+   "side": 1,
+   "goals_for": 20,
+   "goals_against": 9,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900028,
+   "side": 0,
+   "goals_for": 12,
+   "goals_against": 6,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900028,
+   "side": 1,
+   "goals_for": 11,
+   "goals_against": 5,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900029,
+   "side": 0,
+   "goals_for": 15,
+   "goals_against": 10,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900029,
+   "side": 1,
+   "goals_for": 18,
+   "goals_against": 7,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900030,
+   "side": 0,
+   "goals_for": 9,
+   "goals_against": 8,
+   "steps": 65700
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900030,
+   "side": 1,
+   "goals_for": 8,
+   "goals_against": 8,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900031,
+   "side": 0,
+   "goals_for": 11,
+   "goals_against": 12,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900031,
+   "side": 1,
+   "goals_for": 16,
+   "goals_against": 11,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900032,
+   "side": 0,
+   "goals_for": 16,
+   "goals_against": 12,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900032,
+   "side": 1,
+   "goals_for": 13,
+   "goals_against": 10,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900033,
+   "side": 0,
+   "goals_for": 12,
+   "goals_against": 12,
+   "steps": 65498
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900033,
+   "side": 1,
+   "goals_for": 23,
+   "goals_against": 12,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900034,
+   "side": 0,
+   "goals_for": 14,
+   "goals_against": 11,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900034,
+   "side": 1,
+   "goals_for": 14,
+   "goals_against": 7,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900035,
+   "side": 0,
+   "goals_for": 18,
+   "goals_against": 9,
+   "steps": 66000
+  },
+  {
+   "opp": "rule_shooter",
+   "seed": 900035,
+   "side": 1,
+   "goals_for": 9,
+   "goals_against": 3,
+   "steps": 66000
+  },
+  {
+   "opp": "bus",
+   "seed": 900024,
+   "side": 0,
+   "goals_for": 20,
+   "goals_against": 0,
+   "steps": 57567
+  },
+  {
+   "opp": "bus",
+   "seed": 900024,
+   "side": 1,
+   "goals_for": 5,
+   "goals_against": 0,
+   "steps": 55367
+  },
+  {
+   "opp": "bus",
+   "seed": 900025,
+   "side": 0,
+   "goals_for": 2,
+   "goals_against": 0,
+   "steps": 56014
+  },
+  {
+   "opp": "bus",
+   "seed": 900025,
+   "side": 1,
+   "goals_for": 16,
+   "goals_against": 0,
+   "steps": 59559
+  },
+  {
+   "opp": "bus",
+   "seed": 900026,
+   "side": 0,
+   "goals_for": 16,
+   "goals_against": 0,
+   "steps": 59683
+  },
+  {
+   "opp": "bus",
+   "seed": 900026,
+   "side": 1,
+   "goals_for": 11,
+   "goals_against": 0,
+   "steps": 57551
+  },
+  {
+   "opp": "bus",
+   "seed": 900027,
+   "side": 0,
+   "goals_for": 21,
+   "goals_against": 0,
+   "steps": 58880
+  },
+  {
+   "opp": "bus",
+   "seed": 900027,
+   "side": 1,
+   "goals_for": 22,
+   "goals_against": 0,
+   "steps": 60772
+  },
+  {
+   "opp": "bus",
+   "seed": 900028,
+   "side": 0,
+   "goals_for": 23,
+   "goals_against": 0,
+   "steps": 63059
+  },
+  {
+   "opp": "bus",
+   "seed": 900028,
+   "side": 1,
+   "goals_for": 18,
+   "goals_against": 0,
+   "steps": 59164
+  },
+  {
+   "opp": "bus",
+   "seed": 900029,
+   "side": 0,
+   "goals_for": 15,
+   "goals_against": 0,
+   "steps": 58808
+  },
+  {
+   "opp": "bus",
+   "seed": 900029,
+   "side": 1,
+   "goals_for": 16,
+   "goals_against": 0,
+   "steps": 58254
+  },
+  {
+   "opp": "bus",
+   "seed": 900030,
+   "side": 0,
+   "goals_for": 16,
+   "goals_against": 1,
+   "steps": 58427
+  },
+  {
+   "opp": "bus",
+   "seed": 900030,
+   "side": 1,
+   "goals_for": 23,
+   "goals_against": 0,
+   "steps": 61382
+  },
+  {
+   "opp": "bus",
+   "seed": 900031,
+   "side": 0,
+   "goals_for": 19,
+   "goals_against": 1,
+   "steps": 60298
+  },
+  {
+   "opp": "bus",
+   "seed": 900031,
+   "side": 1,
+   "goals_for": 8,
+   "goals_against": 0,
+   "steps": 56856
+  },
+  {
+   "opp": "bus",
+   "seed": 900032,
+   "side": 0,
+   "goals_for": 21,
+   "goals_against": 0,
+   "steps": 59069
+  },
+  {
+   "opp": "bus",
+   "seed": 900032,
+   "side": 1,
+   "goals_for": 17,
+   "goals_against": 1,
+   "steps": 61125
+  },
+  {
+   "opp": "bus",
+   "seed": 900033,
+   "side": 0,
+   "goals_for": 15,
+   "goals_against": 1,
+   "steps": 60498
+  },
+  {
+   "opp": "bus",
+   "seed": 900033,
+   "side": 1,
+   "goals_for": 17,
+   "goals_against": 1,
+   "steps": 58746
+  },
+  {
+   "opp": "bus",
+   "seed": 900034,
+   "side": 0,
+   "goals_for": 22,
+   "goals_against": 1,
+   "steps": 62583
+  },
+  {
+   "opp": "bus",
+   "seed": 900034,
+   "side": 1,
+   "goals_for": 12,
+   "goals_against": 0,
+   "steps": 57438
+  },
+  {
+   "opp": "bus",
+   "seed": 900035,
+   "side": 0,
+   "goals_for": 24,
+   "goals_against": 0,
+   "steps": 59989
+  },
+  {
+   "opp": "bus",
+   "seed": 900035,
+   "side": 1,
+   "goals_for": 20,
+   "goals_against": 0,
+   "steps": 61630
+  }
+ ]
+}
