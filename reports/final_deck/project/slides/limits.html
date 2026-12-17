@@ -1,0 +1,28 @@
+<section id="limits" lang="ko">
+<p class="eyebrow">실험 결과 · 한계와 개선 방향</p>
+<h2 class="title">상대가 길게 차 버리면 우리 공격이 막힌다</h2>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="width:820px">
+<img class="shot" src="/_blob/34fa712c9c1c246bffce6826773f919d" alt="경기 19분 54초, 홈 팀(빨강)이 공을 길게 띄워 원정 팀(파랑) 진영으로 보내는 순간, 원정 팀 선수 대부분이 상대 진영에 올라가 있는 장면" style="width:820px;height:289px;object-fit:contain">
+<p class="caption">최종 정책(파랑) 대 롱볼 팀(빨강). 길게 찬 공이 비어 있는 우리 뒷공간으로 → 2초 뒤 실점.</p>
+<p class="body" style="margin-top:24px">우리 득점은 대부분 상대가 자기 진영에서 짧게 패스할 때 빼앗아서 나온다. 롱볼 팀은 공을 바로 길게 차서 공이 우리 진영에 머물고(우리 골킥 136회), <span class="strong">38m 밖 슛만 남는다</span>.</p>
+</div>
+<div style="width:796px">
+<p class="col-h warn">한계</p>
+<ol class="list">
+<li>롱볼 팀 1.04점: 득점이 상대 빌드업 실수에 의존</li>
+<li>비슷한 수준의 학습 정책끼리는 반반 (거울 대결 1.31)</li>
+<li>48경기 평가도 ±0.4 흔들림, 모방 초기화 비교 실험은 생략</li>
+</ol>
+<p class="col-h hl" style="margin-top:28px">개선 방향</p>
+<ol class="list">
+<li>롱볼·역습형 상대를 상대 집단에 늘 포함 (PFSP)</li>
+<li>상대 진영 진입·전진 패스에 대한 보조 보상 실험</li>
+<li>시계열 입력(기억)으로 상대 스타일에 적응</li>
+</ol>
+</div>
+</div>
+<p class="foot">김규민 · MESSI 최종 발표</p>
+<p class="pnum"></p>
+<aside>(약 35초) 한계입니다. 우리 득점은 대부분 상대가 자기 진영에서 짧게 패스할 때 빼앗아서 나옵니다. 그런데 이 장면처럼 상대가 공을 잡자마자 길게 차 버리면, 우리 선수들은 높이 올라가 있고 공은 우리 진영에 머물러서 38m 밖 슛밖에 못 합니다. 추가 학습으로 실점은 경기당 4.5골에서 2.5골로 줄였지만, 득점은 그대로라 승점 1.04입니다. 또 우리만큼 학습한 정책끼리는 거의 반반이고, 평가 자체의 오차도 커서 근소한 차이는 단정하기 어렵습니다. 제안했던 모방 초기화 비교 실험도 하지 못했습니다. 개선 방향으로는 롱볼형 상대를 상대 집단에 늘 넣고, 상대 진영 진입에 대한 보조 보상을 실험하고, 기억을 넣어 상대 스타일에 적응하는 것을 생각하고 있습니다. 감사합니다.</aside>
+</section>

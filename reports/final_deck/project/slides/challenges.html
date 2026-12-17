@@ -1,0 +1,13 @@
+<section id="challenges" lang="ko">
+<p class="eyebrow">구현 완성도 · 기술적 어려움과 해결</p>
+<h2 class="title">막혔던 네 곳과 해결 방법</h2>
+<div class="grid2">
+<div class="card anim" style="--i:0"><h3 class="card-h">처리량 부족</h3><p class="card-p"><b>문제</b> 라이브러리가 병렬 경기를 순서대로 실행 (초당 62 step, 1경기 5.6만 step)</p><p class="card-p"><b>해결</b> jax.vmap 런타임 패치 + 경기 간 파라미터 공유</p><p class="card-r">초당 17,400 step (280배)</p></div>
+<div class="card anim" style="--i:1"><h3 class="card-h">모방학습의 분포 이동</h3><p class="card-p"><b>문제</b> 검증 정확도 0.79인데 실제 경기 97% 패배. 작은 실수가 쌓여 처음 보는 상황이 됨</p><p class="card-p"><b>해결</b> DAgger, 자기 자신을 첫 입력 칸으로</p><p class="card-r">승점 0.04 → 0.89</p></div>
+<div class="card anim" style="--i:2"><h3 class="card-h">PPO 발산</h3><p class="card-p"><b>문제</b> 밤샘 학습에서 승점 2.29 → 0.22 → NaN. 낮은 확률 행동의 확률비 폭발</p><p class="card-p"><b>해결</b> dual-clip PPO, 확률비 clip, champion KL 고정, 학습률 감소</p><p class="card-r">이후 30사이클 동안 붕괴 없음</p></div>
+<div class="card anim" style="--i:3"><h3 class="card-h">GPU 컴파일러(XLA) 버그</h3><p class="card-p"><b>문제</b> attention 버전이 골득실 −80. 특정 배치에서 8행 중 7행이 틀린 값</p><p class="card-p"><b>해결</b> 단계별로 떼어 위치를 찾고 연산 융합을 막음</p><p class="card-r">대량 실점 경기 182 → 0</p></div>
+</div>
+<p class="foot">김규민 · MESSI 최종 발표</p>
+<p class="pnum"></p>
+<aside>(약 45초) 어려웠던 점 네 가지입니다. 첫째, 라이브러리가 경기를 여러 개 돌려도 실제로는 하나씩 순서대로 실행해서 초당 62 step밖에 안 나왔습니다. vmap으로 바꿔 280배 빨라졌고, 이게 11대11 전체 경기 학습을 가능하게 했습니다. 둘째, 모방학습 정책은 검증 정확도 79%인데 실제 경기는 97% 졌습니다. 작은 실수가 쌓여 처음 보는 상황이 되는 분포 이동이라, DAgger로 해결했습니다. 셋째, 밤새 PPO를 돌리자 성적이 무너지고 NaN이 났습니다. dual-clip과 champion KL 같은 안정화를 넣은 뒤로는 30사이클 동안 붕괴가 없었습니다. 넷째, attention 버전이 골득실 −80이 나와서 정책 문제인 줄 알았는데, 실제로는 GPU 컴파일러가 특정 배치에서 틀린 값을 내는 버그였습니다. 단계별로 떼어 비교해서 찾았습니다. 그 밖에 리그가 다음 사이클을 엉뚱한 체크포인트에서 시작하는 버그도 있었는데, 고친 바로 다음 사이클에 승격이 나왔습니다.</aside>
+</section>

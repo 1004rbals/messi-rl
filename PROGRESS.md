@@ -178,3 +178,4 @@
 - 12:30 확인 평가: c29도 같은 seed에서 롱볼 0.92(48경기 합 c29 0.90 vs 새 champion 1.04, 실점 c29가 더 많음). 새 champion 강건성: 규칙 상대 전 시나리오 전승, c29 상대 1.62. → 교체 유지. 최종 영상 렌더 중(runs/20261217-videos_final).
 - 13:00 최종 영상: runs/20261217-videos_final — A 새 champion vs c29 20분 1:3, B 새 champion vs 롱볼 팀 전체 경기 1:4(같은 seed에서 c29는 4:5). 롱볼 팀 상대 약점은 남아 있음.
 - 14:50 **제출 완료**: Fork(1004rbals/MESSI) → 브랜치 submit-1004rbals에 submissions/1004rbals만 커밋(__pycache__ 제외, actor.pkl = ft_c29_snap_00759 sha256 일치) → PR https://github.com/UoS-CIDA-Lab/MESSI/pull/8 (base hw). 직전 점검: Fork의 최신 hw 코드 + Python 3.12로 validate --play 2 통과. CI는 처음 기여하는 Fork라 관리자 승인 대기(action_required, 다른 학생 PR과 같음).
+- 15:40 최종 발표 자료(8장, 5분용, 발표자 노트 포함) 작성: Slides 아티팩트 https://claude.ai/artifact/RyMpRhwvLMhMJ3zzVwJtMx, 원본 reports/final_deck/. 구성: 표지 → 제안 대비 변경 → 파이프라인 → 기술적 어려움 → 정량 결과 → 검증 → 정성 분석(영상) → 한계·개선.

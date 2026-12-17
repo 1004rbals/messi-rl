@@ -1,0 +1,35 @@
+<section id="verify" lang="ko">
+<p class="eyebrow">실험 결과 · 검증</p>
+<h2 class="title">새 경기 조건과 낯선 상대로 다시 확인했다</h2>
+<div style="display:flex;gap:56px;align-items:flex-start">
+<div style="width:760px">
+<p class="chart-h">새 seed 후보 리그전: 다른 후보 상대 평균 승점</p>
+<div class="vbars">
+<div class="vcol"><p class="vval">0.76</p><div class="vbar" style="height:114px"></div></div>
+<div class="vcol"><p class="vval">1.01</p><div class="vbar" style="height:152px"></div></div>
+<div class="vcol"><p class="vval">1.15</p><div class="vbar" style="height:173px"></div></div>
+<div class="vcol"><p class="vval">1.67</p><div class="vbar" style="height:251px"></div></div>
+<div class="vcol"><p class="vval">1.94</p><div class="vbar top" style="height:291px"></div></div>
+<div class="vcol"><p class="vval">1.90</p><div class="vbar top" style="height:285px"></div></div>
+</div>
+<div class="vlabels"><p class="vlab">c20</p><p class="vlab">c22</p><p class="vlab">c23</p><p class="vlab">c24</p><p class="vlab">c25</p><p class="vlab">c29</p></div>
+<p class="small" style="margin-top:20px">승격 판정에 안 쓴 경기 조건에서도 나중 버전일수록 강했다 → 운이 아니라 리그 학습 효과.</p>
+</div>
+<div style="width:848px">
+<p class="chart-h">최종 정책 검증 (경기당 승점)</p>
+<table class="tbl">
+<tr><th style="width:68%">상대 · 상황</th><th>승점</th></tr>
+<tr><td>규칙 전술 5개</td><td>3.00 (전승)</td></tr>
+<tr><td>우리 10명 · 9명 · 필드 선수 골키퍼</td><td>3.00 (규칙 상대 전승)</td></tr>
+<tr><td>손짠 상대 8종 (무작위, 버스 수비, 태클 등)</td><td>3.00 (전승)</td></tr>
+<tr><td>슛만 하는 팀</td><td>2.79</td></tr>
+<tr><td>직전 champion c29 (3회 측정)</td><td>1.53</td></tr>
+<tr><td>c25</td><td>1.71</td></tr>
+<tr><td class="k" style="color:#C2611A">롱볼만 차는 팀</td><td class="k" style="color:#C2611A">1.04 (약점)</td></tr>
+</table>
+</div>
+</div>
+<p class="foot">김규민 · MESSI 최종 발표</p>
+<p class="pnum"></p>
+<aside>(약 45초) 같은 48경기라도 실행할 때마다 승점이 0.4까지 흔들려서, 승격에 쓰지 않은 새 경기 조건으로 후보들을 다시 리그전 시켰습니다. 왼쪽처럼 나중 버전일수록 강해서, 리그 학습이 실제로 실력을 올렸다고 볼 수 있습니다. 오른쪽은 최종 정책 검증입니다. 선수가 퇴장당해 10명, 9명이 되거나 필드 선수가 골키퍼를 맡아도 규칙 전술은 모두 이깁니다. 학생 정책을 흉내 낸 손짠 상대 10종 중 8종은 전승, 슛만 하는 팀도 2.79입니다. 직전 champion과는 1.5 정도로 대등하거나 조금 앞섭니다. 유일한 약점이 롱볼 팀으로 1.04입니다.</aside>
+</section>
