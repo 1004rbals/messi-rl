@@ -1,0 +1,16 @@
+<section id="pipeline" lang="ko">
+<p class="eyebrow">구현 완성도 · 핵심 아이디어</p>
+<h2 class="title">모방으로 시작해 자기 자신과 겨루며 다듬었다</h2>
+<div class="grid3">
+<div class="card anim" style="--i:0"><h3 class="card-h">① 모방학습 + DAgger</h3><p class="card-p">규칙 gegenpress를 따라 배우고, 신경망이 뛴 상황의 교사 행동도 정답으로</p><p class="card-r">규칙 상대 승점 0.04 → 0.89</p></div>
+<div class="card anim" style="--i:1"><h3 class="card-h">② PPO 미세조정</h3><p class="card-p">득실점 ±1 + 공 전진 보조 보상, critic 워밍업, BC와의 KL</p><p class="card-r">3시간 만에 2.86 (교사 1.76 추월)</p></div>
+<div class="card anim" style="--i:2"><h3 class="card-h">③ 자동 self-play 리그</h3><p class="card-p">4시간 학습 → 후보 거르기 → 승격 규칙을 사람 개입 없이 반복</p><p class="card-r">30사이클, champion 14회 교체</p></div>
+<div class="card anim" style="--i:3"><h3 class="card-h">④ 최종 선택</h3><p class="card-p">승격에 쓰지 않은 새 seed로 후보 7개 리그전 + 스타일·강건성</p><p class="card-r">공동 1위 c25 · c29</p></div>
+<div class="card anim" style="--i:4"><h3 class="card-h">⑤ 크랙 점검</h3><p class="card-p">손으로 짠 이상한 상대 10종 (무작위, 버스 수비, 롱볼 등)</p><p class="card-r">약점 발견: 롱볼 팀 0.88</p></div>
+<div class="card accent anim" style="--i:5"><h3 class="card-h">⑥ 약점 대응 미세조정</h3><p class="card-p">손짠 상대를 35% 섞어 5시간, c29에서 멀어지지 않게 KL</p><p class="card-r">최종 정책 · 롱볼 0.88 → 1.04</p></div>
+</div>
+<div class="strip"><p class="strip-p"><b>구조</b> · actor는 자기 관측만 입력(분산 실행), 선수 22토큰 + 전역 토큰 attention(37만 파라미터), 의도 6개 마스킹 + 의도별 연속값 7개 · critic은 전역 상태 MAPPO(학습 때만)</p></div>
+<p class="foot">김규민 · MESSI 최종 발표</p>
+<p class="pnum"></p>
+<aside>(약 40초) 전체 흐름입니다. 1단계로 규칙 정책 gegenpress를 모방했는데, 단순 모방은 실제 경기에서 무너져서 DAgger로 신경망이 직접 뛴 상황의 정답을 더 모았습니다. 2단계 PPO로 3시간 만에 교사를 넘었고, 3단계에서는 4시간 학습, 후보 거르기, 승격을 자동으로 반복하는 self-play 리그를 30사이클 돌려 champion이 14번 바뀌었습니다. 4단계에서 승격에 쓰지 않은 새 경기 조건으로 후보를 다시 비교했고, 5단계에서 손으로 짠 이상한 상대 10종으로 약점을 찾았습니다. 롱볼 팀에 약하다는 걸 발견해서, 6단계에서 그런 상대를 섞어 미세조정한 정책이 최종 제출 정책입니다. 정책은 자기 관측만 보는 attention 구조이고, critic은 학습 때만 전역 상태를 봅니다.</aside>
+</section>

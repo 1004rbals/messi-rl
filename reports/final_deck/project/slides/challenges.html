@@ -1,17 +1,16 @@
 <section id="challenges" lang="ko">
-<p class="eyebrow">구현 · 기술적 어려움과 해결</p>
-<h2 class="title">막혔던 세 곳</h2>
+<h2 class="title">어려웠던 점과 해결</h2>
 <div class="grid3">
-<div class="card anim" style="--i:0"><h3 class="card-h">느린 환경</h3><p class="card-p"><b>문제</b> 경기를 하나씩 실행</p><p class="card-p"><b>해결</b> 병렬 실행으로 변경 (vmap)</p><p class="bignum">280배</p><p class="card-p">빨라짐</p></div>
-<div class="card anim" style="--i:1"><h3 class="card-h">모방의 붕괴</h3><p class="card-p"><b>문제</b> 정확도 79%인데 실제 97% 패배</p><p class="card-p"><b>해결</b> DAgger: 정책이 뛴 상황을 다시 가르침</p><p class="bignum">0.04 → 0.89</p><p class="card-p">경기당 승점</p></div>
-<div class="card anim" style="--i:2"><h3 class="card-h">학습의 붕괴</h3><p class="card-p"><b>문제</b> 긴 학습 중 성능 붕괴, NaN</p><p class="card-p"><b>해결</b> dual-clip PPO + champion KL</p><p class="bignum">30회</p><p class="card-p">리그 사이클 동안 붕괴 없음</p></div>
+<div class="card"><h3 class="card-h">환경이 너무 느림</h3><p class="card-p"><b>문제</b> 경기를 여러 개 돌려도 하나씩 순서대로 실행됨</p><p class="card-p"><b>해결</b> 병렬로 실행되게 바꿔서 수백 배 빨라짐</p></div>
+<div class="card"><h3 class="card-h">모방한 정책이 실전에서 무너짐</h3><p class="card-p"><b>문제</b> 학습 때는 잘 따라 하는데 실제 경기에서는 거의 다 짐</p><p class="card-p"><b>해결</b> 정책이 직접 뛴 상황을 다시 가르침 (DAgger)</p></div>
+<div class="card"><h3 class="card-h">오래 학습하면 성능이 무너짐</h3><p class="card-p"><b>문제</b> 밤새 학습하면 오히려 약해지다 멈춤</p><p class="card-p"><b>해결</b> 한 번에 너무 크게 바뀌지 않도록 PPO 안정화</p></div>
 </div>
 <p class="foot">김규민 · MESSI 최종 발표</p>
 <p class="pnum"></p>
 <aside>[3/6 · 약 40초]
 어려웠던 점은 세 가지입니다.
-(왼쪽) 환경이 경기를 하나씩 실행해서 느렸는데, 병렬로 바꿔 280배 빨라졌습니다.
-(가운데) 모방한 정책은 실제 경기에서 97%를 졌는데,
-정책이 직접 뛴 상황을 다시 가르치는 DAgger로 해결했습니다.
-(오른쪽) 긴 학습에서 성능이 무너지는 문제는 안정화 장치를 넣어 해결했습니다.</aside>
+(왼쪽) 먼저 환경이 경기를 하나씩 실행해서 너무 느렸는데, 병렬로 바꿔서 수백 배 빨라졌습니다.
+(가운데) 두 번째로, 모방한 정책이 학습 때는 잘 따라 했는데 실제 경기에서는 거의 다 졌습니다.
+그래서 정책이 직접 뛴 상황을 다시 가르치는 방법으로 해결했습니다.
+(오른쪽) 마지막으로, 오래 학습하면 오히려 성능이 무너져서, 한 번에 너무 크게 바뀌지 않게 막는 장치를 넣었습니다.</aside>
 </section>
