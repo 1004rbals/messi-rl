@@ -1,30 +1,29 @@
 <section id="results" lang="ko">
-<p class="eyebrow">실험 결과 · 정량</p>
-<h2 class="title">단계마다 규칙 전술 상대 성적이 올랐다</h2>
-<div style="display:flex;gap:48px;align-items:flex-start">
-<div class="card" style="width:606px;box-sizing:border-box">
-<h3 class="card-h" style="font-size:32px">실험 설정</h3>
-<p class="card-p"><b>경기</b> 90분 managed match (규칙 감독·교체·추가시간), 결정적 모드</p>
-<p class="card-p"><b>평가</b> 상대마다 seed 24 × 홈/원정 = 48경기</p>
-<p class="card-p"><b>seed 분리</b> 학습 0–39, 평가 900000부터, 최종 선택은 새 seed</p>
-<p class="card-p"><b>지표</b> 경기당 승점 (승 3 · 무 1, 최대 3), 골득실</p>
-<p class="card-p"><b>비교 대상</b> 규칙 전술 5개, 모방 정책, 과거 champion</p>
-</div>
+<p class="eyebrow">실험 · 설정과 정량 결과</p>
+<h2 class="title">PPO 3시간 만에 교사를 넘고, 최종은 전승</h2>
+<div class="setup"><p class="setup-p"><b>평가</b> 90분 전체 경기 · 상대마다 48경기(홈/원정) · 지표: 경기당 승점(최대 3) · 비교 대상: 규칙 전술</p></div>
+<div style="display:flex;gap:48px;align-items:center">
 <div style="width:1010px">
-<p class="chart-h">규칙 전술 5개 상대 경기당 승점 (최대 3)</p>
+<p class="chart-h">규칙 전술 5개 상대 경기당 승점</p>
 <div class="bars">
 <div class="bar-row"><p class="bar-label">규칙 최강 전술</p><div class="bar-track" style="width:480px;flex:none"><div class="bar base" style="width:307px"></div></div><p class="bar-val">1.92</p></div>
-<div class="bar-row"><p class="bar-label">교사 gegenpress</p><div class="bar-track" style="width:480px;flex:none"><div class="bar base" style="width:282px"></div></div><p class="bar-val">1.76</p></div>
-<div class="bar-row"><p class="bar-label">모방 (DAgger)</p><div class="bar-track" style="width:480px;flex:none"><div class="bar" style="width:142px"></div></div><p class="bar-val">0.89</p></div>
-<div class="bar-row"><p class="bar-label">PPO 1시간</p><div class="bar-track" style="width:480px;flex:none"><div class="bar" style="width:352px"></div></div><p class="bar-val">2.20</p></div>
+<div class="bar-row"><p class="bar-label">모방학습</p><div class="bar-track" style="width:480px;flex:none"><div class="bar" style="width:142px"></div></div><p class="bar-val">0.89</p></div>
 <div class="bar-row"><p class="bar-label">PPO 3시간</p><div class="bar-track" style="width:480px;flex:none"><div class="bar" style="width:458px"></div></div><p class="bar-val">2.86</p></div>
-<div class="bar-row"><p class="bar-label">리그 c04 (MLP)</p><div class="bar-track" style="width:480px;flex:none"><div class="bar" style="width:477px"></div></div><p class="bar-val">2.98</p></div>
 <div class="bar-row"><p class="bar-label strong">최종 정책</p><div class="bar-track" style="width:480px;flex:none"><div class="bar final" style="width:480px"></div></div><p class="bar-val">3.00 · +25골</p></div>
 </div>
-<p class="small" style="margin-top:20px">회색 = 기준선(규칙 정책끼리 600경기 전적표). 최종 정책은 5개 전술 모두 전승, 경기당 골득실 +25.</p>
+</div>
+<div class="card accent" style="width:606px;box-sizing:border-box">
+<h3 class="card-h" style="font-size:30px">새 경기 조건으로 재평가</h3>
+<p class="bignum">0.76 → 1.94</p>
+<p class="card-p">리그 c20 → c25 버전 (다른 후보 상대 평균 승점). 나중 버전일수록 강함</p>
 </div>
 </div>
 <p class="foot">김규민 · MESSI 최종 발표</p>
 <p class="pnum"></p>
-<aside>(약 40초) 평가는 모든 단계에서 똑같이 했습니다. 감독, 교체, 추가시간이 있는 90분 전체 경기로, 상대마다 24개 경기 조건을 홈과 원정으로 두 번씩, 48경기를 치러 경기당 승점과 골득실을 봅니다. 학습과 평가의 경기 조건은 겹치지 않게 나눴습니다. 기준선은 규칙 전술끼리의 전적표로, 가장 강한 전술이 1.92, 우리가 모방한 교사가 1.76입니다. 모방만으로는 0.89였는데, PPO 3시간 만에 2.86으로 교사를 넘었고, 리그를 거친 최종 정책은 다섯 전술을 모두 이기고 경기당 25골 차가 납니다.</aside>
+<aside>[4/6 · 약 45초]
+(위 띠) 평가는 90분 전체 경기로, 상대마다 48경기를 치러 경기당 승점을 봤습니다. 최대 3점입니다.
+(막대) 기준은 규칙 전술로, 가장 강한 전술이 1.92점입니다.
+모방만 했을 때 0.89점, PPO 세 시간 뒤 2.86점,
+최종 정책은 3점으로 전승이고, 경기당 25골 차로 이깁니다.
+(오른쪽) 새 경기 조건으로 다시 비교해도 나중 버전일수록 강했습니다.</aside>
 </section>

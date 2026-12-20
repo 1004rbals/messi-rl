@@ -1,17 +1,32 @@
 <section id="changes" lang="ko">
-<p class="eyebrow">구현 완성도 · 제안 발표 이후 변경</p>
-<h2 class="title">목표를 토너먼트 성적으로 두고 설계를 바꿨다</h2>
-<table class="tbl">
-<tr><th style="width:11%">항목</th><th style="width:27%">제안 (11/09)</th><th style="width:31%">최종</th><th>바꾼 이유</th></tr>
-<tr><td class="k">목표</td><td>모방학습 초기화 효과 비교</td><td class="new">토너먼트 성적 최우선</td><td>최종 평가가 처음 보는 상대와의 대전</td></tr>
-<tr><td class="k">경기 규모</td><td>작은 팀에서 시작해 확장</td><td class="new">처음부터 11대11, 90분</td><td>vmap 패치로 처리량 280배</td></tr>
-<tr><td class="k">actor</td><td>MLP (128 × 2층)</td><td class="new">선수 토큰 attention 2층</td><td>선수 사이 관계 표현 (MLP 상대 2.40)</td></tr>
-<tr><td class="k">critic</td><td>선수 관측 critic</td><td class="new">MAPPO 중앙 critic</td><td>전역 상태로 팀 가치 추정</td></tr>
-<tr><td class="k">보조 보상</td><td>점유 조건부 전진 Φ</td><td class="new">공 위치만 보는 Φ</td><td>제안서가 짚은 패스·슛 기피 회피</td></tr>
-<tr><td class="k">상대</td><td>고정 상대와 전술</td><td class="new">규칙 5 + 과거 버전 + 손짠 상대</td><td>처음 보는 상대에 대한 강건성</td></tr>
-</table>
-<p class="small" style="margin-top:28px">제안한 C(무작위 초기화) 대 D(모방 초기화) 비교 실험은 토너먼트 성적에 직접 기여하지 않아 생략했다 (한계에서 다시 언급).</p>
+<p class="eyebrow">구현 · 핵심 아이디어와 변경점</p>
+<h2 class="title">따라 배우고, 스스로 겨루며 강해졌다</h2>
+<div style="display:flex;gap:56px;align-items:flex-start">
+<div class="flow" style="width:820px">
+<div class="step anim" style="--i:0"><p class="step-n">1</p><p class="step-h">모방학습 (DAgger)</p><p class="step-r">0.89점</p></div>
+<div class="step anim" style="--i:1"><p class="step-n">2</p><p class="step-h">PPO</p><p class="step-r">2.86점</p></div>
+<div class="step anim" style="--i:2"><p class="step-n">3</p><p class="step-h">self-play 리그 30회</p><p class="step-r">14회 승격</p></div>
+<div class="step accent anim" style="--i:3"><p class="step-n">4</p><p class="step-h">약점 보완 미세조정</p><p class="step-r">최종 제출</p></div>
+<p class="small">점수 = 규칙 전술 5개 상대 경기당 승점 (최대 3)</p>
+</div>
+<div style="width:788px">
+<p class="col-h hl">제안 이후 바뀐 점</p>
+<div class="chg">
+<div class="chg-row"><p class="chg-k">목표: 비교 실험 → 토너먼트 성적</p><p class="chg-v">최종 평가가 다른 팀과의 대전이라서</p></div>
+<div class="chg-row"><p class="chg-k">신경망: MLP → 선수 attention</p><p class="chg-v">선수 사이 관계를 봄 (이전 구조 상대 2.40점)</p></div>
+<div class="chg-row"><p class="chg-k">보조 보상: 점유 기준 → 공 위치 기준</p><p class="chg-v">패스·슛이 벌점을 받는 문제 회피</p></div>
+</div>
+</div>
+</div>
 <p class="foot">김규민 · MESSI 최종 발표</p>
 <p class="pnum"></p>
-<aside>(약 40초) 제안 때는 "모방학습 초기화가 PPO 효율을 높이는가"라는 비교 실험이 목표였습니다. 그런데 최종 평가가 다른 팀과의 토너먼트라서, 모든 선택의 기준을 토너먼트 성적으로 바꿨습니다. 그래서 작은 팀부터가 아니라 처음부터 11대11 전체 경기로 갔고, 이게 가능했던 건 라이브러리의 순차 실행을 vmap으로 바꿔 처리량을 280배 올렸기 때문입니다. 신경망은 MLP에서 선수 토큰 attention으로, critic은 전역 상태를 보는 MAPPO로 바꿨습니다. 보조 보상은 제안서에서 걱정했던 "공을 놓는 순간 점유가 끊겨 패스·슛이 벌점을 받는 문제"를 피하려고 점유와 상관없이 공 위치만 보도록 바꿨습니다. 상대도 고정 상대에서 규칙 전술, 자기 과거 버전, 손으로 짠 상대까지 넓혔습니다.</aside>
+<aside>[2/6 · 약 50초]
+(왼쪽을 가리키며) 방법은 네 단계입니다.
+규칙 정책을 따라 배우고, PPO로 개선한 뒤,
+과거 버전들과 겨루는 리그를 30번 돌렸고, 마지막에 약점을 보완했습니다.
+
+(오른쪽) 제안 때와 바뀐 점은 세 가지입니다.
+최종 평가가 대전이라 목표를 비교 실험에서 성적으로 바꿨고,
+신경망은 선수 사이 관계를 보는 attention으로,
+보조 보상은 패스와 슛이 벌점을 받지 않게 공 위치 기준으로 바꿨습니다.</aside>
 </section>
