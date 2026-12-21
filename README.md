@@ -1,3 +1,13 @@
+> **이 저장소에 대해 / About this repository**
+>
+> 이 저장소는 서울시립대 CIDA Lab의 축구 시뮬레이터 MESSI([UoS-CIDA-Lab/MESSI](https://github.com/UoS-CIDA-Lab/MESSI), Hyunwoo Park 작성, Apache-2.0)를 강화학습 수업 과제 환경으로 제공받아, 그 위에 제 학습 코드를 더한 것입니다.
+>
+> - 연구실 원본: `src/`, `tests/`, `docs/`, `examples/`, 그리고 이 아래의 README 본문
+> - 제가 작성한 부분: `rl/`, `league/`, `champions/`, `reports/`, `submissions/1004rbals/`, `PROGRESS.md`, `CHAMPION.md`
+> - 원본의 `LICENSE`와 `NOTICE`는 그대로 두었습니다.
+>
+> This repository builds on MESSI by CIDA Lab, University of Seoul ([UoS-CIDA-Lab/MESSI](https://github.com/UoS-CIDA-Lab/MESSI), by Hyunwoo Park, Apache-2.0), which was provided as the environment for a reinforcement learning course. The simulator in `src/`, `tests/`, `docs/` and `examples/` is the lab's work; my training and evaluation code is in `rl/`, `league/`, `champions/`, `reports/` and `submissions/1004rbals/`.
+
 <div align="center">
 
 <img src="docs/assets/logo.svg" alt="MESSI — a multi-agent Match Environment for Soccer Simulation and Intelligence" width="640">
